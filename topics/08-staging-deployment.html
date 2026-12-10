@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staging Deployment: Vercel/Netlify and Render – Topic 8 | Design Project II (CSE 320)</title>
+<meta name="description" content="Put CampusCare online for testing: development, staging and production environments; configuration in environment variables; preparing Django for a server; deploying the API and PostgreSQL on Render and the Vue app on Vercel or Netlify; CORS; smoke tests, logs, monitoring, rollback and a release checklist. Interactive slides, code, tools and a quiz for topic 8 of Design Project II (CSE 320).">
+<meta name="keywords" content="staging, deployment, environments, environment variables, twelve-factor app, Render, Vercel, Netlify, gunicorn, WhiteNoise, dj-database-url, CORS, ALLOWED_HOSTS, DEBUG, SPA rewrite, preview deployments, smoke test, monitoring, rollback, release checklist, Design Project II">
+<meta name="author" content="Design Project II Notes">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5B3CC4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0B19" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/08-staging-deployment.html">
+<link rel="icon" type="image/svg+xml" href="../img/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Design Project II (CSE 320)">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Staging Deployment: Vercel/Netlify and Render – Topic 8 | Design Project II (CSE 320)">
+<meta property="og:description" content="Put CampusCare online for testing: development, staging and production environments; configuration in environment variables; preparing Django for a server; deploying the API and PostgreSQL on Render and the Vue app on Vercel or Netlify; CORS; smoke tests, logs, monitoring, rollback and a release checklist. Interactive slides, code, tools and a quiz for topic 8 of Design Project II (CSE 320).">
+<meta property="og:url" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/08-staging-deployment.html">
+<meta property="og:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/08-staging-deployment.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Staging Deployment: Vercel/Netlify and Render – Topic 8 | Design Project II (CSE 320)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Staging Deployment: Vercel/Netlify and Render – Topic 8 | Design Project II (CSE 320)">
+<meta name="twitter:description" content="Put CampusCare online for testing: development, staging and production environments; configuration in environment variables; preparing Django for a server; deploying the API and PostgreSQL on Render and the Vue app on Vercel or Netlify; CORS; smoke tests, logs, monitoring, rollback and a release checklist. Interactive slides, code, tools and a quiz for topic 8 of Design Project II (CSE 320).">
+<meta name="twitter:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/08-staging-deployment.png?v=2">
+<meta name="twitter:image:alt" content="Staging Deployment: Vercel/Netlify and Render – Topic 8 | Design Project II (CSE 320)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Staging Deployment: Vercel/Netlify and Render", "description": "Put CampusCare online for testing: development, staging and production environments; configuration in environment variables; preparing Django for a server; deploying the API and PostgreSQL on Render and the Vue app on Vercel or Netlify; CORS; smoke tests, logs, monitoring, rollback and a release checklist.", "position": 8, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "inLanguage": "en", "isAccessibleForFree": true, "teaches": ["Development, staging, production: same code, different configuration; staging uses fake data.", "Read SECRET_KEY, DEBUG, ALLOWED_HOSTS, DATABASE_URL and CORS from environment variables; never commit secrets.", "Django on Render: gunicorn, WhiteNoise, dj-database-url, migrations in the build, a health check.", "Vue on Vercel/Netlify: VITE_API_URL at build time, SPA rewrite to index.html, preview URLs per PR.", "CORS is fixed on the server by allowing the frontend’s origin; Postman does not test it.", "Smoke-test every release, watch logs, monitor uptime and know how to roll back."], "keywords": "staging, deployment, environments, environment variables, twelve-factor app, Render, Vercel, Netlify, gunicorn, WhiteNoise, dj-database-url, CORS, ALLOWED_HOSTS, DEBUG, SPA rewrite, preview deployments, smoke test, monitoring, rollback, release checklist, Design Project II", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/08-staging-deployment.html", "image": "https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/08-staging-deployment.png", "isPartOf": {"@type": "Course", "name": "Design Project II", "courseCode": "CSE 320", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
+</head>
+<body class="deck-page">
+<div class="sr-only" id="live" aria-live="polite"></div>
+<header class="deck-bar">
+  <a class="home-link" href="../index.html" aria-label="Home: all topics"><img src="../img/logo-mark.svg" alt="" width="26" height="26"><span>Home</span></a>
+  <div class="deck-title"><span class="badge">8</span><span>Staging Deployment: Vercel/Netlify and Render</span></div>
+  <div class="deck-actions">
+    <button type="button" class="btn sm" id="btn-menu" aria-expanded="false" aria-controls="slide-menu" aria-label="Slides"><svg class="btn-ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="3" rx="1"></rect><rect x="3" y="10.5" width="18" height="3" rx="1"></rect><rect x="3" y="16.5" width="18" height="3" rx="1"></rect></svg><span>Slides</span></button>
+    <button type="button" class="btn sm" id="btn-theme" aria-pressed="false" aria-label="Toggle dark mode"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg><span>Dark mode</span></button>
+    <button type="button" class="btn sm" id="btn-fs" aria-pressed="false" aria-label="Full screen"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg><span>Full screen</span></button>
+  </div>
+</header>
+<div class="deck-progress"><i id="progress-fill"></i></div>
+<main class="deck" id="deck">
+<section data-lv="1" class="slide title-slide" data-title="Staging Deployment: Vercel/Netlify and Render" aria-label="Staging Deployment: Vercel/Netlify and Render" tabindex="-1"><div class="slide-inner">
+<span class="topic-art" data-art="8" aria-hidden="true"></span>
+<span class="badge big">8</span>
+<p class="kicker">Topic 8 of 8 · Lab 9</p>
+<h1>Staging Deployment: Vercel/Netlify and Render</h1>
+<p class="lead">Put CampusCare online for testing: development, staging and production environments; configuration in environment variables; preparing Django for a server; deploying the API and PostgreSQL on Render and the Vue app on Vercel or Netlify; CORS; smoke tests, logs, monitoring, rollback and a release checklist.</p>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">The night before the demo, a team deployed CampusCare and sent the link to their supervisor. On his phone the page loaded, but the doctor list stayed empty. The app was still calling <code>localhost:8000</code> — the API on one student’s laptop, which was by then asleep in his bag.</p><p>Deployment is mostly <b>configuration</b>: the same code needs different URLs, databases and secrets in each environment. A <b>staging</b> copy lets the team find these problems before real users do.</p><p>This topic configures Django and Vue through environment variables, deploys the API and database on Render and the frontend on Vercel or Netlify, and checks each release with smoke tests.</p></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · Lab 9</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Environments</a></li><li><a href="#n=7">Configuration</a></li><li><a href="#n=9">Backend on Render</a></li><li><a href="#n=12">Frontend on Vercel / Netlify</a></li><li><a href="#n=16">Release checks</a></li></ol>
+</div></section>
+<section data-lv="1" class="slide " data-title="Why a staging environment?" aria-label="Why a staging environment?" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 1 of 12</p><h2>Why a staging environment?</h2><ul><li>“It works on my machine” is not a release. Testers, your supervisor and real users need a URL.</li><li>A <b>staging</b> environment is a copy of production with fake data, where the team checks each version before it goes live.</li><li><b>Development</b>: your laptop. <b>Staging</b>: a public test server, deployed from <code>main</code>. <b>Production</b>: what real users use.</li><li>Same code, different <b>configuration</b>: URLs, database, secrets, debug settings.</li></ul><figure class="fig" data-fig="envs"><figcaption>Each change moves from development to staging to production.</figcaption></figure>
+</div></section>
+<section data-lv="1" class="slide " data-title="The CampusCare staging setup" aria-label="The CampusCare staging setup" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 2 of 12</p><h2>The CampusCare staging setup</h2><figure class="fig" data-fig="deploy-dp2"><figcaption>Vue on Vercel or Netlify, Django on Render, PostgreSQL on Render.</figcaption></figure>
+</div></section>
+<section data-lv="1" class="slide " data-title="The CampusCare staging setup (cont.)" aria-label="The CampusCare staging setup (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 2 of 12</p><h2>The CampusCare staging setup (cont.)</h2><div class="scrollx"><table class="doc"><thead><tr><th>Part</th><th>Host</th><th>Why</th></tr></thead><tbody><tr><td>Vue SPA (static files)</td><td>Vercel or Netlify</td><td>global CDN, a preview URL for every pull request, free tier</td></tr><tr><td>Django API</td><td>Render web service</td><td>runs Python with gunicorn, auto-deploys from GitHub</td></tr><tr><td>PostgreSQL</td><td>Render Postgres (or Neon / Supabase)</td><td>managed database, backups</td></tr><tr><td>Secrets</td><td>each host’s environment-variable settings</td><td>never in git</td></tr></tbody></table></div><p data-lv="2" class="small">Free tiers change often and free Render services sleep when idle (the first request takes ~30–60 s). Check each provider’s current limits.</p>
+</div></section>
+<section data-lv="2" class="slide " data-title="The twelve-factor rule: configuration in the environment" aria-label="The twelve-factor rule: configuration in the environment" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Concept 3 of 12</p><h2>The twelve-factor rule: configuration in the environment</h2><div class="codeout"><div><div class="co-h">Read config from environment variables</div><pre class="code py"># settings.py
+import os
+import dj_database_url
+
+SECRET_KEY = os.environ[&#x27;SECRET_KEY&#x27;]                 # crash early if missing
+DEBUG = os.environ.get(&#x27;DEBUG&#x27;, &#x27;False&#x27;) == &#x27;True&#x27;
+ALLOWED_HOSTS = os.environ.get(&#x27;ALLOWED_HOSTS&#x27;, &#x27;localhost&#x27;).split(&#x27;,&#x27;)
+DATABASES = {&#x27;default&#x27;: dj_database_url.config(conn_max_age=600)}   # reads DATABASE_URL
+CORS_ALLOWED_ORIGINS = os.environ.get(&#x27;CORS_ALLOWED_ORIGINS&#x27;, &#x27;&#x27;).split(&#x27;,&#x27;)
+CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS</pre></div><div><div class="co-h">Rules</div><ul><li>The same code runs everywhere; only environment variables change.</li><li>Locally they come from a <code>.env</code> file (in <code>.gitignore</code>); commit a <code>.env.example</code> with names only.</li><li>On Render and Vercel you type them into the dashboard.</li><li>If a secret was ever committed, <b>rotate it</b>: deleting the line does not remove it from git history.</li></ul></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Preparing Django for a server" aria-label="Preparing Django for a server" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 4 of 12</p><h2>Preparing Django for a server</h2><div class="scrollx"><table class="doc"><thead><tr><th>Need</th><th>How</th></tr></thead><tbody><tr><td>A production web server</td><td><code>gunicorn campuscare.wsgi</code> (never <code>runserver</code>)</td></tr><tr><td>Static files (admin CSS)</td><td><b>WhiteNoise</b> middleware + <code>python manage.py collectstatic</code></td></tr><tr><td>Database from a URL</td><td><code>dj-database-url</code> + <code>psycopg</code></td></tr><tr><td>CORS for the Vue origin</td><td><code>django-cors-headers</code>, with only the Vercel URL allowed</td></tr><tr><td>Security settings</td><td><code>DEBUG=False</code>, <code>SECURE_PROXY_SSL_HEADER</code>, <code>SESSION_COOKIE_SECURE</code>, <code>CSRF_COOKIE_SECURE</code></td></tr><tr><td>A health check</td><td><code>GET /api/v1/health</code> that also queries the database</td></tr><tr><td>Pinned dependencies</td><td><code>requirements.txt</code> with versions (<code>pip freeze</code>)</td></tr></tbody></table></div><p data-lv="2" class="small"><code>python manage.py check --deploy</code> lists the security settings you still need.</p>
+</div></section>
+<section data-lv="1" class="slide " data-title="Deploying the API on Render" aria-label="Deploying the API on Render" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 12</p><h2>Deploying the API on Render</h2><div class="co-h">render.yaml</div><pre class="code yaml"># render.yaml (Blueprint: infrastructure as code)
+services:
+  - type: web
+    name: campuscare-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt &amp;&amp; python manage.py collectstatic --noinput &amp;&amp; python manage.py migrate
+    startCommand: gunicorn campuscare.wsgi --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: campuscare-db, property: connectionString }
+      - key: SECRET_KEY
+        generateValue: true</pre>
+</div></section>
+<section data-lv="1" class="slide " data-title="Deploying the API on Render (cont.)" aria-label="Deploying the API on Render (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 12</p><h2>Deploying the API on Render (cont.)</h2><pre data-start="14" class="code yaml">      - key: ALLOWED_HOSTS
+        value: campuscare-api.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://campuscare-web.vercel.app
+databases:
+  - name: campuscare-db</pre><div class="co-h">Steps</div><ol><li>Push the repo to GitHub.</li><li>In Render: New → Blueprint (or Web Service) → pick the repo.</li><li>Render builds, runs migrations and starts gunicorn on every push to <code>main</code>.</li><li>Open <code>https://campuscare-api.onrender.com/api/v1/health</code> → <code>{"status": "ok"}</code>.</li><li>Create a staff user with the Render shell: <code>python manage.py createsuperuser</code>.</li></ol>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="Deploys without downtime" aria-label="Deploys without downtime" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 12</p><h2>Deploys without downtime</h2><ul><li>Render (like most hosts) starts the new version, waits for its <b>health check</b> path to answer 200, then switches traffic — set the health check to <code>/api/v1/health</code>, which also tests the database.</li><li>Run migrations in a <b>pre-deploy</b> step, so a failed migration stops the release instead of leaving new code on an old schema.</li><li>For a short time old and new code run side by side on the same database. Use <b>expand and contract</b>: release 1 adds the new column (nullable) and writes both; release 2 reads the new one; release 3 drops the old column.</li><li>Then rollback stays safe: the previous version still understands the schema.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Deploying the Vue app on Vercel or Netlify" aria-label="Deploying the Vue app on Vercel or Netlify" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Concept 6 of 12</p><h2>Deploying the Vue app on Vercel or Netlify</h2><div class="codeout"><div><div class="co-h">SPA rewrites</div><pre class="code plain">// vercel.json — send every path to the SPA
+{ &quot;rewrites&quot;: [ { &quot;source&quot;: &quot;/(.*)&quot;, &quot;destination&quot;: &quot;/index.html&quot; } ] }
+
+# netlify.toml — the same on Netlify
+[build]
+  command = &quot;npm run build&quot;
+  publish = &quot;dist&quot;
+[[redirects]]
+  from = &quot;/*&quot;
+  to = &quot;/index.html&quot;
+  status = 200</pre></div><div><div class="co-h">Steps</div><ol><li>Import the GitHub repo in Vercel (framework preset: Vite).</li><li>Set <code>VITE_API_URL=https://campuscare-api.onrender.com/api/v1</code> in the project’s environment variables.</li><li>Deploy: build command <code>npm run build</code>, output <code>dist</code>.</li><li>Every pull request gets its own <b>preview URL</b> — reviewers click it instead of running the branch.</li><li>Without the rewrite, reloading <code>/my-appointments</code> gives a 404: there is no such file.</li></ol><p data-lv="2" class="small"><code>VITE_</code> variables are baked into the JavaScript at <b>build</b> time and are public. Never put secrets in them; change one → rebuild.</p></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Try it: deploy CampusCare to staging" aria-label="Try it: deploy CampusCare to staging" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Interactive</p><h2>Try it: deploy CampusCare to staging</h2><div data-demo="deploy-sim"></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="CORS, explained" aria-label="CORS, explained" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 8 of 12</p><h2>CORS, explained</h2><div class="cols "><div><ul><li>The browser blocks JavaScript on <code>campuscare-web.vercel.app</code> from reading responses from <code>campuscare-api.onrender.com</code> unless the API allows it.</li><li>This is the <b>same-origin policy</b>; <b>CORS</b> headers are the API saying “this origin is allowed”.</li><li>The fix is on the <b>server</b>: <code>CORS_ALLOWED_ORIGINS</code>. Postman and curl ignore CORS, so “it works in Postman” does not prove the browser will work.</li><li>Preview URLs change per PR: allow them with <code>CORS_ALLOWED_ORIGIN_REGEXES</code> for staging only.</li></ul></div><div><div class="console"><div class="console-h">Browser console</div><pre class="console-body">Access to fetch at &#x27;https://campuscare-api.onrender.com/api/v1/doctors&#x27;
+from origin &#x27;https://campuscare-web.vercel.app&#x27; has been blocked
+by CORS policy: No &#x27;Access-Control-Allow-Origin&#x27; header is
+present on the requested resource.</pre></div></div></div>
+</div></section><section class="slide lv-x" data-lv="3" data-title="CORS, explained — in depth" aria-label="CORS, explained — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 8 of 12</p><h2>CORS, explained — in depth</h2><ul><li>A “simple” request (GET, or a form POST without custom headers) is sent at once.</li><li>A request with <code>Authorization</code> or <code>Content-Type: application/json</code> first triggers a <b>preflight</b>: the browser sends <code>OPTIONS</code> and proceeds only if the answer allows the method and headers; <code>Access-Control-Max-Age</code> lets it cache that answer.</li><li>With cookies (<code>credentials: 'include'</code>) the server must name the exact origin and send <code>Access-Control-Allow-Credentials: true</code> — a <code>*</code> origin is refused.</li><li>CORS protects users’ browsers, not your server: it never stops curl or a script, so it is no substitute for authentication.</li></ul>
+</div></section>
+
+<section data-lv="1" class="slide " data-title="Smoke testing a deployment" aria-label="Smoke testing a deployment" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 9 of 12</p><h2>Smoke testing a deployment</h2><div class="scrollx"><table class="doc"><thead><tr><th>Check</th><th>Expected</th></tr></thead><tbody><tr><td>GET /api/v1/health</td><td>200, database ok</td></tr><tr><td>Home page loads the doctor list</td><td>no console errors, no CORS errors</td></tr><tr><td>Log in as a test student, book a slot</td><td>201; appears in “My appointments”</td></tr><tr><td>Reload a deep link (/my-appointments)</td><td>page loads (SPA rewrite works)</td></tr><tr><td>Log in as a second student; try to open the first one’s appointment</td><td>404/403</td></tr><tr><td>/admin</td><td>styled (static files work), login required</td></tr><tr><td>An error page</td><td>no stack trace (DEBUG off)</td></tr></tbody></table></div><p data-lv="2" class="small">Write these as a checklist in the repo (<code>docs/smoke-test.md</code>). Design Project III automates them with Newman in CI.</p>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="Preview deploys, feature flags and gradual releases" aria-label="Preview deploys, feature flags and gradual releases" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 9 of 12</p><h2>Preview deploys, feature flags and gradual releases</h2><div class="scrollx"><table class="doc"><thead><tr><th>Technique</th><th>What it does</th><th>Where you meet it</th></tr></thead><tbody><tr><td>Preview deployments</td><td>every pull request gets its own temporary URL</td><td>Vercel and Netlify (frontend), Render preview environments</td></tr><tr><td>Feature flags</td><td>code is deployed switched off and turned on later, for some users first</td><td>a settings table or a service such as Unleash</td></tr><tr><td>Blue–green</td><td>two identical environments; switch all traffic at once, switch back to roll back</td><td>larger hosts, Kubernetes</td></tr><tr><td>Canary</td><td>send a small share of traffic (say 5%) to the new version and watch errors before going to 100%</td><td>cloud load balancers, service meshes</td></tr></tbody></table></div><p>The common idea: separate <b>deploying</b> code from <b>releasing</b> a feature, so each step is small and reversible.</p>
+</div></section>
+<section data-lv="2" class="slide " data-title="Logs, monitoring and rollback" aria-label="Logs, monitoring and rollback" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 10 of 12</p><h2>Logs, monitoring and rollback</h2><ul><li><b>Logs</b>: Render and Vercel show build and runtime logs — read them first when something fails.</li><li>Log useful events (booking created, payment failed), never passwords or tokens.</li><li><b>Uptime</b>: a free monitor (e.g. UptimeRobot) pings <code>/api/v1/health</code> and e-mails the team.</li><li><b>Error tracking</b>: Sentry captures exceptions from both Django and Vue with the stack trace.</li><li><b>Rollback</b>: both hosts keep previous deploys; one click restores the last good version. A database migration may not roll back so easily — make migrations backward compatible.</li><li><b>Backups</b>: know how to restore the staging database before you need to.</li></ul>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><ul><li>Production teams define <b>SLIs</b> (what is measured, e.g. share of booking requests answered successfully within 1 s) and <b>SLOs</b> (the target, e.g. 99.5% over 30 days). The gap to 100% is the <i>error budget</i>: while it lasts the team ships features; when it is spent they fix reliability.</li><li>Write <b>structured</b> logs (JSON with a request id, user id and duration) so they can be searched and graphed, and alert on symptoms users feel (error rate, latency), not on every warning.</li></ul></div></div></section>
+<section data-lv="2" class="slide " data-title="A release checklist" aria-label="A release checklist" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 11 of 12</p><h2>A release checklist</h2><ol><li>All pull requests for the release merged; CI green.</li><li>Version tag and release notes (<code>git tag v0.3.0</code>, GitHub Release).</li><li>Environment variables reviewed (nothing new missing).</li><li>Migrations applied on staging; seed data loaded.</li><li>Smoke test passed on staging; screenshots for the lab report.</li><li>Share the staging link and test accounts with the testers and the supervisor.</li><li>Record known issues in GitHub Issues.</li></ol><div class="callout">In Design Project III, Docker gives the same environment on every machine, and GitHub Actions runs tests and deploys automatically.</div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Common mistakes" aria-label="Common mistakes" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 12 of 12</p><h2>Common mistakes</h2><ul><li><code>DEBUG=True</code> on a public server.</li><li>Secrets or <code>.env</code> committed to GitHub.</li><li>Frontend still calling <code>http://localhost:8000</code> because <code>VITE_API_URL</code> was not set before the build.</li><li>Forgetting to run migrations on the staging database.</li><li data-lv="2"><code>ALLOWED_HOSTS</code> or CORS not updated for the real domain.</li><li data-lv="2">No SPA rewrite → 404 on reload.</li><li data-lv="2">Using SQLite on Render: the disk is wiped on each deploy; all data vanishes.</li><li data-lv="2">Only testing on the developer’s laptop.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 1 of 2</p><h2>Worked example 1</h2><div class="ex"><div class="qq">After deploying, the browser console shows “blocked by CORS policy”, but the same request works in Postman. Explain and fix.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><ul class="lv-pts"><li>Postman is not a browser, so it ignores the same-origin policy.</li><li>The browser needs the API to answer with <code>Access-Control-Allow-Origin: https://campuscare-web.vercel.app</code>.</li><li>Add <code>corsheaders</code> to Django, put its middleware near the top, and set <code>CORS_ALLOWED_ORIGINS</code> (an environment variable) to the Vercel URL; redeploy the API. Do not use allow-all.</li></ul></div></details></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 2 of 2</p><h2>Worked example 2</h2><div class="ex"><div class="qq">Reloading <code>https://campuscare-web.vercel.app/my-appointments</code> gives Vercel’s 404 page, although clicking the menu link works. Why?</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><ul class="lv-pts"><li>Clicking is handled by Vue Router in the browser. A reload asks the server for a file called <code>/my-appointments</code>, which does not exist.</li><li>Add a rewrite so every path serves <code>index.html</code> (<code>vercel.json</code> rewrites or Netlify <code>/* /index.html 200</code>); Vue Router then shows the right page.</li></ul></div></details></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one first, then check your answer.</p><div class="ex"><div class="qq">1. What is a staging environment?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">A production-like deployment with test data where the team checks each version before releasing it to real users.</div></details></div><div class="ex"><div class="qq">2. Why read settings from environment variables?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">The same code runs in every environment, and secrets stay out of git.</div></details></div><div class="ex"><div class="qq">3. Why must DEBUG be False on a public server?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Debug pages expose stack traces, settings and code paths to anyone who triggers an error.</div></details></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one first, then check your answer.</p><div class="ex"><div class="qq">4. Can a VITE_ variable hold a secret API key?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">No — it is compiled into the public JavaScript bundle that every visitor downloads.</div></details></div><div class="ex"><div class="qq">5. What does the SPA rewrite do?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Serves index.html for every path, so Vue Router can handle deep links on reload.</div></details></div><div class="ex"><div class="qq">6. Name three items of a smoke test.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Health endpoint returns 200; home page loads data without CORS errors; a test user can log in and book; deep links reload; another user cannot see the booking.</div></details></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="8"></div><script type="application/json" class="quiz-json">[{"q": "Which should differ between staging and production?", "o": ["the code", "the configuration (URLs, database, secrets)", "the framework", "the git history"], "a": 1, "w": "Same build, different config."}, {"q": "A committed secret should be…", "o": ["deleted from the file", "rotated (replaced) immediately", "ignored", "encrypted in the README"], "a": 1, "w": "Git history keeps it."}, {"q": "Django in production is served by…", "o": ["runserver", "gunicorn", "npm", "Vite"], "a": 1, "w": "A real WSGI server."}, {"q": "CORS errors are fixed…", "o": ["in the browser", "on the API server", "in Postman", "in the database"], "a": 1, "w": "The API allows the origin."}, {"q": "VITE_API_URL is applied…", "o": ["at runtime on the server", "at build time", "by the database", "by Render"], "a": 1, "w": "Rebuild after changing it."}, {"q": "A preview deployment is…", "o": ["production", "a temporary URL for one pull request", "a database backup", "a local server"], "a": 1, "w": "Reviewers click and test."}, {"q": "Migrations on staging should run…", "o": ["never", "as part of each deploy", "only on laptops", "after the demo"], "a": 1, "w": "In the build/release command."}, {"q": "A health check endpoint is used by…", "o": ["students only", "the host and uptime monitors", "CSS", "git"], "a": 1, "w": "To detect a broken service."}]</script></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Further learning" aria-label="Further learning" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Resources</p><h2>Further learning</h2><p class="muted">Hand-picked material to go deeper. Links open in a new tab.</p><div class="res-grid"><a class="res" href="https://12factor.net/" target="_blank" rel="noopener noreferrer"><small>Guide</small><b>The Twelve-Factor App ↗</b><span>Configuration, logs, dev/prod parity and more.</span></a><a class="res" href="https://render.com/docs/deploy-django" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Render: Deploy a Django app ↗</b><span>gunicorn, WhiteNoise, PostgreSQL and render.yaml.</span></a><a class="res" href="https://vercel.com/docs/frameworks/frontend/vite" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Vercel: Vite ↗</b><span>Build settings, environment variables and rewrites.</span></a><a class="res" href="https://docs.netlify.com/routing/redirects/" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Netlify: Redirects and rewrites ↗</b><span>The SPA fallback rule.</span></a><a class="res" href="https://docs.djangoproject.com/en/stable/howto/deployment/checklist/" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Django deployment checklist ↗</b><span>Every setting to review before going public.</span></a><a class="res" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>MDN: CORS ↗</b><span>How cross-origin requests work.</span></a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>Development, staging, production: same code, different configuration; staging uses fake data.</li><li>Read SECRET_KEY, DEBUG, ALLOWED_HOSTS, DATABASE_URL and CORS from environment variables; never commit secrets.</li><li>Django on Render: gunicorn, WhiteNoise, dj-database-url, migrations in the build, a health check.</li><li>Vue on Vercel/Netlify: VITE_API_URL at build time, SPA rewrite to index.html, preview URLs per PR.</li><li>CORS is fixed on the server by allowing the frontend’s origin; Postman does not test it.</li><li>Smoke-test every release, watch logs, monitor uptime and know how to roll back.</li></ul><div class="nextcard"><a class="btn pri" href="../projects.html">Lab reports and project</a><a class="btn" href="00-worked-project-campuscare-build.html#n=26">See step 8 in the worked project</a><a class="btn" href="../practice.html#t8">More practice</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+</main>
+<footer class="deck-foot">
+  <button type="button" class="btn" id="prev">Previous</button>
+  <span class="counter" id="counter">1 / 22</span>
+  <button type="button" class="btn pri" id="next">Next</button>
+</footer>
+<aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
+<noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
+<script src="../js/core.js"></script>
+<script src="../js/art.js"></script>
+<script src="../js/diagram.js"></script>
+<script src="../js/hl.js"></script>
+<script src="../js/figs-dp.js"></script>
+<script src="../js/demos-dp.js"></script>
+<script src="../js/demos-dp3.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/page.js"></script>
+<script>window.DP_TOPIC = {"id": 8, "prev": "07-rest-api-design.html", "next": null}; window.ANNO_PREFIX = "dp2";</script>
+<script>mountPage();</script>
+<script src="../js/slides.js"></script>
+<script src="../js/annotate.js"></script>
+<script src="../js/lang.js"></script>
+<script src="../js/analytics.js"
+        data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
+        data-project="CSE-320 Design Project II"></script>
+<script src="../js/course-events.js"></script>
+<!-- help --><script src="../js/help-data.js"></script><script src="../js/help.js"></script><script src="../js/feedback.js"></script><script src="../js/progress.js"></script><!-- /help -->
+<!-- book --><script src="../js/gamekeys.js"></script><script src="../js/book-data.js"></script><script src="../js/book.js"></script><!-- /book -->
+</body>
+</html>

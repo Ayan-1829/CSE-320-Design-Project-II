@@ -1,0 +1,237 @@
+/* Three learning levels (_tools/levels). Plain look: thin lines, 4px corners, accent only for the picked level. */
+.lv-ctl{display:flex;flex-direction:column;gap:2px;margin:2px 6px 6px}
+.lv-ctl .lv-b{display:flex;align-items:center;gap:10px;width:100%;border:1px solid transparent;border-radius:4px;margin:0;padding:6px 8px;background:transparent;
+  color:var(--ink-2);font:500 14px/1.2 var(--bk-ff,var(--f-ui,var(--f-head,Georgia,serif)));text-align:left;cursor:pointer}
+.lv-ctl .lv-b:hover{background:var(--sheet-2);color:var(--ink)}
+.lv-ctl .lv-b[aria-checked="true"]{background:var(--ac-soft,var(--sheet-2));color:var(--ac-ink,var(--ink));border-color:color-mix(in srgb,var(--ac,var(--accent)) 35%,var(--line))}
+.lv-bars{display:inline-flex;align-items:flex-end;gap:2px;height:14px;flex:none}
+.lv-bars i{display:block;width:4px;border-radius:1px;background:var(--line)}
+.lv-bars i:nth-child(1){height:6px}.lv-bars i:nth-child(2){height:10px}.lv-bars i:nth-child(3){height:14px}
+.lv-bars i.on{background:currentColor}
+.lv-txt{display:flex;flex-direction:column;min-width:0}
+.lv-name{font-weight:700}
+.lv-desc{font-size:12px;color:var(--ink-3);margin-top:1px}
+.lv-b[aria-checked="true"] .lv-desc{color:inherit;opacity:.8}
+
+/* level note beside the slide counter */
+.lv-cwrap{display:inline-flex;align-items:center;gap:10px}
+.lv-now{padding:2px 7px;border:1px solid var(--line);border-radius:3px;font:600 12px/1.3 var(--bk-ff,var(--f-ui,var(--f-head,Georgia,serif)));
+  color:var(--ink-3);letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
+@media (max-width:600px){.lv-now{display:none}}
+
+/* slides added for the Expert level: a small tag after the heading (deck pages hide the kicker line) */
+.slide.lv-x h2::after{content:'Expert';display:inline-block;margin-left:.6em;padding:.12em .5em;border:1px solid var(--line);border-radius:3px;
+  font:700 max(12px,.3em)/1.3 var(--bk-ff,var(--f-ui,var(--f-head,Georgia,serif)));letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);vertical-align:.45em}
+html[data-lang="bn"] .slide.lv-x h2::after,:lang(bn) .slide.lv-x h2::after{content:'বিশেষজ্ঞ';text-transform:none;letter-spacing:0}
+
+/* "In depth" notes added inside an existing slide for the Expert level */
+.lv-more{margin:.7em 0 .2em;padding:.55em .8em .6em;border:1px solid var(--line);border-radius:4px;background:var(--sheet-2)}
+.lv-more>.lv-h{margin:0 0 .25em!important;font:700 .72em/1.3 var(--bk-ff,var(--f-ui,var(--f-head,Georgia,serif)))!important;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+html[data-lang="bn"] .lv-more>.lv-h{text-transform:none;letter-spacing:0}
+.lv-more>:last-child{margin-bottom:0}
+.lv-more p,.lv-more li{line-height:1.42}
+
+/* whole chapters beyond the syllabus (spec DECK = 3): note on the title slide, "Expert" tag on links to them */
+.lv-deckx{margin:1.2em 0 0;max-width:46ch;padding:.7em 1em;border:1px solid var(--line);border-radius:4px;background:var(--sheet-2);font-size:.62em;line-height:1.45;text-align:left}
+.lv-deckx p{margin:.2em 0}
+.lv-deckx-go{display:inline-block;margin-top:.3em;padding:.3em .9em;border:1px solid var(--ac,var(--accent,currentColor));border-radius:4px;font-weight:700;text-decoration:none}
+a[data-lv-deck="3"] b::after,a[data-lv-deck="3"]:not(:has(b))::after{content:'Expert';display:inline-block;margin-left:.5em;padding:.05em .45em;border:1px solid var(--line);border-radius:3px;
+  font:700 11px/1.4 var(--bk-ff,var(--f-ui,var(--f-head,Georgia,serif)));letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);vertical-align:.15em}
+html[data-lang="bn"] a[data-lv-deck="3"] b::after,html[data-lang="bn"] a[data-lv-deck="3"]:not(:has(b))::after{content:'বিশেষজ্ঞ';text-transform:none;letter-spacing:0}
+
+/* "new" dots (levels.js NEWS / data-new): a small red circle on a new feature until the reader has seen it */
+.nd-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#E5322D;box-shadow:0 0 0 2px var(--sheet,#fff);
+  vertical-align:middle;margin-left:6px;font-style:normal;pointer-events:none}
+.bk-sec-h>.nd-dot{vertical-align:1px}
+#bk-menu-btn>.nd-dot,.bk-bar-b>.nd-dot{position:absolute;top:3px;right:3px;margin:0}
+@media (prefers-reduced-motion:no-preference){#bk-menu-btn>.nd-dot{animation:nd-pulse 2s ease-out 1s 3}}
+@keyframes nd-pulse{0%{box-shadow:0 0 0 2px var(--sheet,#fff),0 0 0 2px rgba(229,50,45,.55)}100%{box-shadow:0 0 0 2px var(--sheet,#fff),0 0 0 9px rgba(229,50,45,0)}}
+
+/* ---- tables (_tools/levels/tables.css, appended to levels.css by apply.py) ----
+   1. Same Georgia as the rest of the text (cells used IBM Plex Mono). <code> inside a cell keeps its own font, and the
+      LaTeX page previews (.tx-tab) keep Latin Modern on purpose. Georgia's figures are old-style; tabular-nums keeps
+      columns of digits aligned.
+   2. A column is never narrower than its longest word: no "overflow-wrap:anywhere" splitting words such as
+      "Postcon-dition" across two lines. */
+table:not(.tx-tab) :is(td,th){font-family:var(--f-body,Georgia,'Times New Roman',Times,serif)!important;font-variant-numeric:tabular-nums}
+table :is(td,th){overflow-wrap:normal!important;word-break:normal!important;hyphens:manual!important}
+/* the access-modifier matrix (CSE-201/202): its 84px minimum per cell pushed the last column out of view */
+table.accm td{min-width:0!important}
+table.accm :is(td,th){padding-left:5px!important;padding-right:5px!important}
+/* grid tables (.tt) a little tighter, so wide comparison tables fit a 1280-px window without clipping a column */
+table.tt :is(td,th){padding-left:8px;padding-right:8px}
+
+/* ---- focus marks (user request 2026-12-08): a highlighted line, cell, region or figure part gets a red
+   boundary, and a highlighted line also gets a red arrow, instead of only a background tint.
+   Appended to css/levels.css by apply.py; selectors are prefixed with html so they win over style.css. ---- */
+:root{--fx:#D92D20;--fx-soft:rgba(217,45,32,.07)}
+:root[data-theme="dark"]{--fx:#FF6A5E;--fx-soft:rgba(255,106,94,.10)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fx:#FF6A5E;--fx-soft:rgba(255,106,94,.10)}}
+
+/* the current line of a code tracer / marked code lines: red box + arrow in the line-number gutter */
+html .cl.cur,html .cl.mk,html .cl.ca-sel{position:relative;outline:2px solid var(--fx);outline-offset:-2px;border-radius:3px;border-left-color:transparent}
+html .cl.cur::before,html .cl.mk::before,html .cl.ca-sel::before{content:"";position:absolute;left:3px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:9px solid var(--fx);border-right:0}
+html pre.code.nonum .cl{padding-left:18px}
+
+/* highlighted steps in lists (pseudo-code, system-call lists, step-through equations) */
+html .os-code li.cur,html .os-calls li.cur,html ol.scn li.cur,html .st-on .eqr.now,html .st-on li.now,html .lu-steps li.next{position:relative;outline:2px solid var(--fx);outline-offset:-1px;border-radius:4px;box-shadow:none;padding-right:22px}
+html .os-code li.cur::before,html .os-calls li.cur::before,html ol.scn li.cur::before,html .st-on .eqr.now::before,html .st-on li.now::before,html .lu-steps li.next::before{content:"";position:absolute;right:6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:9px solid var(--fx);border-left:0}
+
+/* highlighted table rows: red box round the whole row, arrow in front of the first cell */
+html table.tt tr.act td,html table.dbt tr.act td,html .mem tr.sel td,html .rx tbody tr.on td,html .as-tt tr.on td{box-shadow:inset 0 2px 0 var(--fx),inset 0 -2px 0 var(--fx)}
+html table.tt tr.act td:first-child,html table.dbt tr.act td:first-child,html .mem tr.sel td:first-child,html .rx tbody tr.on td:first-child,html .as-tt tr.on td:first-child{position:relative;box-shadow:inset 0 2px 0 var(--fx),inset 0 -2px 0 var(--fx),inset 2px 0 0 var(--fx)}
+html table.tt tr.act td:last-child,html table.dbt tr.act td:last-child,html .mem tr.sel td:last-child,html .rx tbody tr.on td:last-child,html .as-tt tr.on td:last-child{box-shadow:inset 0 2px 0 var(--fx),inset 0 -2px 0 var(--fx),inset -2px 0 0 var(--fx)}
+html table.tt tr.act td:first-child::before,html table.dbt tr.act td:first-child::before,html .mem tr.sel td:first-child::before,html .rx tbody tr.on td:first-child::before,html .as-tt tr.on td:first-child::before{content:"";position:absolute;left:3px;top:50%;margin-top:-5px;border:5px solid transparent;border-left:7px solid var(--fx);border-right:0}
+
+/* highlighted single cells and boxes */
+html td.hl,html th.hl,html .ruler .rc.hl,html .td-c.hl,html .cell.hl,html .plaGrid td.act,html table.os-pr thead th.cur,html .kcell.cur,html .kg-cell.sel,html .bit.mk,html .os-pg-c.on,html .brow span.hl{outline:2px solid var(--fx);outline-offset:-2px;border-radius:3px}
+html .js-chips .os-chip.hot,html .dk-tok.sel{outline-color:var(--fx)}
+html .ws-ref.now,html .fk-ref.cur,html .os-step.on,html .hn-peg.sel{border-color:var(--fx)}
+html .os-step.on{box-shadow:0 0 0 3px var(--fx-soft)}
+
+/* highlighted words in running text: a thin red box instead of a marker stripe */
+html .hl:not(td):not(th):not(.rc):not(.cell):not(.td-c){box-shadow:0 0 0 1.5px var(--fx);border-radius:3px;padding:0 .14em}
+html .v-els .hl{box-shadow:none;padding:0}
+
+/* figures and diagrams (SVG) */
+html .fg-hl .fg-box,html .fg-cellhl{stroke:var(--fx);stroke-width:2.6}
+html .dg-msg.dg-hl .dg-ln{stroke:var(--fx)}
+html .dg-msg.dg-hl .dg-ah{fill:var(--fx)}
+html .dg-msg.dg-hl .dg-mlbl{fill:var(--fx)}
+html .dg-frag.dg-hl .dg-fragbox,html .atm-x .dg-class.sel .dg-outline{stroke:var(--fx);stroke-width:2.6}
+html .st-on .blk.hl rect{stroke:var(--fx);stroke-width:2.6}
+html .al-cur{stroke:var(--fx)}
+html .ai-graph .gn-cur circle{stroke:var(--fx);stroke-width:3.4}
+html .ai-ls .ls-cur,html .ai-csp .csp-reg.cur,html .ai-csp .csp-node.cur,html .ai-mm .mm-node.cur rect,html .ai-mm .mm-node.cur polygon{stroke:var(--fx);stroke-width:3.2}
+
+/* point lists made from paragraphs that mixed several topics */
+ul.lv-pts,ol.lv-pts{margin-top:.2em}
+ul.lv-pts>li+li,ol.lv-pts>li+li{margin-top:.3em}
+.lv-more ul{margin:.1em 0 0;padding-left:1.2em}
+.lv-more ul>li+li{margin-top:.3em}
+
+/* ===== UX pass: every site checked against CSE-308 Topic 9 (WCAG 2.2 AA, Fitts's law, typography) ===== */
+
+/* --- Never colour alone: the red "new" dot has a text twin for screen readers --- */
+.nd-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* --- Readability: justified text keeps its straight edges; hyphenation stops wide word gaps ("rivers") --- */
+p,li,dd,.hook p{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+:is(code,kbd,pre,samp,a,h1,h2,h3,h4,button,summary,.btn,td,th,label) {-webkit-hyphens:manual;hyphens:manual}
+p :is(code,kbd,samp,a),li :is(code,kbd,samp,a){-webkit-hyphens:manual;hyphens:manual}
+/* never inside tables: words in table cells are not split (user rule, tables.css) */
+:is(table,.tbl) :is(p,li,dd,span,div){-webkit-hyphens:manual;hyphens:manual}
+
+/* --- Body text at least 16 px (tables included); captions and labels at least 12 px --- */
+body:not(:has(section.slide)) table:not(:is(.paper,.sheet,.tex-page) table) :is(td,th){font-size:max(16px,1em)}
+.dev-note,.vfacts p,.toolbar-links+.tl-note{font-size:16px}
+.devcard .dev-txt span.dev-tag,.dev-tag{font-size:12px}
+.dev-k{font-size:13px}
+
+/* --- Contrast: text 4.5:1 --- */
+/* line numbers and comments in the light code panels (were 2.3:1 and 4.3:1) */
+pre.code .cn{color:#69717F}
+:is(pre.code,.code) .tk-com{color:#5F6E64}
+:root[data-theme="dark"] pre.code .cn{color:#7A9496}
+:root[data-theme="dark"] :is(pre.code,.code) .tk-com{color:var(--tk-com)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) pre.code .cn{color:#7A9496}
+  :root:not([data-theme="light"]) :is(pre.code,.code) .tk-com{color:var(--tk-com)}
+}
+/* example tabs: the step number on the selected (accent) tab */
+.doc-series .n{opacity:.85}
+.doc-series a[aria-current=page] .n{opacity:1}
+/* code inside the printed-paper mock-ups stays dark on light in dark mode */
+.paper code,.sheet code{background:#F1F1F1;color:#111}
+/* dark mode: white text on an accent fill needs a slightly deeper fill (was 3.3–4.5:1) */
+:root[data-theme="dark"] :is(.btn.pri:not(#next),.badge.big,.skip,.dev-tag,.doc-series a[aria-current=page]){background-color:color-mix(in srgb,var(--ac) 80%,#000);border-color:color-mix(in srgb,var(--ac) 80%,#000)}
+:root[data-theme="dark"] .bit.on{background:color-mix(in srgb,var(--hi) 68%,#000);border-color:color-mix(in srgb,var(--hi) 68%,#000)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) :is(.btn.pri:not(#next),.badge.big,.skip,.dev-tag,.doc-series a[aria-current=page]){background-color:color-mix(in srgb,var(--ac) 80%,#000);border-color:color-mix(in srgb,var(--ac) 80%,#000)}
+  :root:not([data-theme="light"]) .bit.on{background:color-mix(in srgb,var(--hi) 68%,#000);border-color:color-mix(in srgb,var(--hi) 68%,#000)}
+}
+
+/* --- Target size: at least 24 x 24 px everywhere (WCAG 2.2); the padding is cancelled by a negative margin,
+       so the hit area grows while the layout stays where it was --- */
+.topnav a,td>a:only-child:not(.btn),.doc-toc li>a,.refsec>p>a:only-child,a.gc-learn{padding-block:4px;margin-block:-4px}
+a.jr-ex{padding-block:4px;margin:-1px 0 -4px}
+.topnav a{display:inline-block}
+/* "Show the answer": an invisible hit area around the line, so nothing moves */
+details.reveal>summary{position:relative}
+details.reveal>summary::before{content:"";position:absolute;inset:-5px 0}
+.chk-list input{flex:none;width:20px;height:20px;margin-top:3px}
+.chk-list label{padding-block:2px;cursor:pointer}
+
+/* --- Touch screens: 44 px targets (Fitts's law; Apple 44 pt / Material 48 dp) --- */
+@media (pointer:coarse){
+  .topnav a{padding-block:12px;margin-block:-12px}
+  details.reveal>summary::before{inset:-14px 0}
+  td>a:only-child:not(.btn),.doc-toc li>a,.refsec>p>a:only-child,a.gc-learn{padding-block:8px;margin-block:-8px}
+  a.jr-ex{padding-block:8px;margin:-5px 0 -8px}
+  .deck-foot .btn,.deck-foot #prev,.deck-foot #next{min-height:44px}
+  .head-tools .btn.sm,.bk-tools .btn.sm,.bk-seg-b,.deck-actions .btn.sm{min-height:44px;min-width:44px}
+  .seg button,.demo .row>.btn,.demo .row>button,.demo .row>input,.row>input[type=search],.row>input[type=text],.slide .row>.btn,.slide .row>button,.slide input[type=text],.slide input[type=number],.slide select,.vtabs button,.tpl-actions .btn,.doc-actions .btn,label.fld input,.bit{min-height:44px}
+  .bit{min-width:44px}
+  .fz-btn{width:44px;height:44px}
+  .chk-list input{width:24px;height:24px;margin-top:1px}
+}
+
+/* merged trace slides (CSE-201: the intro line now sits above the tracer on the same slide, see _levels/_merge.txt):
+   on short screens the code panel gives back the intro line's height, so the slide scrolls no more than before */
+@media (max-height:900px){body.deck-page .slide-inner>p.muted+[data-trace] .trace-code{max-height:min(calc(36vh - 44px),385px)}}
+
+/* ===================== annotation toolbar: one compact grid of equal cells (shared, 2026-12-10) ===================== */
+.anno-bar.anno-compact{--ac:30px;padding:6px;gap:0;width:max-content;max-width:96vw;position:relative}
+.anno-wrap.open .anno-bar.anno-compact{display:block}
+.anno-grid{display:grid;grid-template-columns:calc(var(--ac) * 1.45) repeat(9,var(--ac));grid-auto-rows:var(--ac);gap:4px}
+.anno-grid>*{margin:0;min-width:0}
+.anno-compact .anno-tool,.anno-compact .anno-page-btn{width:100%;height:100%;padding:0;display:grid;place-items:center;border-width:1px;flex:none;gap:0}
+.anno-compact .anno-tool .btn-ic,.anno-compact .anno-page-btn .btn-ic{width:16px;height:16px}
+/* Page: one tall cell over both rows, icon above the word */
+.anno-grid>.anno-page-btn{grid-row:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.anno-compact .anno-page-btn .btn-ic{width:20px;height:20px}
+.anno-page-btn span{font:700 11px var(--f-ui,var(--f-accessible,system-ui));line-height:1}
+.anno-compact .anno-clear{color:var(--bad)}
+.anno-compact .anno-clear:hover{border-color:var(--bad)}
+.anno-compact .anno-tool:not(.on):not(:disabled):hover{border-color:var(--accent)}
+/* colour cells: a round swatch centred in its cell */
+.anno-grid>.anno-swatch,.anno-grid>.anno-any{width:20px;height:20px;place-self:center}
+.anno-any{border-radius:50%;padding:0;cursor:pointer;border:2px solid var(--sheet);outline:1.5px solid var(--line);
+  background:radial-gradient(circle,var(--cc,transparent) 0 42%,transparent 44%),conic-gradient(#ef4444,#f59e0b,#eab308,#22c55e,#06b6d4,#3b82f6,#8b5cf6,#ec4899,#ef4444)}
+.anno-any.on,.anno-any[aria-expanded=true]{outline:2px solid var(--ink)}
+/* fade time: a small number + "s" filling one cell */
+.anno-compact .anno-fade{display:flex;align-items:center;justify-content:center;gap:0;width:100%;height:100%;border:1px solid var(--ink-3);border-radius:inherit;background:var(--sheet);font:600 11px var(--f-mono);color:var(--ink-2);cursor:text;border-radius:4px}
+.anno-compact .anno-fade-input{width:3ch;padding:0;border:0;background:transparent;text-align:right;font:600 11px var(--f-mono);color:var(--ink);min-height:0}
+.anno-compact .anno-fade-input:focus{outline:none}
+.anno-compact .anno-fade:focus-within{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+/* the "any colour" picker opens above the toolbar */
+.anno-picker{display:none;position:absolute;right:0;bottom:calc(100% + 6px);width:216px;padding:8px;background:var(--sheet-2);border:1.5px solid var(--line);border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.22);font:600 12px var(--f-ui,var(--f-head));color:var(--ink-2)}
+.anno-picker.open{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.anno-picker>*{min-width:0}
+.anno-more{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;justify-items:center}
+.anno-more .anno-swatch{width:20px;height:20px}
+.anno-sl{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:6px;font:600 12px var(--f-ui,var(--f-accessible,system-ui));color:var(--ink-2)}
+.anno-sl input{width:100%;margin:0;accent-color:var(--accent)}
+.anno-hue{-webkit-appearance:none;appearance:none;height:10px;border-radius:5px;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+.anno-lit{-webkit-appearance:none;appearance:none;height:10px;border-radius:5px;background:linear-gradient(90deg,#000,#888,#fff)}
+.anno-hue::-webkit-slider-thumb,.anno-lit::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #333}
+.anno-hue::-moz-range-thumb,.anno-lit::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #333}
+.anno-hexrow{display:flex;align-items:center;gap:6px}
+.anno-preview{width:26px;height:22px;border-radius:4px;border:1px solid var(--line);flex:none}
+.anno-hex{flex:1;min-width:0;width:100%;padding:3px 6px;font:600 12px var(--f-mono);border:1px solid var(--ink-3);border-radius:4px;background:var(--sheet);color:var(--ink)}
+/* touch screens: slightly bigger cells; narrow phones keep all 10 columns on screen */
+@media (pointer:coarse){.anno-bar.anno-compact{--ac:36px}}
+@media (pointer:coarse) and (max-width:440px){.anno-bar.anno-compact{--ac:31px}}
+
+/* ----- in-page confirm (Clear): stays inside full screen, unlike window.confirm() ----- */
+.anno-cf{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(10,15,25,.45)}
+.anno-cf-box{min-width:min(320px,90vw);max-width:90vw;padding:18px 20px 16px;background:var(--sheet);color:var(--ink);border:1.5px solid var(--line);border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.35);font:600 17px var(--f-head)}
+.anno-cf-box p{margin:0 0 16px;text-align:left}
+.anno-cf-actions{display:flex;justify-content:flex-end;gap:10px}
+.anno-cf-btn{min-width:88px;min-height:36px;padding:6px 14px;border-radius:4px;border:1px solid var(--ink-3);background:var(--sheet);color:var(--ink);font:700 15px var(--f-head);cursor:pointer}
+.anno-cf-btn:hover{border-color:var(--accent)}
+.anno-cf-ok{background:var(--bad);border-color:var(--bad);color:var(--sheet)}
+.anno-cf-ok:hover{filter:brightness(1.1);border-color:var(--bad)}
+.anno-cf-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (pointer:coarse){.anno-cf-btn{min-height:44px}}
+@supports (field-sizing:content){.anno-compact .anno-fade-input{width:auto;min-width:1ch;field-sizing:content;text-align:center}}

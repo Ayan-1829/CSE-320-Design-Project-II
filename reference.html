@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Reference – Design Project II (CSE 320)</title>
+<meta name="description" content="Quick reference for Design Project II (CSE 320): Git commands, Tailwind classes, Vue syntax, Django ORM queries, REST status codes and deployment settings on one searchable page.">
+<meta name="keywords" content="CSE 320, Design Project II, software architecture, Git, GitHub, pull requests, Tailwind CSS, design system, Vue.js, Vue Router, Pinia, Django, Django ORM, Supabase, REST API, Postman, deployment, Vercel, Netlify, Render, full stack project">
+<meta name="author" content="Design Project II Notes">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5B3CC4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0B19" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ayan-1829.github.io/CSE-320-Design-Project-II/reference.html">
+<link rel="icon" type="image/svg+xml" href="img/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Design Project II (CSE 320)">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Quick Reference – Design Project II (CSE 320)">
+<meta property="og:description" content="Quick reference for Design Project II (CSE 320): Git commands, Tailwind classes, Vue syntax, Django ORM queries, REST status codes and deployment settings on one searchable page.">
+<meta property="og:url" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/reference.html">
+<meta property="og:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/reference.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quick Reference – Design Project II (CSE 320)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quick Reference – Design Project II (CSE 320)">
+<meta name="twitter:description" content="Quick reference for Design Project II (CSE 320): Git commands, Tailwind classes, Vue syntax, Django ORM queries, REST status codes and deployment settings on one searchable page.">
+<meta name="twitter:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/reference.png?v=2">
+<meta name="twitter:image:alt" content="Quick Reference – Design Project II (CSE 320)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Design Project II", "item": "https://ayan-1829.github.io/CSE-320-Design-Project-II/"}, {"@type": "ListItem", "position": 2, "name": "Quick Reference", "item": "https://ayan-1829.github.io/CSE-320-Design-Project-II/reference.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- book --><link rel="stylesheet" href="css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="css/levels.css"><!-- /levels -->
+</head>
+<body class="index-page">
+<a class="skip" href="#main">Skip to content</a>
+<div class="page-simple">
+<header class="site-header">
+<a class="brand" href="index.html" aria-label="Design Project II — home"><img src="img/logo.svg" alt="Design Project II" width="250" height="47"></a>
+<div class="head-tools"><button type="button" class="btn sm" id="btn-theme" aria-pressed="false" aria-label="Toggle dark mode"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg><span>Dark mode</span></button></div>
+<nav class="topnav" aria-label="Primary"><a href="index.html">All topics</a><a href="practice.html">Practice</a><a href="reference.html" aria-current="page">Quick reference</a><a href="projects.html">Lab reports</a><a href="resources.html">Resources</a><a href="course.html">Course outline</a></nav>
+</header>
+<main id="main">
+<h1>Quick reference</h1><p class="lead" style="margin:12px 0 16px">Commands, patterns and checklists from the whole course on one searchable page.</p><div class="row" style="margin-bottom:18px"><label class="fld" style="flex:1">Search<input type="text" id="refq" placeholder="e.g. git rebase, v-model, select_related, 409, CORS" autocomplete="off" style="width:100%"></label></div><p id="refnone" class="muted" hidden>No section matches.</p><section class="refsec"><h3>Architecture</h3><div class="scrollx"><table class="doc"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>HLD</td><td>systems, containers, how they connect and where they run</td></tr><tr><td>LLD</td><td>modules, classes, tables, endpoints inside one container</td></tr><tr><td>C4</td><td>context → containers → components → code</td></tr><tr><td>ADR</td><td>one decision: context, options, decision, consequences</td></tr><tr><td>Quality attributes</td><td>performance, scalability, security, availability, maintainability, usability</td></tr></tbody></table></div></section><section class="refsec"><h3>Git: everyday</h3><pre class="code bash">git status                       # what changed?
+git switch -c feature/FR-04-book  # new branch
+git add -p                       # stage hunks interactively
+git commit -m &quot;feat(booking): book a free slot (FR-04)&quot;
+git push -u origin feature/FR-04-book
+git switch main &amp;&amp; git pull      # update main
+git log --oneline --graph --all  # history</pre></section><section class="refsec"><h3>Git: fixing things</h3><pre class="code bash">git restore file.py              # discard unstaged changes
+git restore --staged file.py     # unstage
+git commit --amend               # fix the last (unpushed) commit
+git revert &lt;sha&gt;                 # undo a pushed commit safely
+git stash / git stash pop        # park work in progress
+git merge main                   # bring main into your branch
+git rebase main                  # replay your commits on main (unshared branches only)</pre></section><section class="refsec"><h3>Pull requests</h3><ul><li>Small (under ~400 lines), one purpose, linked issue.</li><li>Description: what, why, how to test, screenshots.</li><li>Reviewer: correctness, security, tests, readability — comment on code, not people.</li><li>Merge only with approval and green CI; delete the branch.</li></ul></section><section class="refsec"><h3>Tailwind essentials</h3><div class="scrollx"><table class="doc"><thead><tr><th>Classes</th><th>Meaning</th></tr></thead><tbody><tr><td>p-4 px-4 py-2 m-2 gap-4</td><td>spacing (1 step = 0.25rem)</td></tr><tr><td>text-sm text-lg font-bold</td><td>type</td></tr><tr><td>bg-primary-600 text-white</td><td>colours (theme tokens)</td></tr><tr><td>rounded-lg shadow border</td><td>shape</td></tr><tr><td>flex items-center justify-between</td><td>flexbox</td></tr><tr><td>grid grid-cols-1 md:grid-cols-3</td><td>responsive grid</td></tr><tr><td>hover: focus-visible: disabled: dark:</td><td>state variants</td></tr><tr><td>sm: md: lg: xl:</td><td>640 / 768 / 1024 / 1280 px and up</td></tr></tbody></table></div></section><section class="refsec"><h3>Vue template syntax</h3><div class="scrollx"><table class="doc"><thead><tr><th>Syntax</th><th>Meaning</th></tr></thead><tbody><tr><td>{{ x }}</td><td>text</td></tr><tr><td>:attr="x"</td><td>bind an attribute or prop</td></tr><tr><td>@click="f"</td><td>event</td></tr><tr><td>v-model="x"</td><td>two-way input binding</td></tr><tr><td>v-if / v-else-if / v-else</td><td>conditional</td></tr><tr><td>v-for="a in list" :key="a.id"</td><td>list</td></tr><tr><td>&lt;slot /&gt;, #name</td><td>pass markup in</td></tr></tbody></table></div></section><section class="refsec"><h3>Vue script setup</h3><pre class="code js">import { ref, reactive, computed, watch, onMounted } from &#x27;vue&#x27;
+const count = ref(0)                 // count.value in script
+const form = reactive({ reason: &#x27;&#x27; })
+const double = computed(() =&gt; count.value * 2)
+watch(count, (n, old) =&gt; { /* side effect */ })
+onMounted(() =&gt; { /* load data */ })
+const props = defineProps({ time: String })
+const emit = defineEmits([&#x27;book&#x27;])</pre></section><section class="refsec"><h3>Router and Pinia</h3><pre class="code js">{ path: &#x27;/doctors/:id&#x27;, component: () =&gt; import(&#x27;./DoctorView.vue&#x27;), props: true,
+  meta: { requiresAuth: true } }
+router.beforeEach((to) =&gt; { if (to.meta.requiresAuth &amp;&amp; !auth.isLoggedIn) return &#x27;/login&#x27; })
+router.push({ name: &#x27;mine&#x27; })
+
+export const useAuthStore = defineStore(&#x27;auth&#x27;, () =&gt; { const user = ref(null); return { user } })
+const { user } = storeToRefs(useAuthStore())</pre></section><section class="refsec"><h3>Django ORM</h3><pre class="code py">Model.objects.all() / .filter(a=1, b__gte=2) / .exclude() / .get(pk=1)
+.order_by(&#x27;-start&#x27;) .count() .exists() .first() .values(&#x27;name&#x27;)
+.select_related(&#x27;fk__fk&#x27;)      # joins (FK, one-to-one)
+.prefetch_related(&#x27;reverse_set&#x27;)  # extra query (reverse FK, M2M)
+.annotate(n=Count(&#x27;slots&#x27;))
+Model.objects.create(...)  obj.save()  qs.update(...)  obj.delete()
+with transaction.atomic(): Slot.objects.select_for_update().get(pk=1)</pre></section><section class="refsec"><h3>Migrations</h3><pre class="code bash">python manage.py makemigrations   # write migration files
+python manage.py migrate          # apply them
+python manage.py showmigrations   # status
+python manage.py sqlmigrate app 0001   # show SQL
+python manage.py makemigrations --merge  # after two branches both added one</pre></section><section class="refsec"><h3>HTTP status codes</h3><div class="scrollx"><table class="doc"><thead><tr><th>Code</th><th>Use</th></tr></thead><tbody><tr><td>200</td><td>OK</td></tr><tr><td>201</td><td>Created (+ Location)</td></tr><tr><td>204</td><td>No Content</td></tr><tr><td>400</td><td>invalid input</td></tr><tr><td>401</td><td>not authenticated</td></tr><tr><td>403</td><td>not allowed</td></tr><tr><td>404</td><td>not found</td></tr><tr><td>409</td><td>conflict (slot taken)</td></tr><tr><td>429</td><td>rate limited</td></tr><tr><td>500</td><td>server error</td></tr></tbody></table></div></section><section class="refsec"><h3>REST design rules</h3><ul><li>Plural nouns: /doctors, /appointments/101</li><li>Methods are the verbs: GET, POST, PUT, PATCH, DELETE</li><li>Version: /api/v1</li><li>Filter, sort, page with query parameters</li><li>One error format; never 200 with an error</li><li>Filter by the authenticated user on the server</li></ul></section><section class="refsec"><h3>DRF building blocks</h3><pre class="code py">class XSerializer(serializers.ModelSerializer):
+    class Meta: model = X; fields = [&#x27;id&#x27;, ...]; read_only_fields = [...]
+class XViewSet(viewsets.ModelViewSet):
+    serializer_class = XSerializer
+    permission_classes = [IsAuthenticated]
+    def get_queryset(self): return X.objects.filter(owner=self.request.user)
+    def perform_create(self, s): s.save(owner=self.request.user)
+router.register(&#x27;xs&#x27;, XViewSet, basename=&#x27;x&#x27;)</pre></section><section class="refsec"><h3>Postman tests</h3><pre class="code js">pm.test(&quot;201&quot;, () =&gt; pm.response.to.have.status(201));
+pm.expect(pm.response.json().status).to.eql(&quot;booked&quot;);
+pm.expect(pm.response.responseTime).to.be.below(500);
+pm.environment.set(&quot;apptId&quot;, pm.response.json().id);
+// use {{baseUrl}} and {{token}} in requests</pre></section><section class="refsec"><h3>Deployment settings</h3><div class="scrollx"><table class="doc"><thead><tr><th>Setting</th><th>Staging value</th></tr></thead><tbody><tr><td>DEBUG</td><td>False</td></tr><tr><td>SECRET_KEY</td><td>from the environment, never in git</td></tr><tr><td>ALLOWED_HOSTS</td><td>the Render host name</td></tr><tr><td>DATABASE_URL</td><td>the managed Postgres</td></tr><tr><td>CORS_ALLOWED_ORIGINS</td><td>the Vercel/Netlify URL</td></tr><tr><td>VITE_API_URL</td><td>the API URL, set before the build</td></tr><tr><td>SPA rewrite</td><td>/* → /index.html</td></tr><tr><td>start command</td><td>gunicorn project.wsgi</td></tr></tbody></table></div></section>
+</main>
+<footer class="site-foot small muted"><p>Design Project II (CSE 320) · interactive course notes, version 1. Independent study notes that follow the course’s lab topics at Green University of Bangladesh; they are not an official university page. <a href="resources.html">Further learning</a> · <a href="reference.html">Quick reference</a></p></footer>
+</div>
+<!-- levels --><script src="js/levels.js"></script><!-- /levels -->
+<script src="js/core.js"></script>
+<script src="js/hl.js"></script>
+<script>document.querySelectorAll("pre.code").forEach(function(p){HL.render(p);});
+(function () {
+  var q = document.getElementById("refq"), none = document.getElementById("refnone");
+  var secs = Array.prototype.slice.call(document.querySelectorAll(".refsec"));
+  q.addEventListener("input", function () {
+    var t = q.value.trim().toLowerCase(), shown = 0;
+    secs.forEach(function (s) { var ok = !t || s.textContent.toLowerCase().indexOf(t) >= 0; s.hidden = !ok; if (ok) shown++; });
+    none.hidden = shown > 0;
+  });
+})();</script>
+<script src="js/analytics.js"
+        data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
+        data-project="CSE-320 Design Project II"></script>
+<script src="js/course-events.js"></script>
+<!-- help --><script src="js/help-data.js"></script><script src="js/help.js"></script><script src="js/feedback.js"></script><script src="js/progress.js"></script><!-- /help -->
+<!-- book --><script src="js/gamekeys.js"></script><script src="js/book-data.js"></script><script src="js/book.js"></script><!-- /book -->
+</body>
+</html>

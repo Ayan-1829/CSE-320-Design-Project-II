@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Architecture: High Level and Low Level – Topic 1 | Design Project II (CSE 320)</title>
+<meta name="description" content="Turn the design from Design Project I into an architecture: quality attributes, architectural styles, monolith vs microservices, the C4 model, the technology stack, ADRs, the deployment view, and low-level design of modules, services and the API contract. Interactive slides, code, tools and a quiz for topic 1 of Design Project II (CSE 320).">
+<meta name="keywords" content="software architecture, high level design, low level design, HLD, LLD, C4 model, system context diagram, container diagram, component diagram, layered architecture, client server, monolith, microservices, architecture decision record, ADR, quality attributes, tech stack, Design Project II">
+<meta name="author" content="Design Project II Notes">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5B3CC4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0B19" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/01-system-architecture.html">
+<link rel="icon" type="image/svg+xml" href="../img/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Design Project II (CSE 320)">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="System Architecture: High Level and Low Level – Topic 1 | Design Project II (CSE 320)">
+<meta property="og:description" content="Turn the design from Design Project I into an architecture: quality attributes, architectural styles, monolith vs microservices, the C4 model, the technology stack, ADRs, the deployment view, and low-level design of modules, services and the API contract. Interactive slides, code, tools and a quiz for topic 1 of Design Project II (CSE 320).">
+<meta property="og:url" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/01-system-architecture.html">
+<meta property="og:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/01-system-architecture.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="System Architecture: High Level and Low Level – Topic 1 | Design Project II (CSE 320)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="System Architecture: High Level and Low Level – Topic 1 | Design Project II (CSE 320)">
+<meta name="twitter:description" content="Turn the design from Design Project I into an architecture: quality attributes, architectural styles, monolith vs microservices, the C4 model, the technology stack, ADRs, the deployment view, and low-level design of modules, services and the API contract. Interactive slides, code, tools and a quiz for topic 1 of Design Project II (CSE 320).">
+<meta name="twitter:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/01-system-architecture.png?v=2">
+<meta name="twitter:image:alt" content="System Architecture: High Level and Low Level – Topic 1 | Design Project II (CSE 320)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "System Architecture: High Level and Low Level", "description": "Turn the design from Design Project I into an architecture: quality attributes, architectural styles, monolith vs microservices, the C4 model, the technology stack, ADRs, the deployment view, and low-level design of modules, services and the API contract.", "position": 1, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "inLanguage": "en", "isAccessibleForFree": true, "teaches": ["Architecture = the structure of a system and the decisions that are expensive to change; it is driven by quality attributes (NFRs).", "Common styles: layered, client–server, MVC/MVT, monolith, microservices, event-driven; a student team should build a modular monolith.", "The C4 model zooms from system context to containers to components to code.", "CampusCare: Vue SPA on a CDN → Django REST API → PostgreSQL, with SMS and e-mail as external services.", "Record important choices in ADRs (context, decision, consequences) inside the repository.", "Low-level design: Django apps with clear responsibilities, thin views, rules in services, and an agreed API contract."], "keywords": "software architecture, high level design, low level design, HLD, LLD, C4 model, system context diagram, container diagram, component diagram, layered architecture, client server, monolith, microservices, architecture decision record, ADR, quality attributes, tech stack, Design Project II", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/01-system-architecture.html", "image": "https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/01-system-architecture.png", "isPartOf": {"@type": "Course", "name": "Design Project II", "courseCode": "CSE 320", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
+</head>
+<body class="deck-page">
+<div class="sr-only" id="live" aria-live="polite"></div>
+<header class="deck-bar">
+  <a class="home-link" href="../index.html" aria-label="Home: all topics"><img src="../img/logo-mark.svg" alt="" width="26" height="26"><span>Home</span></a>
+  <div class="deck-title"><span class="badge">1</span><span>System Architecture: High Level and Low Level</span></div>
+  <div class="deck-actions">
+    <button type="button" class="btn sm" id="btn-menu" aria-expanded="false" aria-controls="slide-menu" aria-label="Slides"><svg class="btn-ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="3" rx="1"></rect><rect x="3" y="10.5" width="18" height="3" rx="1"></rect><rect x="3" y="16.5" width="18" height="3" rx="1"></rect></svg><span>Slides</span></button>
+    <button type="button" class="btn sm" id="btn-theme" aria-pressed="false" aria-label="Toggle dark mode"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg><span>Dark mode</span></button>
+    <button type="button" class="btn sm" id="btn-fs" aria-pressed="false" aria-label="Full screen"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg><span>Full screen</span></button>
+  </div>
+</header>
+<div class="deck-progress"><i id="progress-fill"></i></div>
+<main class="deck" id="deck">
+<section data-lv="1" class="slide title-slide" data-title="System Architecture: High Level and Low Level" aria-label="System Architecture: High Level and Low Level" tabindex="-1"><div class="slide-inner">
+<span class="topic-art" data-art="1" aria-hidden="true"></span>
+<span class="badge big">1</span>
+<p class="kicker">Topic 1 of 8 · Labs 1–2</p>
+<h1>System Architecture: High Level and Low Level</h1>
+<p class="lead">Turn the design from Design Project I into an architecture: quality attributes, architectural styles, monolith vs microservices, the C4 model, the technology stack, ADRs, the deployment view, and low-level design of modules, services and the API contract.</p>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">Two teams were given the same SRS. One started coding on day one; by week six their login code was copied into four places and nobody could change the database. The other spent the first week drawing four boxes and writing three decisions down — and finished early.</p><p><b>Architecture</b> is the set of decisions that are expensive to change later. Making them on purpose, and writing them down, keeps a team of four from building four different systems.</p><p>This topic covers high-level design (styles, C4 diagrams, stack, deployment) and low-level design (modules, services, API contract).</p></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · Labs 1–2</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">What architecture is</a></li><li><a href="#n=7">Choosing an architecture</a></li><li><a href="#n=12">High-level design</a></li><li><a href="#n=24">Low-level design</a></li></ol>
+</div></section>
+<section data-lv="1" class="slide " data-title="From design to architecture" aria-label="From design to architecture" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 1 of 19</p><h2>From design to architecture</h2><div class="cols "><div><ul><li>In Design Project I you described <b>what</b> the system must do: SRS, DFDs, use cases, sequence and class diagrams, wireframes.</li><li>Now you decide <b>how it will be built</b>: which parts exist, what each part is responsible for, and how they talk to each other.</li><li><b>Software architecture</b> = the fundamental structure of a system: its components, their relationships, and the principles that guide its design and evolution.</li><li>Architecture decisions are the expensive ones to change later: the language, the database, the split between frontend and backend.</li></ul></div><div><div class="callout"><b>High-level design (HLD)</b>: the big boxes — systems, containers, how they connect, where they run.<br><br><b>Low-level design (LLD)</b>: inside one box — modules, classes, functions, database tables, API endpoints and their data.</div></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Architecture is driven by quality attributes" aria-label="Architecture is driven by quality attributes" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 2 of 19</p><h2>Architecture is driven by quality attributes</h2><div class="scrollx"><table class="doc"><thead><tr><th>Quality attribute</th><th>Question for CampusCare</th><th>Typical decision</th></tr></thead><tbody><tr><td>Performance</td><td>Can the slot list load in under 1 s on a phone?</td><td>paginate the API, index the database, cache static files on a CDN</td></tr><tr><td>Scalability</td><td>What happens at 9:00 on the first exam day, when 500 students book at once?</td><td>stateless API servers that can be duplicated; a database transaction per booking</td></tr><tr><td>Security</td><td>Who may see a patient’s appointment?</td><td>token authentication, permission checks in every view, HTTPS everywhere</td></tr><tr><td>Availability</td><td>What if the server restarts during booking?</td><td>a health check, automatic restart, the booking in one transaction</td></tr><tr><td>Maintainability</td><td>Can a new team member add a feature in a week?</td><td>clear layers, small apps, tests, code review</td></tr><tr><td>Usability / accessibility</td><td>Can a screen-reader user book?</td><td>semantic HTML, a shared component library, contrast tokens</td></tr></tbody></table></div><p data-lv="2" class="small">These are the non-functional requirements (NFRs) you wrote in the SRS. Architecture is how you meet them.</p>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Architecture is driven by quality attributes — in depth" aria-label="Architecture is driven by quality attributes — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 2 of 19</p><h2>Architecture is driven by quality attributes — in depth</h2><ul><li>Vague attributes (“fast”, “secure”) cannot drive decisions. The SEI writes each one as a <b>quality attribute scenario</b>: source, stimulus, environment, artifact, response and a measurable response measure — e.g. “500 students (source) book (stimulus) at 9:00 on exam day (environment); the booking API (artifact) confirms each booking (response) within 2 s for 95% of requests (measure)”.</li><li>Attributes trade off: more security layers cost performance, more caching costs consistency. Methods such as ATAM review an architecture by walking through the most important scenarios and finding these trade-off points.</li></ul>
+</div></section>
+
+<section data-lv="1" class="slide " data-title="Architectural styles" aria-label="Architectural styles" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 3 of 19</p><h2>Architectural styles</h2><div class="tgrid"><div class="tcard"><h4>Layered</h4><p>Presentation → business logic → data access → database. Each layer uses only the one below. Simple and familiar.</p></div><div class="tcard"><h4>Client–server</h4><p>Many clients (browsers, mobile apps) call one server over a network. The server holds the data and the rules.</p></div><div class="tcard"><h4>MVC / MVT</h4><p>Model (data), View (what the user sees), Controller (handles input). Django calls it Model–View–Template.</p></div><div class="tcard"><h4>Monolith</h4><p>One deployable application. Easy to build, test and deploy; can become tangled if not modular.</p></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Architectural styles (cont.)" aria-label="Architectural styles (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 3 of 19</p><h2>Architectural styles (cont.)</h2><div class="tgrid"><div class="tcard"><h4>Microservices</h4><p>Many small services, each with its own database, deployed separately. Scales teams, but adds network calls, monitoring and data consistency problems.</p></div><div class="tcard"><h4>Event-driven</h4><p>Components publish events (“appointment booked”) and others react (send the SMS) through a queue.</p></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Which style fits?" aria-label="Which style fits?" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Which style fits?</h2><div data-demo="arch-style"></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Monolith or microservices?" aria-label="Monolith or microservices?" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 19</p><h2>Monolith or microservices?</h2><div class="vs"><div><h4>Modular monolith (our choice)</h4><ul><li>one Django project with separate apps: accounts, scheduling, booking, notifications</li><li>one database, real transactions</li><li>one deployment, one log, simple debugging</li><li>can be split later along the app boundaries</li></ul></div><div><h4>Microservices</h4><ul><li>needed when many teams must deploy independently, or parts need very different scaling</li><li>every call between services can fail or be slow</li><li>data spread over many databases: no simple joins or transactions</li><li>more infrastructure: service discovery, tracing, many pipelines</li></ul></div></div><div class="callout">“Almost all the successful microservice stories have started with a monolith that got too big and was broken up.” — Martin Fowler. A student team should build a well-structured monolith.</div>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Monolith or microservices? — in depth" aria-label="Monolith or microservices? — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 19</p><h2>Monolith or microservices? — in depth</h2><ul><li><b>Conway’s law</b>: a system’s structure mirrors the communication structure of the team that builds it — three students make one deployable well, not seven.</li><li>When a monolith does need splitting, the <b>strangler fig</b> pattern moves one capability at a time behind the same entry point (a proxy routes, say, <code>/notifications</code> to a new service) until the old code can be deleted; a “big rewrite” usually fails.</li><li>Keep the Django apps’ boundaries clean (no reaching into another app’s models) so that a later split is possible.</li></ul>
+</div></section>
+
+<section data-lv="1" class="slide " data-title="CampusCare: the high-level architecture" aria-label="CampusCare: the high-level architecture" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 6 of 19</p><h2>CampusCare: the high-level architecture</h2><ul><li>A <b>single-page application</b> (SPA) in Vue runs in the browser and is served as static files from a CDN.</li><li>It calls a <b>REST API</b> (Django REST Framework) with JSON over HTTPS.</li><li>The API owns the business rules and talks to <b>PostgreSQL</b> through the Django ORM.</li><li>External services: an SMS gateway and e-mail for reminders.</li><li data-lv="2">This is a <b>three-tier, client–server</b> architecture with a <b>layered</b> backend.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="CampusCare: the high-level architecture (cont.)" aria-label="CampusCare: the high-level architecture (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 6 of 19</p><h2>CampusCare: the high-level architecture (cont.)</h2><figure class="fig" data-fig="arch-hl"><figcaption>CampusCare: browser, API, database and external services.</figcaption></figure>
+</div></section>
+<section data-lv="1" class="slide " data-title="The C4 model: zoom levels for architecture" aria-label="The C4 model: zoom levels for architecture" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 7 of 19</p><h2>The C4 model: zoom levels for architecture</h2><div class="scrollx"><table class="doc"><thead><tr><th>Level</th><th>Shows</th><th>Audience</th></tr></thead><tbody><tr><td>1. System context</td><td>the system as one box, its users and the external systems it talks to</td><td>everyone, including non-technical people</td></tr><tr><td>2. Containers</td><td>the separately running parts: web app, API, database, worker</td><td>the whole team</td></tr><tr><td>3. Components</td><td>the main parts inside one container (Django apps, services)</td><td>developers of that container</td></tr><tr><td>4. Code</td><td>classes and functions (UML class diagrams)</td><td>usually generated from the code, if at all</td></tr></tbody></table></div><p data-lv="2" class="small">Simon Brown’s C4 model: like zooming a map from country to city to street. “Container” here means anything that runs separately, not only Docker containers.</p>
+</div></section>
+<section data-lv="1" class="slide " data-title="C4 level 1: system context" aria-label="C4 level 1: system context" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 8 of 19</p><h2>C4 level 1: system context</h2><figure class="fig" data-fig="c4-context"><figcaption>CampusCare, its three kinds of users, the SMS provider and the university ID directory.</figcaption></figure>
+</div></section>
+<section data-lv="2" class="slide " data-title="C4 level 2: containers" aria-label="C4 level 2: containers" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 9 of 19</p><h2>C4 level 2: containers</h2><figure class="fig" data-fig="c4-container"><figcaption>Inside CampusCare: web app, API, database and the reminder worker, each with its technology.</figcaption></figure>
+</div></section>
+<section data-lv="2" class="slide " data-title="C4 level 3: components of the API" aria-label="C4 level 3: components of the API" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 10 of 19</p><h2>C4 level 3: components of the API</h2><figure class="fig" data-fig="c4-component"><figcaption>Each Django app is a component with one responsibility.</figcaption></figure>
+</div></section>
+<section data-lv="2" class="slide " data-title="Choosing the technology stack" aria-label="Choosing the technology stack" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 11 of 19</p><h2>Choosing the technology stack</h2><div class="scrollx"><table class="doc"><thead><tr><th>Part</th><th>Choice</th><th>Why</th><th>Alternative</th></tr></thead><tbody><tr><td>Frontend</td><td>Vue 3 + Vite + Tailwind CSS</td><td>gentle learning curve, single-file components, fast dev server</td><td>React, Svelte</td></tr><tr><td>Backend</td><td>Django + Django REST Framework</td><td>batteries included: ORM, admin, auth, migrations; Python is taught here</td><td>Express (Node), Laravel, Spring Boot</td></tr><tr><td>Database</td><td>PostgreSQL</td><td>reliable, free, real transactions and constraints</td><td>Supabase (hosted Postgres + auth + auto API), MySQL</td></tr><tr><td>Hosting (staging)</td><td>Vercel or Netlify for the SPA; Render for the API and database</td><td>free tiers, deploy on every push</td><td>Railway, Fly.io, a university VM</td></tr></tbody></table></div><div class="callout">Record each important decision in an <b>Architecture Decision Record</b> (next slides). Future you will forget why you chose Django over Express.</div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Architecture decision records (ADR)" aria-label="Architecture decision records (ADR)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 12 of 19</p><h2>Architecture decision records (ADR)</h2><div class="co-h">docs/adr/003-django-rest-framework.md</div><pre class="code plain"># ADR-003: Use Django REST Framework for the API
+
+Status: Accepted (week 2)
+
+## Context
+We need a REST API with authentication, an admin panel for
+the receptionist, and database migrations. All four members
+know Python; two know JavaScript.
+
+## Decision
+Build the API with Django 5 and Django REST Framework.</pre>
+</div></section>
+<section data-lv="2" class="slide " data-title="Architecture decision records (ADR) (cont.)" aria-label="Architecture decision records (ADR) (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 12 of 19</p><h2>Architecture decision records (ADR) (cont.)</h2><pre data-start="13" class="code plain">## Consequences
++ Admin panel and auth for free; one language for the backend.
+- Two languages in the project (Python and JavaScript).
+- Synchronous by default; fine for our load (about 500 users).</pre><div class="co-h">Why this format works</div><ul><li>One short Markdown file per decision, numbered, kept in the repository.</li><li><b>Context</b>: the forces at play. <b>Decision</b>: what you chose. <b>Consequences</b>: the good and the bad.</li><li>Never edit an accepted ADR: write a new one that <i>supersedes</i> it.</li><li>Reviewers and new members read the ADRs before the code.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Deployment view" aria-label="Deployment view" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 13 of 19</p><h2>Deployment view</h2><ul><li>Where does each container run?</li><li>The Vue build (HTML, JS, CSS) is uploaded to a CDN by Vercel or Netlify.</li><li>The Django API runs as a web service on Render, started by gunicorn.</li><li>PostgreSQL runs as a managed database (Render or Supabase).</li><li>Secrets (database URL, SMS key) are environment variables, never in the repository.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Deployment view (cont.)" aria-label="Deployment view (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 13 of 19</p><h2>Deployment view (cont.)</h2><figure class="fig" data-fig="deploy-dp2"><figcaption>Staging deployment (topic 8 builds it).</figcaption></figure>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="Scaling the deployment" aria-label="Scaling the deployment" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 13 of 19</p><h2>Scaling the deployment</h2><ul><li><b>Vertical</b> scaling = a bigger server; simple, but has a ceiling and one point of failure. <b>Horizontal</b> scaling = more copies behind a load balancer.</li><li>Horizontal scaling needs <b>stateless</b> API servers: no sessions or uploaded files on local disk — tokens in headers, files in object storage (S3, Supabase Storage).</li><li>The database is usually the bottleneck: add indexes first, then a <b>connection pooler</b> (PgBouncer, Supabase’s pooler) because each Django worker holds a connection, then <b>read replicas</b> for read-heavy pages.</li><li>Static files and the Vue build go to a <b>CDN</b>, so the API only serves JSON.</li><li>Measure before scaling: a load test (k6, Locust) at the 9:00 exam-day load shows which of these you actually need.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Low-level design: inside the API" aria-label="Low-level design: inside the API" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 14 of 19</p><h2>Low-level design: inside the API</h2><figure class="fig" data-fig="layers"><figcaption>Layers inside the backend.</figcaption></figure>
+</div></section>
+<section data-lv="2" class="slide " data-title="Low-level design: inside the API (cont.)" aria-label="Low-level design: inside the API (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 14 of 19</p><h2>Low-level design: inside the API (cont.)</h2><ul><li><b>URL routing</b>: <code>/api/v1/appointments/</code> → a view.</li><li><b>Views (ViewSets)</b>: check permissions, call a service, return a response.</li><li><b>Serializers</b>: validate input JSON, turn models into JSON.</li><li><b>Services</b>: business rules in plain functions: <code>book_slot(user, slot)</code>.</li><li><b>Models</b>: tables, fields and relationships; the ORM writes the SQL.</li><li>Rule of thumb: views stay thin; rules go in services where they can be unit-tested.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="LLD: modules and responsibilities" aria-label="LLD: modules and responsibilities" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 15 of 19</p><h2>LLD: modules and responsibilities</h2><div class="scrollx"><table class="doc"><thead><tr><th>Django app</th><th>Models</th><th>Endpoints</th><th>Rules it owns</th></tr></thead><tbody><tr><td>accounts</td><td>User (role: student, doctor, receptionist)</td><td>/auth/login, /auth/me</td><td>who may do what</td></tr><tr><td>scheduling</td><td>Doctor, Specialty, Slot</td><td>/doctors, /doctors/{id}/slots</td><td>slots cannot overlap; only receptionists publish</td></tr><tr><td>booking</td><td>Appointment, VisitNote</td><td>/appointments, /appointments/{id}</td><td>one appointment per slot; book 1–7 days ahead; cancel up to 2 h before</td></tr><tr><td>notifications</td><td>Reminder</td><td>— (scheduled job)</td><td>send one SMS 24 h before</td></tr></tbody></table></div><p class="small">Each app has high <b>cohesion</b> (everything inside belongs together) and low <b>coupling</b> (apps talk only through a few functions).</p>
+</div></section>
+<section data-lv="2" class="slide " data-title="LLD: a service function and its contract" aria-label="LLD: a service function and its contract" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 16 of 19</p><h2>LLD: a service function and its contract</h2><div class="co-h">booking/services.py</div><pre class="code py"># booking/services.py
+from datetime import timedelta
+from django.db import transaction
+from django.utils import timezone
+from .models import Appointment
+
+class BookingError(Exception):
+    pass
+
+@transaction.atomic
+def book_slot(user, slot, reason=&quot;&quot;):
+    &quot;&quot;&quot;Book `slot` for `user`. Raises BookingError if not allowed.&quot;&quot;&quot;
+    slot = type(slot).objects.select_for_update().get(pk=slot.pk)
+    if slot.booked:</pre>
+</div></section>
+<section data-lv="2" class="slide " data-title="LLD: a service function and its contract (cont.)" aria-label="LLD: a service function and its contract (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 16 of 19</p><h2>LLD: a service function and its contract (cont.)</h2><pre data-start="15" class="code py">        raise BookingError(&quot;This slot is already booked.&quot;)
+    days = (slot.start.date() - timezone.localdate()).days
+    if not 1 &lt;= days &lt;= 7:
+        raise BookingError(&quot;Book 1 to 7 days ahead.&quot;)
+    slot.booked = True
+    slot.save(update_fields=[&quot;booked&quot;])
+    return Appointment.objects.create(slot=slot, patient=user, reason=reason)</pre><div class="co-h">Design notes</div><ul><li>The rule from the SRS (“1 to 7 days ahead”) lives in exactly one place.</li><li><code>@transaction.atomic</code> + <code>select_for_update()</code>: two students clicking the same slot at the same moment cannot both get it.</li><li>The view only calls <code>book_slot</code> and turns <code>BookingError</code> into HTTP 409 or 400.</li><li>This function is easy to unit-test without HTTP (Design Project III, topic 5).</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="LLD: the API contract" aria-label="LLD: the API contract" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 17 of 19</p><h2>LLD: the API contract</h2><div class="scrollx"><table class="doc"><thead><tr><th>Method and path</th><th>Who</th><th>Request body</th><th>Success</th><th>Errors</th></tr></thead><tbody><tr><td>GET /api/v1/doctors</td><td>anyone</td><td>—</td><td>200 list</td><td>—</td></tr><tr><td>GET /api/v1/doctors/{id}/slots?free=true</td><td>anyone</td><td>—</td><td>200 list</td><td>404</td></tr><tr><td>POST /api/v1/appointments</td><td>student</td><td>{"slot_id": 12, "reason": "…"}</td><td>201 + Location</td><td>400, 401, 404, 409</td></tr><tr><td>PATCH /api/v1/appointments/{id}</td><td>owner</td><td>{"status": "cancelled"}</td><td>200</td><td>400, 401, 403, 404</td></tr><tr><td>DELETE /api/v1/appointments/{id}</td><td>owner</td><td>—</td><td>204</td><td>401, 403, 404</td></tr></tbody></table></div><p class="small">Agree on this table before anyone writes code: the frontend team can build against it while the backend team implements it. Topic 7 designs it properly.</p>
+</div></section>
+<section data-lv="1" class="slide " data-title="Request flow, end to end" aria-label="Request flow, end to end" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Concept 18 of 19</p><h2>Request flow, end to end</h2><ol><li>The student taps <b>Book 09:20</b> in the Vue app.</li><li>Vue sends <code>POST /api/v1/appointments</code> with the token and <code>{"slot_id": 12}</code>.</li><li>Django routes it to <code>AppointmentViewSet.create</code>; the permission class checks the token and role.</li><li>The serializer validates the body; the view calls <code>book_slot(user, slot)</code>.</li><li>The ORM runs a transaction: lock the slot, check, update, insert.</li><li>The API returns <b>201 Created</b> with the new appointment as JSON.</li><li>Vue updates its state; the slot turns grey; a toast says “Booked for 2 March, 09:20”.</li></ol><figure class="fig" data-fig="drf-flow"><figcaption>The path of one request through Django REST Framework.</figcaption></figure>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="Cross-cutting concerns" aria-label="Cross-cutting concerns" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 18 of 19</p><h2>Cross-cutting concerns</h2><div class="scrollx"><table class="doc"><thead><tr><th>Concern</th><th>Where it lives in CampusCare</th><th>Why</th></tr></thead><tbody><tr><td>Background jobs</td><td>a worker (Celery or Django-RQ) with Redis as the queue</td><td>sending a reminder e-mail must not make the booking request wait or fail</td></tr><tr><td>Caching</td><td>CDN for the Vue build; Redis or per-view caching for the doctor list</td><td>the doctor list changes rarely but is read on every visit</td></tr><tr><td>Logging and tracing</td><td>one request ID per request, written in every log line</td><td>follow one failed booking through Vue, the API and the worker</td></tr><tr><td>Configuration and secrets</td><td>environment variables, never in git</td><td>the same code runs locally, on staging and in production</td></tr></tbody></table></div><p>These do not belong to one layer, so the low-level design should say where each is handled once, instead of every module inventing its own.</p>
+</div></section>
+<section data-lv="2" class="slide " data-title="Documenting the architecture" aria-label="Documenting the architecture" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Concept 19 of 19</p><h2>Documenting the architecture</h2><ul><li>A short <b>architecture document</b> in the repository (<code>docs/architecture.md</code>):</li><li><ul><li>goals and quality attributes (from the SRS)</li><li>the C4 context and container diagrams</li><li>the technology stack with ADR links</li><li>the deployment view</li><li>the API contract (or a link to the OpenAPI file)</li></ul></li><li>Draw diagrams as code (Mermaid, PlantUML, Structurizr) so they live in version control and are reviewed in pull requests.</li><li>Keep it short and current; a wrong diagram is worse than none.</li></ul><div class="codeout"><div><div class="co-h">Mermaid in docs/architecture.md</div><pre class="code plain">flowchart LR
+  user([Student]) --&gt; web[Vue SPA&lt;br/&gt;Vercel]
+  web -- &quot;HTTPS / JSON&quot; --&gt; api[Django REST API&lt;br/&gt;Render]
+  api --&gt; db[(PostgreSQL)]
+  api --&gt; sms[[SMS gateway]]</pre></div><div><div class="co-h">GitHub shows</div><p>GitHub renders <code>```mermaid</code> blocks as diagrams directly in Markdown files, issues and pull requests.</p></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 1 of 2</p><h2>Worked example 1</h2><div class="ex"><div class="qq">Draw the C4 container diagram for a “University Lost and Found” web app, where students report and claim items and staff verify claims.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><p><b>Containers</b>: Vue SPA (report, search, claim) → REST API (Django: items, claims, users) → PostgreSQL (items, claims, users) and an object store for item photos (e.g. Supabase Storage). Optional: an e-mail sender for “your item was found”.</p><p>Users: student, staff. External: university SSO for login. Label every arrow with its protocol (HTTPS/JSON, SQL, S3 API).</p></div></details></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 2 of 2</p><h2>Worked example 2</h2><div class="ex"><div class="qq">Write an ADR for choosing Supabase instead of a self-built Django API for a small team with only frontend experience.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><ul class="lv-pts"><li><b>Context</b>: three members know JavaScript, none knows Python; we need auth, a database and file uploads in eight weeks.</li><li><b>Decision</b>: Supabase (hosted Postgres, auth, storage, auto-generated API) with row-level security policies.</li><li><b>Consequences</b>: + fast start, no backend server to host; − business rules move into SQL policies and database functions, vendor lock-in, harder unit testing of rules.</li></ul></div></details></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one first, then check your answer.</p><div class="ex"><div class="qq">1. What is the difference between high-level and low-level design?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">HLD shows the major parts (systems, containers), how they connect and where they run. LLD details the inside of one part: modules, classes, functions, tables and API endpoints.</div></details></div><div class="ex"><div class="qq">2. Name the four levels of the C4 model.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">System context, containers, components, code.</div></details></div><div class="ex"><div class="qq">3. Why is a modular monolith a good choice for a student project?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">One codebase, one deployment and one database make building, testing and debugging simple; clear module boundaries still allow splitting later.</div></details></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one first, then check your answer.</p><div class="ex"><div class="qq">4. What three sections does an ADR contain?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Context, Decision, Consequences (plus a title and status).</div></details></div><div class="ex"><div class="qq">5. Where should the rule “book 1 to 7 days ahead” live, and why?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">In one service function in the backend (e.g. booking/services.py), so it is enforced for every client and can be unit-tested; the frontend may repeat it only for a friendly message.</div></details></div><div class="ex"><div class="qq">6. Give two quality attributes and one architectural decision for each.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">E.g. performance → CDN for static files, pagination; security → token auth and permission checks in every view.</div></details></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="1"></div><script type="application/json" class="quiz-json">[{"q": "Software architecture is mainly about…", "o": ["choosing colours", "the fundamental structure: components, relationships and principles", "writing unit tests", "naming variables"], "a": 1, "w": "And the decisions that are expensive to change."}, {"q": "Which C4 level shows the web app, API and database as separate boxes?", "o": ["System context", "Containers", "Components", "Code"], "a": 1, "w": "Level 2."}, {"q": "An ADR records…", "o": ["a bug", "an architecture decision with its context and consequences", "a test result", "a meeting"], "a": 1, "w": "One Markdown file per decision."}, {"q": "In a layered backend, business rules should live in…", "o": ["templates", "services (business logic layer)", "CSS", "the URL configuration"], "a": 1, "w": "Views stay thin."}, {"q": "A main cost of microservices is…", "o": ["no version control", "network calls, distributed data and more operations work", "cannot use HTTP", "only one programming language"], "a": 1, "w": "Worth it only at scale."}, {"q": "“Can 500 students book at 9:00?” is a question about…", "o": ["usability", "scalability/performance", "licensing", "documentation"], "a": 1, "w": "A quality attribute."}, {"q": "select_for_update() inside a transaction is used to…", "o": ["speed up reads", "stop two requests from booking the same slot at once", "delete rows", "create tables"], "a": 1, "w": "It locks the row until the transaction ends."}, {"q": "Which is high-level design?", "o": ["the fields of the Slot model", "the choice of Vue + Django + PostgreSQL hosted on Vercel and Render", "the name of a function", "a for loop"], "a": 1, "w": "Systems, containers and where they run."}]</script></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Further learning" aria-label="Further learning" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Resources</p><h2>Further learning</h2><p class="muted">Hand-picked material to go deeper. Links open in a new tab.</p><div class="res-grid"><a class="res" href="https://c4model.com/" target="_blank" rel="noopener noreferrer"><small>Guide</small><b>The C4 model for visualising software architecture ↗</b><span>Simon Brown’s official guide with examples.</span></a><a class="res" href="https://martinfowler.com/bliki/MonolithFirst.html" target="_blank" rel="noopener noreferrer"><small>Article</small><b>Monolith First — Martin Fowler ↗</b><span>Why most systems should start as a monolith.</span></a><a class="res" href="https://adr.github.io/" target="_blank" rel="noopener noreferrer"><small>Templates</small><b>Architecture decision records ↗</b><span>ADR templates and tools.</span></a><div class="res book"><small>Book</small><b>Fundamentals of Software Architecture — Richards &amp; Ford</b><span>O’Reilly, 2020. Styles, quality attributes and trade-offs.</span></div><a class="res" href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Mermaid diagrams in GitHub ↗</b><span>Diagrams as code in Markdown.</span></a><a class="res" href="https://www.django-rest-framework.org/tutorial/quickstart/" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Django REST Framework tutorial ↗</b><span>The backend we design here.</span></a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>Architecture = the structure of a system and the decisions that are expensive to change; it is driven by quality attributes (NFRs).</li><li>Common styles: layered, client–server, MVC/MVT, monolith, microservices, event-driven; a student team should build a modular monolith.</li><li>The C4 model zooms from system context to containers to components to code.</li><li>CampusCare: Vue SPA on a CDN → Django REST API → PostgreSQL, with SMS and e-mail as external services.</li><li>Record important choices in ADRs (context, decision, consequences) inside the repository.</li><li>Low-level design: Django apps with clear responsibilities, thin views, rules in services, and an agreed API contract.</li></ul><div class="nextcard"><a class="btn pri" href="02-git-and-github.html">Next: Git and GitHub: Branching, Pull Requests and Code Review</a><a class="btn" href="00-worked-project-campuscare-build.html#n=6">See step 1 in the worked project</a><a class="btn" href="../practice.html#t1">More practice</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+</main>
+<footer class="deck-foot">
+  <button type="button" class="btn" id="prev">Previous</button>
+  <span class="counter" id="counter">1 / 29</span>
+  <button type="button" class="btn pri" id="next">Next</button>
+</footer>
+<aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
+<noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
+<script src="../js/core.js"></script>
+<script src="../js/art.js"></script>
+<script src="../js/diagram.js"></script>
+<script src="../js/hl.js"></script>
+<script src="../js/figs-dp.js"></script>
+<script src="../js/demos-dp.js"></script>
+<script src="../js/demos-dp3.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/page.js"></script>
+<script>window.DP_TOPIC = {"id": 1, "prev": null, "next": "02-git-and-github.html"}; window.ANNO_PREFIX = "dp2";</script>
+<script>mountPage();</script>
+<script src="../js/slides.js"></script>
+<script src="../js/annotate.js"></script>
+<script src="../js/lang.js"></script>
+<script src="../js/analytics.js"
+        data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
+        data-project="CSE-320 Design Project II"></script>
+<script src="../js/course-events.js"></script>
+<!-- help --><script src="../js/help-data.js"></script><script src="../js/help.js"></script><script src="../js/feedback.js"></script><script src="../js/progress.js"></script><!-- /help -->
+<!-- book --><script src="../js/gamekeys.js"></script><script src="../js/book-data.js"></script><script src="../js/book.js"></script><!-- /book -->
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue.js Advanced: Router, Pinia and Composables – Topic 5 | Design Project II (CSE 320)</title>
+<meta name="description" content="Turn components into an application: Vue Router with lazy routes, parameters and navigation guards; shared state with Pinia; reusable logic in composables; watch for side effects; one API client; error handling; provide/inject, async components and a folder structure that scales. Interactive slides, code, tools and a quiz for topic 5 of Design Project II (CSE 320).">
+<meta name="keywords" content="Vue Router, routes, route params, navigation guards, beforeEach, lazy loading, Pinia, store, storeToRefs, composables, useFetch, watch, watchEffect, provide inject, defineAsyncComponent, API client, error handling, Design Project II">
+<meta name="author" content="Design Project II Notes">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5B3CC4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0B19" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/05-vue-advanced.html">
+<link rel="icon" type="image/svg+xml" href="../img/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Design Project II (CSE 320)">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Vue.js Advanced: Router, Pinia and Composables – Topic 5 | Design Project II (CSE 320)">
+<meta property="og:description" content="Turn components into an application: Vue Router with lazy routes, parameters and navigation guards; shared state with Pinia; reusable logic in composables; watch for side effects; one API client; error handling; provide/inject, async components and a folder structure that scales. Interactive slides, code, tools and a quiz for topic 5 of Design Project II (CSE 320).">
+<meta property="og:url" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/05-vue-advanced.html">
+<meta property="og:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/05-vue-advanced.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vue.js Advanced: Router, Pinia and Composables – Topic 5 | Design Project II (CSE 320)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vue.js Advanced: Router, Pinia and Composables – Topic 5 | Design Project II (CSE 320)">
+<meta name="twitter:description" content="Turn components into an application: Vue Router with lazy routes, parameters and navigation guards; shared state with Pinia; reusable logic in composables; watch for side effects; one API client; error handling; provide/inject, async components and a folder structure that scales. Interactive slides, code, tools and a quiz for topic 5 of Design Project II (CSE 320).">
+<meta name="twitter:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/05-vue-advanced.png?v=2">
+<meta name="twitter:image:alt" content="Vue.js Advanced: Router, Pinia and Composables – Topic 5 | Design Project II (CSE 320)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Vue.js Advanced: Router, Pinia and Composables", "description": "Turn components into an application: Vue Router with lazy routes, parameters and navigation guards; shared state with Pinia; reusable logic in composables; watch for side effects; one API client; error handling; provide/inject, async components and a folder structure that scales.", "position": 5, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "inLanguage": "en", "isAccessibleForFree": true, "teaches": ["Vue Router maps URLs to views; use names, params, lazy routes and a 404 catch-all.", "Navigation guards improve the UX but are not security; the API enforces access.", "Pinia stores hold state shared by many pages; use storeToRefs when destructuring.", "Composables (useXxx) package reusable logic such as fetching with loading and error states.", "computed derives values; watch runs side effects — cancel stale requests.", "One api.js client handles base URL, token, JSON and errors; every error state has a friendly message."], "keywords": "Vue Router, routes, route params, navigation guards, beforeEach, lazy loading, Pinia, store, storeToRefs, composables, useFetch, watch, watchEffect, provide inject, defineAsyncComponent, API client, error handling, Design Project II", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/05-vue-advanced.html", "image": "https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/05-vue-advanced.png", "isPartOf": {"@type": "Course", "name": "Design Project II", "courseCode": "CSE 320", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
+</head>
+<body class="deck-page">
+<div class="sr-only" id="live" aria-live="polite"></div>
+<header class="deck-bar">
+  <a class="home-link" href="../index.html" aria-label="Home: all topics"><img src="../img/logo-mark.svg" alt="" width="26" height="26"><span>Home</span></a>
+  <div class="deck-title"><span class="badge">5</span><span>Vue.js Advanced: Router, Pinia and Composables</span></div>
+  <div class="deck-actions">
+    <button type="button" class="btn sm" id="btn-menu" aria-expanded="false" aria-controls="slide-menu" aria-label="Slides"><svg class="btn-ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="3" rx="1"></rect><rect x="3" y="10.5" width="18" height="3" rx="1"></rect><rect x="3" y="16.5" width="18" height="3" rx="1"></rect></svg><span>Slides</span></button>
+    <button type="button" class="btn sm" id="btn-theme" aria-pressed="false" aria-label="Toggle dark mode"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg><span>Dark mode</span></button>
+    <button type="button" class="btn sm" id="btn-fs" aria-pressed="false" aria-label="Full screen"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg><span>Full screen</span></button>
+  </div>
+</header>
+<div class="deck-progress"><i id="progress-fill"></i></div>
+<main class="deck" id="deck">
+<section data-lv="1" class="slide title-slide" data-title="Vue.js Advanced: Router, Pinia and Composables" aria-label="Vue.js Advanced: Router, Pinia and Composables" tabindex="-1"><div class="slide-inner">
+<span class="topic-art" data-art="5" aria-hidden="true"></span>
+<span class="badge big">5</span>
+<p class="kicker">Topic 5 of 8 · Lab 6</p>
+<h1>Vue.js Advanced: Router, Pinia and Composables</h1>
+<p class="lead">Turn components into an application: Vue Router with lazy routes, parameters and navigation guards; shared state with Pinia; reusable logic in composables; watch for side effects; one API client; error handling; provide/inject, async components and a folder structure that scales.</p>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">A team passed the logged-in user from App to Layout to Page to Card to Avatar as a prop. When they renamed one field, they edited eleven files and still missed one, and a student saw “Hi, undefined”.</p><p>Larger apps need structure: <b>Vue Router</b> maps URLs to pages, <b>Pinia</b> keeps shared state in one store, and <b>composables</b> package reusable logic like data fetching.</p><p>This topic covers routes and guards, Pinia stores, composables and watch, one API client, error handling and a folder layout that stays clear as CampusCare grows.</p></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · Lab 6</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Routing</a></li><li><a href="#n=12">State management</a></li><li><a href="#n=16">Reuse and side effects</a></li></ol>
+</div></section>
+<section data-lv="1" class="slide " data-title="From pages to an application" aria-label="From pages to an application" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 1 of 14</p><h2>From pages to an application</h2><ul><li>A real app has many pages, shared data (the logged-in user) and code reused by several pages.</li><li>Three tools handle that:</li><li><b>Vue Router</b> — maps URLs to page components without reloading the browser.</li><li><b>Pinia</b> — stores shared state (user, token, cart) in one place.</li><li data-lv="2"><b>Composables</b> — reusable functions holding stateful logic (fetching, forms).</li><li data-lv="2">Plus <code>watch</code>, <code>provide/inject</code>, async components and good error handling.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="From pages to an application (cont.)" aria-label="From pages to an application (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 1 of 14</p><h2>From pages to an application (cont.)</h2><figure class="fig" data-fig="router-pinia"><figcaption>Router chooses the view; views read and change the Pinia store; the store calls the API.</figcaption></figure>
+</div></section>
+<section data-lv="1" class="slide " data-title="Vue Router: routes" aria-label="Vue Router: routes" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 2 of 14</p><h2>Vue Router: routes</h2><div class="co-h">Routes</div><pre class="code js">// src/router/index.js
+import { createRouter, createWebHistory } from &#x27;vue-router&#x27;
+import HomeView from &#x27;@/views/HomeView.vue&#x27;
+
+const routes = [
+  { path: &#x27;/&#x27;, name: &#x27;home&#x27;, component: HomeView },
+  { path: &#x27;/login&#x27;, name: &#x27;login&#x27;, component: () =&gt; import(&#x27;@/views/LoginView.vue&#x27;) },
+  { path: &#x27;/doctors/:id&#x27;, name: &#x27;doctor&#x27;, component: () =&gt; import(&#x27;@/views/DoctorView.vue&#x27;), props: true },
+  { path: &#x27;/my-appointments&#x27;, name: &#x27;mine&#x27;, component: () =&gt; import(&#x27;@/views/MineView.vue&#x27;),
+    meta: { requiresAuth: true } },</pre>
+</div></section>
+<section data-lv="1" class="slide " data-title="Vue Router: routes (cont.)" aria-label="Vue Router: routes (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 2 of 14</p><h2>Vue Router: routes (cont.)</h2><pre data-start="11" class="code js">  { path: &#x27;/:pathMatch(.*)*&#x27;, name: &#x27;not-found&#x27;, component: () =&gt; import(&#x27;@/views/NotFound.vue&#x27;) },
+]
+export default createRouter({ history: createWebHistory(), routes })</pre><div class="co-h">Notes</div><ul><li><code>:id</code> is a <b>route parameter</b>; with <code>props: true</code> it arrives as a prop.</li><li><code>() =&gt; import(...)</code> is <b>lazy loading</b>: the page’s code downloads only when visited.</li><li><code>meta</code> carries extra facts such as “needs login”.</li><li>The last route catches unknown URLs and shows a 404 page.</li><li data-lv="2"><code>createWebHistory</code> gives clean URLs; the host must send every path to <code>index.html</code> (topic 8).</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Links, navigation and route data" aria-label="Links, navigation and route data" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 3 of 14</p><h2>Links, navigation and route data</h2><div class="co-h">Using the router</div><pre class="code vue">&lt;!-- App.vue --&gt;
+&lt;nav&gt;
+  &lt;RouterLink to=&quot;/&quot;&gt;Home&lt;/RouterLink&gt;
+  &lt;RouterLink :to=&quot;{ name: &#x27;mine&#x27; }&quot;&gt;My appointments&lt;/RouterLink&gt;
+&lt;/nav&gt;
+&lt;RouterView /&gt;          &lt;!-- the current page renders here --&gt;
+
+&lt;!-- in a component --&gt;
+&lt;script setup&gt;
+import { useRoute, useRouter } from &#x27;vue-router&#x27;
+const route = useRoute()          // route.params.id, route.query.date
+const router = useRouter()</pre>
+</div></section>
+<section data-lv="2" class="slide " data-title="Links, navigation and route data (cont.)" aria-label="Links, navigation and route data (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 3 of 14</p><h2>Links, navigation and route data (cont.)</h2><pre data-start="13" class="code vue">function afterBooking(id) {
+  router.push({ name: &#x27;mine&#x27;, query: { highlight: id } })
+}
+&lt;/script&gt;</pre><div class="co-h">Notes</div><ul><li><code>&lt;RouterLink&gt;</code> renders a normal <code>&lt;a&gt;</code> but changes the page without a reload; it gets an <code>router-link-active</code> class for styling.</li><li><code>&lt;RouterView&gt;</code> is where the matched page appears.</li><li><code>router.push</code> navigates from code (after a form succeeds).</li><li>Use route <b>names</b>, not hard-coded paths, so URLs can change in one place.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Navigation guards: protecting pages" aria-label="Navigation guards: protecting pages" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 4 of 14</p><h2>Navigation guards: protecting pages</h2><div class="codeout"><div><div class="co-h">Global guard</div><pre class="code js">// src/router/index.js (continued)
+import { useAuthStore } from &#x27;@/stores/auth&#x27;
+
+router.beforeEach((to) =&gt; {
+  const auth = useAuthStore()
+  if (to.meta.requiresAuth &amp;&amp; !auth.isLoggedIn) {
+    return { name: &#x27;login&#x27;, query: { next: to.fullPath } }
+  }
+  if (to.meta.role &amp;&amp; auth.user?.role !== to.meta.role) {
+    return { name: &#x27;home&#x27; }
+  }
+})</pre></div><div><div class="co-h">Notes</div><ul><li><code>beforeEach</code> runs before every navigation; returning a route redirects.</li><li>After login, send the user to <code>route.query.next</code>.</li><li><div class="callout warn">A guard only hides pages in the browser. <b>Real security is on the server</b>: every API view must check the token and permissions (topic 7).</div></li></ul></div></div>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Navigation guards: protecting pages — in depth" aria-label="Navigation guards: protecting pages — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 4 of 14</p><h2>Navigation guards: protecting pages — in depth</h2><ul><li>In Vue Router 4 a guard <b>returns</b> its decision: nothing or <code>true</code> to continue, <code>false</code> to cancel, or a route location such as <code>{ name: 'login', query: { next: to.fullPath } }</code> to redirect — the older <code>next()</code> callback still works but is easy to call twice.</li><li>Keep the rules in route <code>meta</code> (<code>meta: { role: 'doctor' }</code>) so one global guard reads them.</li><li>A guard is a convenience for the user, never a security check: the API must refuse the request on its own.</li></ul>
+</div></section>
+
+<section data-lv="1" class="slide " data-title="Shared state with Pinia" aria-label="Shared state with Pinia" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 14</p><h2>Shared state with Pinia</h2><div class="co-h">A setup store</div><pre class="code js">// src/stores/auth.js
+import { defineStore } from &#x27;pinia&#x27;
+import { ref, computed } from &#x27;vue&#x27;
+import { api } from &#x27;@/lib/api&#x27;
+
+export const useAuthStore = defineStore(&#x27;auth&#x27;, () =&gt; {
+  const user = ref(null)
+  const token = ref(localStorage.getItem(&#x27;token&#x27;))
+  const isLoggedIn = computed(() =&gt; !!token.value)
+
+  async function login(studentId, password) {
+    const data = await api.post(&#x27;/auth/login&#x27;, { studentId, password })
+    token.value = data.token; user.value = data.user</pre>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Shared state with Pinia — in depth" aria-label="Shared state with Pinia — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 14</p><h2>Shared state with Pinia — in depth</h2><ul><li>Pinia has two styles: <i>option stores</i> (<code>state</code>, <code>getters</code>, <code>actions</code>) and <i>setup stores</i>, written like a composable with <code>ref</code> and <code>computed</code> — they can use other composables inside.</li><li>Destructuring a store breaks reactivity; use <code>storeToRefs(store)</code> for state and getters (actions can be destructured directly).</li><li>A store survives page changes but not a reload: persist only what must survive (e.g. the user’s id, not the token if you can avoid it), and in server-side rendering create stores per request so users never share state.</li></ul>
+</div></section>
+
+<section data-lv="1" class="slide " data-title="Shared state with Pinia (cont.)" aria-label="Shared state with Pinia (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 14</p><h2>Shared state with Pinia (cont.)</h2><pre data-start="14" class="code js">    localStorage.setItem(&#x27;token&#x27;, data.token)
+  }
+  function logout() { token.value = null; user.value = null; localStorage.removeItem(&#x27;token&#x27;) }
+
+  return { user, token, isLoggedIn, login, logout }
+})</pre><div class="co-h">Notes</div><ul><li>A store is a reactive object any component can use: <code>const auth = useAuthStore()</code>.</li><li>State = refs, getters = computed, actions = functions (they may be async).</li><li>Without a store you pass the user through five layers of props (“prop drilling”).</li><li>Use the Vue DevTools Pinia tab to watch state change.</li><li data-lv="2">Keep in a store only what several pages share; page-only state stays in the page.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Using a store in a component" aria-label="Using a store in a component" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 6 of 14</p><h2>Using a store in a component</h2><div class="codeout"><div><div class="co-h">AppHeader.vue</div><pre class="code vue">&lt;script setup&gt;
+import { storeToRefs } from &#x27;pinia&#x27;
+import { useAuthStore } from &#x27;@/stores/auth&#x27;
+const auth = useAuthStore()
+const { user, isLoggedIn } = storeToRefs(auth)   // keeps reactivity
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;span v-if=&quot;isLoggedIn&quot;&gt;Hi, {{ user.name }}&lt;/span&gt;
+  &lt;button v-if=&quot;isLoggedIn&quot; @click=&quot;auth.logout()&quot;&gt;Log out&lt;/button&gt;
+  &lt;RouterLink v-else to=&quot;/login&quot;&gt;Log in&lt;/RouterLink&gt;
+&lt;/template&gt;</pre></div><div><div class="co-h">Gotcha</div><ul><li>Destructuring a store directly (<code>const { user } = auth</code>) breaks reactivity; use <code>storeToRefs</code>.</li><li>Actions can be destructured directly or called on the store.</li><li>Pinia replaces Vuex as the official state library for Vue 3.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Composables: reusable logic" aria-label="Composables: reusable logic" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 7 of 14</p><h2>Composables: reusable logic</h2><div class="co-h">useFetch</div><pre class="code js">// src/composables/useFetch.js
+import { ref, watchEffect, toValue } from &#x27;vue&#x27;
+
+export function useFetch(url) {
+  const data = ref(null), error = ref(null), loading = ref(false)
+  watchEffect(async () =&gt; {
+    loading.value = true; error.value = null
+    try {
+      const res = await fetch(toValue(url))
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      data.value = await res.json()
+    } catch (e) { error.value = e } finally { loading.value = false }
+  })</pre>
+</div></section>
+<section data-lv="2" class="slide " data-title="Composables: reusable logic (cont.)" aria-label="Composables: reusable logic (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 7 of 14</p><h2>Composables: reusable logic (cont.)</h2><pre data-start="14" class="code js">  return { data, error, loading }
+}
+
+// in any page:
+const { data: doctors, loading, error } = useFetch(() =&gt; `${API}/doctors`)</pre><div class="co-h">Why</div><ul><li>A composable is a function named <code>useXxx</code> that uses Vue’s reactivity and returns refs.</li><li>Every page that loads data now gets loading and error states for free.</li><li>Passing a getter (<code>() =&gt; url</code>) makes it re-fetch when the URL’s inputs change.</li><li>Other CampusCare composables: <code>useForm</code>, <code>useToast</code>, <code>usePagination</code>.</li><li>Libraries such as VueUse provide hundreds of ready-made composables.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="watch: reacting to changes" aria-label="watch: reacting to changes" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 8 of 14</p><h2>watch: reacting to changes</h2><div class="codeout"><div><div class="co-h">Re-load slots when the doctor or date changes</div><pre class="code js">import { ref, watch } from &#x27;vue&#x27;
+const doctorId = ref(1)
+const date = ref(today())
+const slots = ref([])
+
+watch([doctorId, date], async ([id, d], _, onCleanup) =&gt; {
+  const ctrl = new AbortController()
+  onCleanup(() =&gt; ctrl.abort())      // a newer change cancels this request
+  slots.value = await api.get(`/doctors/${id}/slots?date=${d}`, { signal: ctrl.signal })
+}, { immediate: true })</pre></div><div><div class="co-h">computed vs watch</div><ul><li><code>computed</code> derives a value; <code>watch</code> runs a <b>side effect</b> (API call, saving to storage).</li><li><code>immediate: true</code> also runs it once at the start.</li><li>Cancel the old request: if the user clicks quickly, a slow old response could overwrite a newer one.</li><li><code>watchEffect</code> tracks whatever it reads automatically.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Try it: watch and loading state" aria-label="Try it: watch and loading state" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Try it: watch and loading state</h2><div data-demo="vue-play" data-preset="watch"></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="One API client for the whole app" aria-label="One API client for the whole app" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 10 of 14</p><h2>One API client for the whole app</h2><div class="co-h">api.js</div><pre class="code js">// src/lib/api.js
+import { useAuthStore } from &#x27;@/stores/auth&#x27;
+const BASE = import.meta.env.VITE_API_URL
+
+async function request(method, path, body) {
+  const auth = useAuthStore()
+  const res = await fetch(BASE + path, {
+    method,
+    headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27;,
+               ...(auth.token &amp;&amp; { Authorization: `Token ${auth.token}` }) },
+    body: body ? JSON.stringify(body) : undefined,
+  })
+  if (res.status === 401) { auth.logout(); location.assign(&#x27;/login&#x27;) }
+  const data = res.status === 204 ? null : await res.json()</pre>
+</div></section>
+<section data-lv="1" class="slide " data-title="One API client for the whole app (cont.)" aria-label="One API client for the whole app (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 10 of 14</p><h2>One API client for the whole app (cont.)</h2><pre data-start="15" class="code js">  if (!res.ok) throw Object.assign(new Error(data?.detail || res.statusText), { status: res.status, data })
+  return data
+}
+export const api = {
+  get: (p) =&gt; request(&#x27;GET&#x27;, p), post: (p, b) =&gt; request(&#x27;POST&#x27;, p, b),
+  patch: (p, b) =&gt; request(&#x27;PATCH&#x27;, p, b), del: (p) =&gt; request(&#x27;DELETE&#x27;, p),
+}</pre><div class="co-h">Why one client</div><ul><li>The base URL, token header, JSON parsing and error handling live in <b>one</b> file.</li><li>A 401 anywhere logs the user out.</li><li>Errors carry the status and the server’s message, so pages can show “That slot was just taken” for a 409.</li></ul>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="Server state is not client state" aria-label="Server state is not client state" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 10 of 14</p><h2>Server state is not client state</h2><ul><li>Data that lives on the server (doctors, slots) is a <b>cache</b> in the browser: it can be stale, loading or failed, and two components may ask for it at once.</li><li>Out-of-order responses: typing “ra”, “rah”, “rahm” fires three searches; if “ra” answers last, the list shows the wrong results. Cancel the old request with <code>AbortController</code> or ignore responses that are not the latest.</li><li>Libraries such as <b>TanStack Query</b> (Vue Query) handle caching, deduplication, retry, refetch on focus and <i>stale-while-revalidate</i>, so Pinia keeps only real client state (who is logged in, UI choices).</li><li>After a mutation (booking a slot) <b>invalidate</b> the affected queries rather than editing several copies by hand; for instant feedback, update optimistically and roll back on error.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Error handling and user feedback" aria-label="Error handling and user feedback" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 11 of 14</p><h2>Error handling and user feedback</h2><div class="scrollx"><table class="doc"><thead><tr><th>Situation</th><th>What the user should see</th></tr></thead><tbody><tr><td>loading</td><td>a skeleton or spinner, and the button disabled (no double booking)</td></tr><tr><td>400 validation error</td><td>the message next to the field</td></tr><tr><td>401</td><td>back to login, then back to where they were</td></tr><tr><td>409 slot taken</td><td>“That slot was just booked. Pick another.” and the list refreshed</td></tr><tr><td>network down / 500</td><td>a friendly message with a Retry button</td></tr><tr><td>success</td><td>a toast “Appointment booked for 09:20”, then navigate</td></tr></tbody></table></div><pre class="code js small-code">app.config.errorHandler = (err, instance, info) =&gt; {
+  console.error(err, info)          // and report it (Sentry, etc.)
+  toast.error(&#x27;Something went wrong. Please try again.&#x27;)
+}</pre>
+</div></section>
+<section data-lv="2" class="slide " data-title="provide / inject and async components" aria-label="provide / inject and async components" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 12 of 14</p><h2>provide / inject and async components</h2><div class="cols "><div><ul><li><b>provide / inject</b>: a parent provides a value; any descendant can inject it without passing props through every level.</li><li>Good for things like a theme or a form context shared by nested inputs. For app-wide data, a Pinia store is clearer.</li><li><b>Async components</b> and lazy routes split the JavaScript into chunks, so the first page loads faster (measured in Design Project III with Lighthouse).</li></ul></div><div><pre class="code js">// parent
+provide(&#x27;size&#x27;, &#x27;compact&#x27;)
+// any child, any depth
+const size = inject(&#x27;size&#x27;, &#x27;normal&#x27;)
+
+// load a heavy chart only when needed
+const Chart = defineAsyncComponent(
+  () =&gt; import(&#x27;./StatsChart.vue&#x27;))</pre></div></div>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="Lazy routes and code splitting" aria-label="Lazy routes and code splitting" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 12 of 14</p><h2>Lazy routes and code splitting</h2><div class="cols "><div><pre class="code small-code">// router/index.js
+{
+  path: '/doctor/queue',
+  name: 'queue',
+  component: () =&gt; import('../views/QueueView.vue'),
+  meta: { role: 'doctor' },
+}</pre></div><div><ul><li>A dynamic <code>import()</code> tells Vite to put that page in its own <b>chunk</b>, downloaded only when a user first opens it — students never download the doctor pages.</li><li>Keep the first screen (login, doctor list) in the main bundle and lazy-load the rest.</li><li><code>defineAsyncComponent</code> does the same for heavy components such as a chart or a rich-text editor.</li><li>Inspect the result: <code>npm run build</code> prints chunk sizes; <code>rollup-plugin-visualizer</code> shows what fills them. Lighthouse (Design Project III) measures the effect.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Folder structure for a growing app" aria-label="Folder structure for a growing app" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 13 of 14</p><h2>Folder structure for a growing app</h2><pre class="code plain nonum">src/
+  assets/main.css          tokens and Tailwind
+  components/              BaseButton, SlotCard, StatusBadge …   (reusable, no API calls)
+  composables/             useFetch, useForm, useToast
+  lib/api.js               the one API client
+  router/index.js          routes and guards
+  stores/                  auth.js, booking.js                   (Pinia)
+  views/                   HomeView, DoctorView, MineView, …     (one per route; fetch data here)
+  App.vue, main.js</pre><p class="small">“Smart” views fetch data and handle errors; “dumb” components only display props and emit events. They are easy to reuse and to test.</p>
+</div></section>
+<section data-lv="1" class="slide " data-title="Common mistakes" aria-label="Common mistakes" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 14 of 14</p><h2>Common mistakes</h2><ul><li>Treating the router guard as security — the API must still check permissions.</li><li>Destructuring a store without <code>storeToRefs</code>.</li><li>Putting every piece of state in Pinia, including a modal’s open flag.</li><li>Using <code>watch</code> to compute a value (use <code>computed</code>), or <code>computed</code> to call an API (use <code>watch</code>).</li><li data-lv="2">Fetch calls scattered in 15 components with 15 different error handlings.</li><li data-lv="2">Storing the token in a store only: it vanishes on reload. Persist it (localStorage or an httpOnly cookie set by the server).</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 1 of 2</p><h2>Worked example 1</h2><div class="ex"><div class="qq">Only logged-in users may open “My appointments”. After logging in they should land back on that page. Write the route and guard.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><ul class="lv-pts"><li>Route: <code>{ path: '/my-appointments', name: 'mine', component: …, meta: { requiresAuth: true } }</code>.</li><li>Guard: <code>router.beforeEach(to =&gt; { if (to.meta.requiresAuth &amp;&amp; !useAuthStore().isLoggedIn) return { name: 'login', query: { next: to.fullPath } } })</code>.</li><li>After a successful login: <code>router.push(route.query.next || '/')</code>.</li><li>The API still refuses requests without a valid token.</li></ul></div></details></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 2 of 2</p><h2>Worked example 2</h2><div class="ex"><div class="qq">A user picks doctor 1, then quickly doctor 2. Sometimes the list shows doctor 1’s slots under doctor 2’s name. Why, and how do you fix it?</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><p>Two requests race; the slower first response arrives last and overwrites the newer one. In the <code>watch</code>, create an <code>AbortController</code> per run and abort it in <code>onCleanup</code>, or ignore a response whose doctor id no longer matches the current one.</p></div></details></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one first, then check your answer.</p><div class="ex"><div class="qq">1. What does () => import('./View.vue') do in a route?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Lazy-loads the page: its code is split into a separate file downloaded only when the route is visited.</div></details></div><div class="ex"><div class="qq">2. Is a navigation guard enough to protect patient data?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">No. It only controls the browser UI; the API must check authentication and permissions on every request.</div></details></div><div class="ex"><div class="qq">3. Why use storeToRefs?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Destructuring a store directly gives plain values that do not update; storeToRefs keeps them reactive.</div></details></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one first, then check your answer.</p><div class="ex"><div class="qq">4. What is a composable?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">A function (useXxx) that uses Vue reactivity to package stateful logic and returns refs, so several components can reuse it.</div></details></div><div class="ex"><div class="qq">5. computed or watch for calling the API when the selected date changes?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">watch — it is a side effect; computed is for deriving values.</div></details></div><div class="ex"><div class="qq">6. Why have one api.js instead of fetch calls in each component?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">The base URL, auth header, JSON handling and error/401 behaviour are written and fixed once.</div></details></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="5"></div><script type="application/json" class="quiz-json">[{"q": "<RouterView> is…", "o": ["a link", "where the matched page renders", "a store", "a guard"], "a": 1, "w": "The outlet for routes."}, {"q": "/doctors/:id — :id is a…", "o": ["query string", "route parameter", "store", "prop type"], "a": 1, "w": "route.params.id."}, {"q": "Returning a route from beforeEach…", "o": ["crashes", "redirects", "reloads", "logs out"], "a": 1, "w": "Used for login redirects."}, {"q": "Pinia is for…", "o": ["routing", "shared application state", "styling", "testing"], "a": 1, "w": "The official Vue store."}, {"q": "Passing data through many layers of props is called…", "o": ["hoisting", "prop drilling", "lazy loading", "binding"], "a": 1, "w": "A store or provide/inject avoids it."}, {"q": "A composable’s name conventionally starts with…", "o": ["get", "use", "on", "v-"], "a": 1, "w": "useFetch, useForm…"}, {"q": "onCleanup in a watch is used to…", "o": ["delete data", "cancel the previous run’s work", "reset the router", "log errors"], "a": 1, "w": "Avoid races."}, {"q": "Real access control must happen…", "o": ["in the router", "in CSS", "on the server", "in Pinia"], "a": 2, "w": "The browser can be bypassed."}]</script></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Further learning" aria-label="Further learning" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Resources</p><h2>Further learning</h2><p class="muted">Hand-picked material to go deeper. Links open in a new tab.</p><div class="res-grid"><a class="res" href="https://router.vuejs.org/guide/" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Vue Router guide ↗</b><span>Routes, params, guards, lazy loading.</span></a><a class="res" href="https://pinia.vuejs.org/core-concepts/" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Pinia ↗</b><span>Stores, state, getters and actions.</span></a><a class="res" href="https://vuejs.org/guide/reusability/composables.html" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Vue: Composables ↗</b><span>Writing reusable stateful logic.</span></a><a class="res" href="https://vuejs.org/guide/essentials/watchers.html" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Vue: Watchers ↗</b><span>watch, watchEffect and cleanup.</span></a><a class="res" href="https://vueuse.org/" target="_blank" rel="noopener noreferrer"><small>Library</small><b>VueUse ↗</b><span>A large collection of ready-made composables.</span></a><a class="res" href="https://vuejs.org/style-guide/" target="_blank" rel="noopener noreferrer"><small>Guide</small><b>Vue style guide ↗</b><span>Naming and structure rules the Vue team recommends.</span></a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>Vue Router maps URLs to views; use names, params, lazy routes and a 404 catch-all.</li><li>Navigation guards improve the UX but are not security; the API enforces access.</li><li>Pinia stores hold state shared by many pages; use storeToRefs when destructuring.</li><li>Composables (useXxx) package reusable logic such as fetching with loading and error states.</li><li>computed derives values; watch runs side effects — cancel stale requests.</li><li>One api.js client handles base URL, token, JSON and errors; every error state has a friendly message.</li></ul><div class="nextcard"><a class="btn pri" href="06-database-implementation.html">Next: Database Implementation: Django ORM and Supabase</a><a class="btn" href="00-worked-project-campuscare-build.html#n=15">See step 5 in the worked project</a><a class="btn" href="../practice.html#t5">More practice</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+</main>
+<footer class="deck-foot">
+  <button type="button" class="btn" id="prev">Previous</button>
+  <span class="counter" id="counter">1 / 24</span>
+  <button type="button" class="btn pri" id="next">Next</button>
+</footer>
+<aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
+<noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
+<script src="../js/core.js"></script>
+<script src="../js/art.js"></script>
+<script src="../js/diagram.js"></script>
+<script src="../js/hl.js"></script>
+<script src="../js/figs-dp.js"></script>
+<script src="../js/demos-dp.js"></script>
+<script src="../js/demos-dp3.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/page.js"></script>
+<script>window.DP_TOPIC = {"id": 5, "prev": "04-vue-fundamentals.html", "next": "06-database-implementation.html"}; window.ANNO_PREFIX = "dp2";</script>
+<script>mountPage();</script>
+<script src="../js/slides.js"></script>
+<script src="../js/annotate.js"></script>
+<script src="../js/lang.js"></script>
+<script src="../js/analytics.js"
+        data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
+        data-project="CSE-320 Design Project II"></script>
+<script src="../js/course-events.js"></script>
+<!-- help --><script src="../js/help-data.js"></script><script src="../js/help.js"></script><script src="../js/feedback.js"></script><script src="../js/progress.js"></script><!-- /help -->
+<!-- book --><script src="../js/gamekeys.js"></script><script src="../js/book-data.js"></script><script src="../js/book.js"></script><!-- /book -->
+</body>
+</html>

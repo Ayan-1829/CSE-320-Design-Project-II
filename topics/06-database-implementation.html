@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Implementation: Django ORM and Supabase – Topic 6 | Design Project II (CSE 320)</title>
+<meta name="description" content="Turn the ERD into a PostgreSQL database: Django models, fields, relationships and constraints; migrations; the QuerySet API; the N + 1 problem with select_related and prefetch_related; transactions against double booking; the admin and seed data; and the Supabase alternative with Row Level Security. Interactive slides, code, tools and a quiz for topic 6 of Design Project II (CSE 320).">
+<meta name="keywords" content="database implementation, PostgreSQL, Django ORM, models, ForeignKey, OneToOneField, migrations, makemigrations, QuerySet, select_related, prefetch_related, N+1 problem, transaction.atomic, select_for_update, Django admin, Supabase, Row Level Security, RLS, Design Project II">
+<meta name="author" content="Design Project II Notes">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5B3CC4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0B19" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/06-database-implementation.html">
+<link rel="icon" type="image/svg+xml" href="../img/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Design Project II (CSE 320)">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Database Implementation: Django ORM and Supabase – Topic 6 | Design Project II (CSE 320)">
+<meta property="og:description" content="Turn the ERD into a PostgreSQL database: Django models, fields, relationships and constraints; migrations; the QuerySet API; the N + 1 problem with select_related and prefetch_related; transactions against double booking; the admin and seed data; and the Supabase alternative with Row Level Security. Interactive slides, code, tools and a quiz for topic 6 of Design Project II (CSE 320).">
+<meta property="og:url" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/06-database-implementation.html">
+<meta property="og:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/06-database-implementation.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Database Implementation: Django ORM and Supabase – Topic 6 | Design Project II (CSE 320)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Database Implementation: Django ORM and Supabase – Topic 6 | Design Project II (CSE 320)">
+<meta name="twitter:description" content="Turn the ERD into a PostgreSQL database: Django models, fields, relationships and constraints; migrations; the QuerySet API; the N + 1 problem with select_related and prefetch_related; transactions against double booking; the admin and seed data; and the Supabase alternative with Row Level Security. Interactive slides, code, tools and a quiz for topic 6 of Design Project II (CSE 320).">
+<meta name="twitter:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/06-database-implementation.png?v=2">
+<meta name="twitter:image:alt" content="Database Implementation: Django ORM and Supabase – Topic 6 | Design Project II (CSE 320)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Database Implementation: Django ORM and Supabase", "description": "Turn the ERD into a PostgreSQL database: Django models, fields, relationships and constraints; migrations; the QuerySet API; the N + 1 problem with select_related and prefetch_related; transactions against double booking; the admin and seed data; and the Supabase alternative with Row Level Security.", "position": 6, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "inLanguage": "en", "isAccessibleForFree": true, "teaches": ["Models turn the ERD into tables: fields, ForeignKey/OneToOne relations, on_delete, constraints and indexes.", "Migrations version the schema; commit them and never edit applied ones.", "QuerySets are lazy; use filter/get/lookups and test in the Django shell.", "Avoid N + 1 with select_related (joins) and prefetch_related (extra query).", "Prevent races with transaction.atomic, select_for_update and a UNIQUE constraint; return 409 on conflicts.", "Supabase is hosted Postgres with auth and an auto API; Row Level Security is mandatory because the anon key is public."], "keywords": "database implementation, PostgreSQL, Django ORM, models, ForeignKey, OneToOneField, migrations, makemigrations, QuerySet, select_related, prefetch_related, N+1 problem, transaction.atomic, select_for_update, Django admin, Supabase, Row Level Security, RLS, Design Project II", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/06-database-implementation.html", "image": "https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/06-database-implementation.png", "isPartOf": {"@type": "Course", "name": "Design Project II", "courseCode": "CSE 320", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
+</head>
+<body class="deck-page">
+<div class="sr-only" id="live" aria-live="polite"></div>
+<header class="deck-bar">
+  <a class="home-link" href="../index.html" aria-label="Home: all topics"><img src="../img/logo-mark.svg" alt="" width="26" height="26"><span>Home</span></a>
+  <div class="deck-title"><span class="badge">6</span><span>Database Implementation: Django ORM and Supabase</span></div>
+  <div class="deck-actions">
+    <button type="button" class="btn sm" id="btn-menu" aria-expanded="false" aria-controls="slide-menu" aria-label="Slides"><svg class="btn-ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="3" rx="1"></rect><rect x="3" y="10.5" width="18" height="3" rx="1"></rect><rect x="3" y="16.5" width="18" height="3" rx="1"></rect></svg><span>Slides</span></button>
+    <button type="button" class="btn sm" id="btn-theme" aria-pressed="false" aria-label="Toggle dark mode"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg><span>Dark mode</span></button>
+    <button type="button" class="btn sm" id="btn-fs" aria-pressed="false" aria-label="Full screen"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg><span>Full screen</span></button>
+  </div>
+</header>
+<div class="deck-progress"><i id="progress-fill"></i></div>
+<main class="deck" id="deck">
+<section data-lv="1" class="slide title-slide" data-title="Database Implementation: Django ORM and Supabase" aria-label="Database Implementation: Django ORM and Supabase" tabindex="-1"><div class="slide-inner">
+<span class="topic-art" data-art="6" aria-hidden="true"></span>
+<span class="badge big">6</span>
+<p class="kicker">Topic 6 of 8 · Lab 7</p>
+<h1>Database Implementation: Django ORM and Supabase</h1>
+<p class="lead">Turn the ERD into a PostgreSQL database: Django models, fields, relationships and constraints; migrations; the QuerySet API; the N + 1 problem with select_related and prefetch_related; transactions against double booking; the admin and seed data; and the Supabase alternative with Row Level Security.</p>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">On the first morning of a pilot, two students booked the same 9:20 slot within the same second. Both got a confirmation. The code had checked “is the slot free?” and then booked it — and between those two steps the other request had done exactly the same.</p><p>A database is more than storage: its <b>constraints</b> and <b>transactions</b> keep the data correct even when hundreds of requests arrive together. An <b>ORM</b> lets you work with tables as Python classes while it writes the SQL.</p><p>This topic implements the CampusCare ERD with Django models and migrations, queries them efficiently, prevents double booking, and shows the Supabase alternative with Row Level Security.</p></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · Lab 7</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Data modelling</a></li><li><a href="#n=7">Django ORM</a></li><li><a href="#n=22">Supabase</a></li></ol>
+</div></section>
+<section data-lv="1" class="slide " data-title="From the ERD to a real database" aria-label="From the ERD to a real database" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 1 of 14</p><h2>From the ERD to a real database</h2><ul><li>Your class diagram and ERD from Design Project I become <b>tables</b> in PostgreSQL.</li><li>Two common routes for student projects:</li><li><b>Django ORM</b>: write Python model classes; Django creates the tables (migrations) and writes the SQL for you.</li><li><b>Supabase</b>: a hosted PostgreSQL with built-in auth, a dashboard and an automatic REST API; you write SQL or use the dashboard, and secure rows with policies.</li><li data-lv="2">Either way it is the same relational database underneath: tables, keys, constraints and SQL.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="From the ERD to a real database (cont.)" aria-label="From the ERD to a real database (cont.)" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Concept 1 of 14</p><h2>From the ERD to a real database (cont.)</h2><figure class="fig" data-fig="erd"><figcaption>The CampusCare ERD: users, doctors, specialties, slots, appointments and visit notes.</figcaption></figure>
+</div></section>
+<section data-lv="2" class="slide " data-title="Relational essentials (a quick recap)" aria-label="Relational essentials (a quick recap)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 2 of 14</p><h2>Relational essentials (a quick recap)</h2><div class="scrollx"><table class="doc"><thead><tr><th>Idea</th><th>Meaning</th><th>CampusCare example</th></tr></thead><tbody><tr><td>Primary key (PK)</td><td>uniquely identifies a row</td><td><code>appointment.id</code></td></tr><tr><td>Foreign key (FK)</td><td>points to a row in another table</td><td><code>slot.doctor_id → doctor.id</code></td></tr><tr><td>One-to-many</td><td>one row relates to many rows</td><td>one doctor, many slots</td></tr><tr><td>One-to-one</td><td>at most one on each side</td><td>one slot, at most one appointment</td></tr><tr><td>Many-to-many</td><td>needs a join table</td><td>doctors ↔ specialties (if a doctor can have several)</td></tr><tr><td>Constraint</td><td>a rule the database enforces</td><td>UNIQUE, NOT NULL, CHECK (end &gt; start)</td></tr><tr><td>Normalisation</td><td>store each fact once</td><td>the doctor’s name lives only in <code>doctor</code>, not copied into every appointment</td></tr></tbody></table></div><p class="small">Design Project III starts with a full low-level design workshop on ERDs and normal forms; here we implement the model.</p>
+</div></section>
+<section data-lv="1" class="slide " data-title="Django models" aria-label="Django models" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 3 of 14</p><h2>Django models</h2><div class="co-h">models.py</div><pre class="code py"># booking/models.py
+from django.conf import settings
+from django.db import models
+
+class Specialty(models.Model):
+    name = models.CharField(max_length=60, unique=True)
+    def __str__(self): return self.name
+
+class Doctor(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    specialty = models.ForeignKey(Specialty, on_delete=models.PROTECT)
+    room = models.CharField(max_length=20)
+
+class Slot(models.Model):
+    doctor = models.ForeignKey(Doctor, on_delete=models.CASCADE, related_name=&#x27;slots&#x27;)
+    start = models.DateTimeField()</pre>
+</div></section>
+<section data-lv="1" class="slide " data-title="Django models (cont.)" aria-label="Django models (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 3 of 14</p><h2>Django models (cont.)</h2><pre data-start="17" class="code py">    end = models.DateTimeField()
+    booked = models.BooleanField(default=False)
+    class Meta:
+        ordering = [&#x27;start&#x27;]
+        constraints = [models.CheckConstraint(condition=models.Q(end__gt=models.F(&#x27;start&#x27;)), name=&#x27;slot_end_after_start&#x27;)]
+        indexes = [models.Index(fields=[&#x27;doctor&#x27;, &#x27;start&#x27;])]</pre><div class="co-h">Notes</div><ul><li>One class = one table; one field = one column.</li><li><code>ForeignKey</code> = many-to-one; <code>OneToOneField</code> = one-to-one.</li><li><code>on_delete</code>: CASCADE deletes the children too; PROTECT refuses the delete.</li><li><code>related_name='slots'</code> lets you write <code>doctor.slots.all()</code>.</li><li data-lv="2">Constraints and indexes belong in the model, so they are in the database, not just in Python.</li><li data-lv="2">(Django &lt; 5.1 uses <code>check=</code> instead of <code>condition=</code>.)</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="The appointment model" aria-label="The appointment model" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 4 of 14</p><h2>The appointment model</h2><div class="co-h">booking/models.py (continued)</div><pre class="code py">class Appointment(models.Model):
+    class Status(models.TextChoices):
+        BOOKED = &#x27;booked&#x27;
+        CANCELLED = &#x27;cancelled&#x27;
+        DONE = &#x27;done&#x27;
+
+    slot = models.OneToOneField(Slot, on_delete=models.PROTECT, related_name=&#x27;appointment&#x27;)
+    patient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                                related_name=&#x27;appointments&#x27;)
+    reason = models.CharField(max_length=300)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.BOOKED)</pre>
+</div></section>
+<section data-lv="1" class="slide " data-title="The appointment model (cont.)" aria-label="The appointment model (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 4 of 14</p><h2>The appointment model (cont.)</h2><pre data-start="12" class="code py">    created = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f&#x27;{self.patient} @ {self.slot.start:%d %b %H:%M}&#x27;</pre><div class="co-h">Design choices</div><ul><li><code>OneToOneField</code> on slot means the <b>database</b> refuses a second appointment for the same slot — no double booking, even if two requests arrive at once.</li><li><code>TextChoices</code> limits status to known values and gives readable labels in the admin.</li><li><code>auto_now_add</code> stamps the creation time.</li><li>Use a custom user model from day one (<code>AUTH_USER_MODEL</code>); changing it later is painful.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Migrations: version control for the schema" aria-label="Migrations: version control for the schema" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 14</p><h2>Migrations: version control for the schema</h2><div class="codeout"><div><div class="co-h">Terminal</div><pre class="code bash">python manage.py makemigrations booking
+# Migrations for &#x27;booking&#x27;:
+#   booking/migrations/0001_initial.py
+#     - Create model Specialty
+#     - Create model Doctor
+#     - Create model Slot
+#     - Create model Appointment
+
+python manage.py sqlmigrate booking 0001     # show the SQL
+python manage.py migrate                      # apply it
+python manage.py showmigrations               # what is applied?</pre></div><div><div class="co-h">Rules</div><ul><li><code>makemigrations</code> compares your models with the last migration and writes a new migration file.</li><li><code>migrate</code> runs the pending files against the database.</li><li><b>Commit migration files</b> to git: every teammate and every server builds the same schema.</li><li>Never edit a migration that has already been applied elsewhere; write a new one.</li><li data-lv="2">Two people adding migrations on two branches → a conflict; fix with <code>makemigrations --merge</code> after merging.</li></ul></div></div>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Migrations: version control for the schema — in depth" aria-label="Migrations: version control for the schema — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 14</p><h2>Migrations: version control for the schema — in depth</h2><ul><li>Schema migrations change tables; <b>data migrations</b> (<code>migrations.RunPython</code>) change rows — give them a reverse function so <code>migrate booking 0004</code> can step back.</li><li>On a large table, adding a <code>NOT NULL</code> column with a default, or a new index, can lock writes for a long time; PostgreSQL can build an index without blocking writes (<code>AddIndexConcurrently</code> in <code>django.contrib.postgres</code>, in a non-atomic migration).</li><li>Long histories can be squashed with <code>squashmigrations</code>.</li></ul>
+</div></section>
+
+<section data-lv="1" class="slide " data-title="Querying with the ORM" aria-label="Querying with the ORM" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 6 of 14</p><h2>Querying with the ORM</h2><div class="co-h">The QuerySet API</div><pre class="code py"># read
+Doctor.objects.all()
+Slot.objects.filter(doctor_id=1, booked=False, start__date=today).order_by(&#x27;start&#x27;)
+Appointment.objects.get(pk=101)                 # DoesNotExist if missing
+doctor.slots.count()
+
+# create, update, delete
+a = Appointment.objects.create(slot=slot, patient=user, reason=&#x27;Fever&#x27;)
+Appointment.objects.filter(pk=101).update(status=&#x27;cancelled&#x27;)
+a.delete()</pre>
+</div></section>
+<section data-lv="1" class="slide " data-title="Querying with the ORM (cont.)" aria-label="Querying with the ORM (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 6 of 14</p><h2>Querying with the ORM (cont.)</h2><pre data-start="12" class="code py"># lookups: __gte, __lt, __icontains, __in, __isnull, __date
+Slot.objects.filter(start__gte=now, doctor__specialty__name__icontains=&#x27;dent&#x27;)</pre><div class="co-h">Notes</div><ul><li>A <b>QuerySet</b> is lazy: no SQL runs until you loop over it, slice it, or call <code>list()</code>, <code>count()</code>, <code>get()</code>…</li><li>Double underscores follow relationships (<code>doctor__specialty__name</code>) and add lookups.</li><li><code>filter</code> never fails; <code>get</code> raises <code>DoesNotExist</code> or <code>MultipleObjectsReturned</code>.</li><li>Try things in <code>python manage.py shell</code>.</li></ul>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="Aggregation, F and Q" aria-label="Aggregation, F and Q" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 6 of 14</p><h2>Aggregation, F and Q</h2><div class="cols "><div><pre class="code small-code">from django.db.models import Count, F, Q
+
+# appointments per doctor this week (one GROUP BY query)
+Doctor.objects.annotate(
+    n=Count('slot__appointment',
+            filter=Q(slot__start__gte=week_start)))
+
+# compare two columns in the database
+Slot.objects.filter(end__lt=F('start'))   # broken data
+
+# OR conditions
+Appointment.objects.filter(
+    Q(status='booked') | Q(status='attended'))</pre></div><div><ul><li><code>aggregate()</code> returns one summary for the whole query set; <code>annotate()</code> adds a computed value to every row (SQL <code>GROUP BY</code>).</li><li><code>F()</code> refers to a column, so the database does the comparison or arithmetic — <code>update(count=F('count') + 1)</code> has no race.</li><li><code>Q()</code> objects combine conditions with <code>|</code> (or), <code>&amp;</code> (and) and <code>~</code> (not).</li><li>Check the SQL with <code>print(qs.query)</code> or django-debug-toolbar before trusting a report query.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Try it: ORM code and the SQL it runs" aria-label="Try it: ORM code and the SQL it runs" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Try it: ORM code and the SQL it runs</h2><div data-demo="orm-sql"></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="The N + 1 query problem" aria-label="The N + 1 query problem" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 8 of 14</p><h2>The N + 1 query problem</h2><div class="cols "><div><div class="codeout stack"><div><div class="co-h">Fix</div><pre class="code py"># 1 query for appointments + 2 per row!
+for a in Appointment.objects.all():
+    print(a.slot.doctor.user.get_full_name())
+
+# 1 query with JOINs
+qs = Appointment.objects.select_related(&#x27;slot__doctor__user&#x27;)
+
+# many-to-many / reverse FK: 2 queries total
+Doctor.objects.prefetch_related(&#x27;slots&#x27;)</pre></div><div><div class="co-h">Output</div><p class="small">Use <b>django-debug-toolbar</b> or <code>connection.queries</code> to count queries per page.</p></div></div></div><div><ul><li>Looping over objects and touching a related object runs a new query each time.</li><li>With 200 appointments that is 401 queries — the page is slow even though each query is fast.</li><li><code>select_related</code> (ForeignKey, OneToOne) joins in the same query.</li><li><code>prefetch_related</code> (reverse FK, many-to-many) runs one extra query and matches in Python.</li><li>The same idea applies to serializers in the next topic: set the queryset in the view.</li></ul></div></div>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="Indexes: making queries fast" aria-label="Indexes: making queries fast" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 8 of 14</p><h2>Indexes: making queries fast</h2><ul><li>An index is a sorted structure (usually a <b>B-tree</b>) that lets the database find rows without reading the whole table — like the index at the back of a book.</li><li>Django already indexes primary keys, <code>ForeignKey</code> columns and <code>unique</code> fields. Add others for columns you filter or sort on often: <code>class Meta: indexes = [models.Index(fields=['doctor', 'start'])]</code>.</li><li>In a composite index the column order matters: <code>(doctor, start)</code> helps “slots of doctor 3 by time”, but not “all slots on Monday”.</li><li>Indexes cost disk space and slow every insert and update — add them for measured slow queries, not “just in case”.</li><li>Measure with <code>EXPLAIN ANALYZE</code> (or <code>qs.explain(analyze=True)</code>): a <i>Seq Scan</i> over a large table in a frequent query is the sign an index is missing.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Transactions and race conditions" aria-label="Transactions and race conditions" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 9 of 14</p><h2>Transactions and race conditions</h2><div class="codeout"><div><div class="co-h">booking/services.py</div><pre class="code py">from django.db import transaction, IntegrityError
+
+def book(user, slot_id, reason):
+    with transaction.atomic():
+        slot = (Slot.objects.select_for_update()     # lock the row
+                    .get(pk=slot_id))
+        if slot.booked:
+            raise SlotTaken()
+        slot.booked = True
+        slot.save(update_fields=[&#x27;booked&#x27;])
+        return Appointment.objects.create(slot=slot, patient=user, reason=reason)</pre></div><div><div class="co-h">Why</div><ul><li>At 9:00 two students click the same slot. Without care, both see <code>booked=False</code> and both book.</li><li><code>transaction.atomic()</code>: all changes happen, or none do.</li><li><code>select_for_update()</code> makes the second request wait until the first commits; it then sees <code>booked=True</code>.</li><li>The <code>OneToOneField</code> is the last safety net: the database raises <code>IntegrityError</code>, which the API turns into <b>409 Conflict</b>.</li><li>Put such logic in a service function, not in a view or template.</li></ul></div></div>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Transactions and race conditions — in depth" aria-label="Transactions and race conditions — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 9 of 14</p><h2>Transactions and race conditions — in depth</h2><ul><li>PostgreSQL runs at <b>READ COMMITTED</b> isolation by default: each statement sees data committed before it began, which is why the explicit row lock is needed.</li><li>An alternative without locks is a <b>conditional update</b>: <code>Slot.objects.filter(pk=slot_id, booked=False).update(booked=True)</code> returns the number of rows changed — 0 means someone else won.</li><li>With <b>SERIALIZABLE</b> isolation the database detects conflicts itself but aborts one transaction, so the code must catch the error and retry.</li><li>Keep transactions short: never call an external API or send an e-mail while holding a lock (use <code>transaction.on_commit()</code>).</li></ul>
+</div></section>
+
+<section data-lv="2" class="slide " data-title="The Django admin and seed data" aria-label="The Django admin and seed data" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 10 of 14</p><h2>The Django admin and seed data</h2><div class="cols "><div><pre class="code py"># booking/admin.py
+from django.contrib import admin
+from .models import Doctor, Slot, Appointment, Specialty
+
+@admin.register(Appointment)
+class AppointmentAdmin(admin.ModelAdmin):
+    list_display = [&#x27;patient&#x27;, &#x27;slot&#x27;, &#x27;status&#x27;, &#x27;created&#x27;]
+    list_filter = [&#x27;status&#x27;, &#x27;slot__doctor&#x27;]
+    search_fields = [&#x27;patient__username&#x27;, &#x27;reason&#x27;]
+
+admin.site.register([Doctor, Slot, Specialty])</pre></div><div><ul><li><code>python manage.py createsuperuser</code>, then open <code>/admin</code>: a full data-entry UI for free.</li><li>Medical-centre staff can manage doctors and schedules here in the first version.</li><li><b>Seed data</b>: a fixture (<code>loaddata doctors.json</code>) or a management command (<code>python manage.py seed</code>) gives every teammate the same test data.</li><li>Never use real patient data in development or staging — make up names.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="The Supabase route" aria-label="The Supabase route" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 11 of 14</p><h2>The Supabase route</h2><div class="co-h">Tables in SQL</div><pre class="code sql">-- SQL editor in the Supabase dashboard
+create table slot (
+  id         bigint generated always as identity primary key,
+  doctor_id  bigint not null references doctor(id) on delete cascade,
+  starts_at  timestamptz not null,
+  ends_at    timestamptz not null check (ends_at &gt; starts_at),
+  booked     boolean not null default false
+);
+create table appointment (
+  id          bigint generated always as identity primary key,
+  slot_id     bigint not null unique references slot(id),
+  patient_id  uuid   not null references auth.users(id),
+  reason      text   not null,</pre>
+</div></section>
+<section data-lv="2" class="slide " data-title="The Supabase route (cont.)" aria-label="The Supabase route (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 11 of 14</p><h2>The Supabase route (cont.)</h2><pre data-start="14" class="code sql">  status      text   not null default &#x27;booked&#x27;
+              check (status in (&#x27;booked&#x27;, &#x27;cancelled&#x27;, &#x27;done&#x27;)),
+  created_at  timestamptz not null default now()
+);</pre><div class="co-h">Notes</div><ul><li>Supabase is PostgreSQL plus: authentication, file storage, realtime updates and an auto-generated REST API (PostgREST).</li><li>You define tables in SQL or the table editor; keep the SQL in <code>supabase/migrations/</code> with the Supabase CLI so it is in git.</li><li>The same constraints protect the data: <code>unique</code> on <code>slot_id</code> prevents double booking.</li><li>Good when you do not want to write a backend; less suitable when the business rules are complex.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Supabase from Vue, and Row Level Security" aria-label="Supabase from Vue, and Row Level Security" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Concept 12 of 14</p><h2>Supabase from Vue, and Row Level Security</h2><div class="codeout"><div><div class="co-h">Query from the browser</div><pre class="code js">// src/lib/supabase.js
+import { createClient } from &#x27;@supabase/supabase-js&#x27;
+export const supabase = createClient(import.meta.env.VITE_SUPABASE_URL,
+                                     import.meta.env.VITE_SUPABASE_ANON_KEY)
+
+const { data, error } = await supabase
+  .from(&#x27;slot&#x27;).select(&#x27;id, starts_at, doctor(name)&#x27;)
+  .eq(&#x27;booked&#x27;, false).order(&#x27;starts_at&#x27;)</pre></div><div><div class="co-h">Security: RLS policies</div><pre class="code sql">alter table appointment enable row level security;
+
+create policy &quot;patients see their own appointments&quot;
+  on appointment for select
+  using (patient_id = auth.uid());
+
+create policy &quot;patients book for themselves&quot;
+  on appointment for insert
+  with check (patient_id = auth.uid());</pre><div class="callout warn">The anon key is public — it ships in your JavaScript. <b>Row Level Security (RLS) policies are your only protection.</b> A table without RLS is readable and writable by anyone on the internet.</div></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Django ORM or Supabase?" aria-label="Django ORM or Supabase?" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 13 of 14</p><h2>Django ORM or Supabase?</h2><div class="scrollx"><table class="doc"><thead><tr><th></th><th>Django + DRF + Postgres</th><th>Supabase</th></tr></thead><tbody><tr><td>You write</td><td>models, serializers, views (Python)</td><td>SQL tables, RLS policies; maybe edge functions</td></tr><tr><td>Auth</td><td>Django auth / DRF tokens</td><td>built in (email, OAuth, magic links)</td></tr><tr><td>Business rules</td><td>anywhere in Python, easy to test with pytest</td><td>SQL functions, triggers, edge functions</td></tr><tr><td>Admin UI</td><td>Django admin</td><td>Supabase table editor</td></tr><tr><td>Hosting</td><td>Render (API) + Render/Neon Postgres</td><td>Supabase cloud (free tier)</td></tr><tr><td>Best for</td><td>rich rules, a team that knows Python, Design Project III testing labs</td><td>fast prototypes, simple CRUD, realtime features</td></tr></tbody></table></div><p data-lv="2" class="small">The labs in this course follow the Django route for CampusCare; teams with an approved reason may use Supabase. Write the choice down in an ADR (topic 1).</p>
+</div></section>
+<section data-lv="1" class="slide " data-title="Common mistakes" aria-label="Common mistakes" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 14 of 14</p><h2>Common mistakes</h2><ul><li>Forgetting to commit migrations, or editing old ones.</li><li>Uniqueness checked only in Python (“if not exists… create”) — races still double-book; put a UNIQUE constraint in the database.</li><li>N + 1 queries in lists.</li><li>Storing ages or totals that can be computed; or copying the doctor’s name into every appointment.</li><li data-lv="2">Supabase tables without Row Level Security.</li><li data-lv="2">Using SQLite in development and PostgreSQL in staging — behaviour differs. Use Postgres everywhere (Docker makes it easy, Design Project III).</li><li data-lv="2">Secrets (database password, service-role key) in git.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 1 of 2</p><h2>Worked example 1</h2><div class="ex"><div class="qq">Write the model rule that makes double booking impossible at the database level, and say what the API should return when it fires.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><ul class="lv-pts"><li><code>slot = models.OneToOneField(Slot, on_delete=models.PROTECT)</code> on Appointment (or <code>unique=True</code> on a ForeignKey) creates a UNIQUE constraint on <code>slot_id</code>.</li><li>A second insert raises <code>IntegrityError</code>; catch it in the view and return <b>409 Conflict</b> with “That slot was just booked”.</li><li>Add <code>transaction.atomic()</code> + <code>select_for_update()</code> so the normal path never reaches the error.</li></ul></div></details></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 2 of 2</p><h2>Worked example 2</h2><div class="ex"><div class="qq">The “All appointments” admin page lists 300 rows and takes 4 seconds. The debug toolbar shows 601 queries. Explain and fix.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><p>The list shows <code>slot</code> and the slot’s doctor for each row, so each row triggers 2 extra queries: 1 + 2 × 300 = 601 — the N + 1 problem. Fix: <code>list_select_related = ['slot__doctor__user', 'patient']</code> on the ModelAdmin (or <code>select_related</code> in a view’s queryset) → 1 query.</p></div></details></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one first, then check your answer.</p><div class="ex"><div class="qq">1. What do makemigrations and migrate each do?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">makemigrations writes a migration file from model changes; migrate applies pending migrations to the database.</div></details></div><div class="ex"><div class="qq">2. ForeignKey vs OneToOneField?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">ForeignKey is many-to-one (many slots per doctor); OneToOneField allows at most one related row on each side (one appointment per slot).</div></details></div><div class="ex"><div class="qq">3. When does a QuerySet hit the database?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">When it is evaluated: iterated, sliced with a step, converted to a list, or count/get/exists/first are called.</div></details></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one first, then check your answer.</p><div class="ex"><div class="qq">4. select_related or prefetch_related for appointment → slot → doctor?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">select_related: these are ForeignKey/OneToOne relations that can be joined in one SQL query.</div></details></div><div class="ex"><div class="qq">5. Why is "check then insert" in Python not enough to stop double booking?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Two requests can both check before either inserts. A database constraint (and a transaction with a row lock) is needed.</div></details></div><div class="ex"><div class="qq">6. What protects a Supabase table when the anon key is public?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Row Level Security policies that limit which rows each user may read or write.</div></details></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="6"></div><script type="application/json" class="quiz-json">[{"q": "A Django model class maps to…", "o": ["a URL", "a database table", "a template", "a CSS file"], "a": 1, "w": "Fields become columns."}, {"q": "Migration files should be…", "o": ["ignored by git", "committed to git", "deleted after migrate", "edited freely"], "a": 1, "w": "Everyone builds the same schema."}, {"q": "on_delete=models.PROTECT…", "o": ["deletes children", "refuses to delete while children exist", "sets NULL", "does nothing"], "a": 1, "w": "Protects referenced rows."}, {"q": "Looping over 100 appointments and printing a.slot.doctor triggers about…", "o": ["1 query", "3 queries", "201 queries", "0 queries"], "a": 2, "w": "N + 1 (twice)."}, {"q": "transaction.atomic() guarantees…", "o": ["speed", "all changes or none", "encryption", "caching"], "a": 1, "w": "Atomicity."}, {"q": "select_for_update() is used to…", "o": ["lock rows during a transaction", "update all rows", "select columns", "refresh the admin"], "a": 0, "w": "Concurrent requests wait."}, {"q": "Supabase’s anon key is…", "o": ["secret", "public; RLS must protect the data", "the database password", "only for admins"], "a": 1, "w": "It ships to the browser."}, {"q": "Which belongs in the database, not only in Python?", "o": ["button colours", "a UNIQUE constraint on slot_id", "route names", "toast messages"], "a": 1, "w": "Constraints protect against races."}]</script></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Further learning" aria-label="Further learning" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Resources</p><h2>Further learning</h2><p class="muted">Hand-picked material to go deeper. Links open in a new tab.</p><div class="res-grid"><a class="res" href="https://docs.djangoproject.com/en/stable/topics/db/models/" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Django: Models ↗</b><span>Fields, relationships, Meta options.</span></a><a class="res" href="https://docs.djangoproject.com/en/stable/topics/db/queries/" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Django: Making queries ↗</b><span>The QuerySet API and lookups.</span></a><a class="res" href="https://docs.djangoproject.com/en/stable/topics/db/optimization/" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Django: Database optimisation ↗</b><span>select_related, prefetch_related and more.</span></a><a class="res" href="https://docs.djangoproject.com/en/stable/topics/db/transactions/" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Django: Transactions ↗</b><span>atomic() and select_for_update().</span></a><a class="res" href="https://supabase.com/docs/guides/database/postgres/row-level-security" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Supabase: Database and RLS ↗</b><span>Tables and Row Level Security policies.</span></a><a class="res" href="https://django-debug-toolbar.readthedocs.io/" target="_blank" rel="noopener noreferrer"><small>Tool</small><b>django-debug-toolbar ↗</b><span>Count and inspect the SQL of every page.</span></a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>Models turn the ERD into tables: fields, ForeignKey/OneToOne relations, on_delete, constraints and indexes.</li><li>Migrations version the schema; commit them and never edit applied ones.</li><li>QuerySets are lazy; use filter/get/lookups and test in the Django shell.</li><li>Avoid N + 1 with select_related (joins) and prefetch_related (extra query).</li><li>Prevent races with transaction.atomic, select_for_update and a UNIQUE constraint; return 409 on conflicts.</li><li>Supabase is hosted Postgres with auth and an auto API; Row Level Security is mandatory because the anon key is public.</li></ul><div class="nextcard"><a class="btn pri" href="07-rest-api-design.html">Next: REST API Design and Postman</a><a class="btn" href="00-worked-project-campuscare-build.html#n=18">See step 6 in the worked project</a><a class="btn" href="../practice.html#t6">More practice</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+</main>
+<footer class="deck-foot">
+  <button type="button" class="btn" id="prev">Previous</button>
+  <span class="counter" id="counter">1 / 24</span>
+  <button type="button" class="btn pri" id="next">Next</button>
+</footer>
+<aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
+<noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
+<script src="../js/core.js"></script>
+<script src="../js/art.js"></script>
+<script src="../js/diagram.js"></script>
+<script src="../js/hl.js"></script>
+<script src="../js/figs-dp.js"></script>
+<script src="../js/demos-dp.js"></script>
+<script src="../js/demos-dp3.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/page.js"></script>
+<script>window.DP_TOPIC = {"id": 6, "prev": "05-vue-advanced.html", "next": "07-rest-api-design.html"}; window.ANNO_PREFIX = "dp2";</script>
+<script>mountPage();</script>
+<script src="../js/slides.js"></script>
+<script src="../js/annotate.js"></script>
+<script src="../js/lang.js"></script>
+<script src="../js/analytics.js"
+        data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
+        data-project="CSE-320 Design Project II"></script>
+<script src="../js/course-events.js"></script>
+<!-- help --><script src="../js/help-data.js"></script><script src="../js/help.js"></script><script src="../js/feedback.js"></script><script src="../js/progress.js"></script><!-- /help -->
+<!-- book --><script src="../js/gamekeys.js"></script><script src="../js/book-data.js"></script><script src="../js/book.js"></script><!-- /book -->
+</body>
+</html>

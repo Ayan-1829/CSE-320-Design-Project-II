@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REST API Design and Postman – Topic 7 | Design Project II (CSE 320)</title>
+<meta name="description" content="Design and build the CampusCare REST API: resources and URLs, HTTP methods, status codes, request and response bodies, pagination; Django REST Framework serializers, ViewSets, routers and permissions; authentication; OpenAPI documentation; and testing with Postman collections, environments and tests. Interactive slides, code, tools and a quiz for topic 7 of Design Project II (CSE 320).">
+<meta name="keywords" content="REST API, API design, HTTP methods, status codes, idempotent, JSON, pagination, Django REST Framework, DRF, serializer, ViewSet, router, permissions, authentication, token, JWT, OpenAPI, Swagger, drf-spectacular, Postman, collection, environment, pm.test, Design Project II">
+<meta name="author" content="Design Project II Notes">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5B3CC4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0B19" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/07-rest-api-design.html">
+<link rel="icon" type="image/svg+xml" href="../img/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Design Project II (CSE 320)">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="REST API Design and Postman – Topic 7 | Design Project II (CSE 320)">
+<meta property="og:description" content="Design and build the CampusCare REST API: resources and URLs, HTTP methods, status codes, request and response bodies, pagination; Django REST Framework serializers, ViewSets, routers and permissions; authentication; OpenAPI documentation; and testing with Postman collections, environments and tests. Interactive slides, code, tools and a quiz for topic 7 of Design Project II (CSE 320).">
+<meta property="og:url" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/07-rest-api-design.html">
+<meta property="og:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/07-rest-api-design.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="REST API Design and Postman – Topic 7 | Design Project II (CSE 320)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="REST API Design and Postman – Topic 7 | Design Project II (CSE 320)">
+<meta name="twitter:description" content="Design and build the CampusCare REST API: resources and URLs, HTTP methods, status codes, request and response bodies, pagination; Django REST Framework serializers, ViewSets, routers and permissions; authentication; OpenAPI documentation; and testing with Postman collections, environments and tests. Interactive slides, code, tools and a quiz for topic 7 of Design Project II (CSE 320).">
+<meta name="twitter:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/07-rest-api-design.png?v=2">
+<meta name="twitter:image:alt" content="REST API Design and Postman – Topic 7 | Design Project II (CSE 320)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "REST API Design and Postman", "description": "Design and build the CampusCare REST API: resources and URLs, HTTP methods, status codes, request and response bodies, pagination; Django REST Framework serializers, ViewSets, routers and permissions; authentication; OpenAPI documentation; and testing with Postman collections, environments and tests.", "position": 7, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "inLanguage": "en", "isAccessibleForFree": true, "teaches": ["REST: resources at URLs, HTTP methods as verbs, JSON representations, stateless requests, meaningful status codes.", "Use plural nouns, /api/v1 versioning, query parameters for filters, and pagination for lists.", "Know 200/201/204, 400/401/403/404/409 and 500; never return 200 with an error.", "DRF: serializers validate and shape JSON; ViewSets + routers give CRUD; get_queryset and permissions enforce access.", "Authenticate with tokens over HTTPS; take identity from the token, never the body.", "Document with OpenAPI; test with Postman collections, environments and pm.test scripts."], "keywords": "REST API, API design, HTTP methods, status codes, idempotent, JSON, pagination, Django REST Framework, DRF, serializer, ViewSet, router, permissions, authentication, token, JWT, OpenAPI, Swagger, drf-spectacular, Postman, collection, environment, pm.test, Design Project II", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/07-rest-api-design.html", "image": "https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/07-rest-api-design.png", "isPartOf": {"@type": "Course", "name": "Design Project II", "courseCode": "CSE 320", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
+</head>
+<body class="deck-page">
+<div class="sr-only" id="live" aria-live="polite"></div>
+<header class="deck-bar">
+  <a class="home-link" href="../index.html" aria-label="Home: all topics"><img src="../img/logo-mark.svg" alt="" width="26" height="26"><span>Home</span></a>
+  <div class="deck-title"><span class="badge">7</span><span>REST API Design and Postman</span></div>
+  <div class="deck-actions">
+    <button type="button" class="btn sm" id="btn-menu" aria-expanded="false" aria-controls="slide-menu" aria-label="Slides"><svg class="btn-ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="3" rx="1"></rect><rect x="3" y="10.5" width="18" height="3" rx="1"></rect><rect x="3" y="16.5" width="18" height="3" rx="1"></rect></svg><span>Slides</span></button>
+    <button type="button" class="btn sm" id="btn-theme" aria-pressed="false" aria-label="Toggle dark mode"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg><span>Dark mode</span></button>
+    <button type="button" class="btn sm" id="btn-fs" aria-pressed="false" aria-label="Full screen"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg><span>Full screen</span></button>
+  </div>
+</header>
+<div class="deck-progress"><i id="progress-fill"></i></div>
+<main class="deck" id="deck">
+<section data-lv="1" class="slide title-slide" data-title="REST API Design and Postman" aria-label="REST API Design and Postman" tabindex="-1"><div class="slide-inner">
+<span class="topic-art" data-art="7" aria-hidden="true"></span>
+<span class="badge big">7</span>
+<p class="kicker">Topic 7 of 8 · Lab 8</p>
+<h1>REST API Design and Postman</h1>
+<p class="lead">Design and build the CampusCare REST API: resources and URLs, HTTP methods, status codes, request and response bodies, pagination; Django REST Framework serializers, ViewSets, routers and permissions; authentication; OpenAPI documentation; and testing with Postman collections, environments and tests.</p>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">A student tested the appointment list from the app and it showed only her own bookings — perfect. A classmate typed the same URL into Postman with no filter and got every student’s appointments, with their reasons. The filtering had been done in Vue.</p><p>An API is a <b>public contract</b>: anyone can call it directly, not only your app. Good design makes it predictable (resources, methods, status codes); good implementation makes it safe (authentication, permissions, validation on the server).</p><p>This topic designs the CampusCare API, builds it with Django REST Framework, documents it with OpenAPI and tests it with Postman.</p></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · Lab 8</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Designing the API</a></li><li><a href="#n=14">Building it with DRF</a></li><li><a href="#n=22">Postman</a></li></ol>
+</div></section>
+<section data-lv="1" class="slide " data-title="What a REST API is" aria-label="What a REST API is" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 1 of 16</p><h2>What a REST API is</h2><ul><li>An <b>API</b> is the contract between the Vue frontend (or a mobile app) and the server.</li><li><b>REST</b> (Representational State Transfer) is a style for HTTP APIs:</li><li><b>Resources</b> with URLs: <code>/doctors</code>, <code>/appointments/101</code></li><li><b>HTTP methods</b> say what to do: GET, POST, PUT, PATCH, DELETE</li><li data-lv="2"><b>Representations</b>, usually JSON</li><li data-lv="2"><b>Stateless</b>: every request carries everything needed (including the token)</li><li data-lv="2"><b>Status codes</b> say how it went</li></ul><figure class="fig" data-fig="url-anatomy"><figcaption>Method, host, version, collection, id, sub-collection and query parameters.</figcaption></figure>
+</div></section>
+<section data-lv="1" class="slide " data-title="Resources and URLs" aria-label="Resources and URLs" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 2 of 16</p><h2>Resources and URLs</h2><div class="scrollx"><table class="doc"><thead><tr><th>Method + URL</th><th>Meaning</th><th>Success</th></tr></thead><tbody><tr><td>GET /api/v1/doctors</td><td>list doctors (paginated)</td><td>200</td></tr><tr><td>GET /api/v1/doctors/1</td><td>one doctor</td><td>200</td></tr><tr><td>GET /api/v1/doctors/1/slots?free=true</td><td>free slots of doctor 1</td><td>200</td></tr><tr><td>POST /api/v1/appointments</td><td>book (body: slot_id, reason)</td><td>201 + Location</td></tr><tr><td>GET /api/v1/appointments</td><td>my appointments</td><td>200</td></tr><tr><td>PATCH /api/v1/appointments/101</td><td>change status, e.g. cancel</td><td>200</td></tr><tr><td>DELETE /api/v1/appointments/101</td><td>remove</td><td>204</td></tr></tbody></table></div><ul><li>Nouns, plural, lower-case, hyphens: <code>/visit-notes</code>, not <code>/getVisitNote</code>.</li><li>Verbs come from the method, not the URL (<code>POST /appointments</code>, not <code>/bookAppointment</code>).</li><li>Version the API (<code>/api/v1</code>) so old apps keep working when v2 changes things.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="HTTP methods: safe and idempotent" aria-label="HTTP methods: safe and idempotent" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 3 of 16</p><h2>HTTP methods: safe and idempotent</h2><div class="scrollx"><table class="doc"><thead><tr><th>Method</th><th>Use</th><th>Safe?</th><th>Idempotent?</th></tr></thead><tbody><tr><td>GET</td><td>read</td><td>yes</td><td>yes</td></tr><tr><td>POST</td><td>create / run an action</td><td>no</td><td>no — two POSTs book twice</td></tr><tr><td>PUT</td><td>replace the whole resource</td><td>no</td><td>yes</td></tr><tr><td>PATCH</td><td>change some fields</td><td>no</td><td>usually</td></tr><tr><td>DELETE</td><td>remove</td><td>no</td><td>yes</td></tr></tbody></table></div><p data-lv="2" class="small"><b>Safe</b>: does not change data. <b>Idempotent</b>: doing it twice has the same effect as once — important when a phone on bad Wi-Fi retries a request.</p>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><ul><li><code>PUT</code> replaces the whole resource and is idempotent; <code>PATCH</code> sends a change and is <i>not</i> guaranteed to be (“add 1 to the counter” twice adds 2).</li><li><code>POST</code> is not idempotent, so a retry after a network timeout can book twice. Payment APIs such as Stripe solve this with an <b>idempotency key</b>: the client sends a unique <code>Idempotency-Key</code> header, and the server stores the first response for that key and returns it again for any retry.</li></ul></div></div></section>
+<section data-lv="2" class="slide " data-title="Which HTTP method?" aria-label="Which HTTP method?" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Which HTTP method?</h2><div data-demo="http-methods"></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Status codes" aria-label="Status codes" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 16</p><h2>Status codes</h2><div class="scrollx"><table class="doc"><thead><tr><th>Code</th><th>Name</th><th>When CampusCare uses it</th></tr></thead><tbody><tr><td>200</td><td>OK</td><td>successful GET, PATCH</td></tr><tr><td>201</td><td>Created</td><td>appointment booked</td></tr><tr><td>204</td><td>No Content</td><td>deleted</td></tr><tr><td>400</td><td>Bad Request</td><td>missing or invalid field</td></tr><tr><td>401</td><td>Unauthorized</td><td>no token or a bad token (really “unauthenticated”)</td></tr><tr><td>403</td><td>Forbidden</td><td>logged in but not allowed</td></tr><tr><td>404</td><td>Not Found</td><td>no such resource (or hide one the user may not know exists)</td></tr><tr><td>409</td><td>Conflict</td><td>slot already booked</td></tr><tr><td>422 / 429</td><td>Unprocessable / Too Many Requests</td><td>semantic error / rate limit</td></tr><tr><td>500</td><td>Internal Server Error</td><td>a bug or the database is down</td></tr></tbody></table></div>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Status codes — in depth" aria-label="Status codes — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 16</p><h2>Status codes — in depth</h2><ul><li>Give errors one consistent shape. RFC 9457 (“Problem Details for HTTP APIs”, replacing RFC 7807) defines <code>application/problem+json</code> with <code>type</code>, <code>title</code>, <code>status</code>, <code>detail</code> and <code>instance</code>, plus your own fields such as a list of invalid inputs. In DRF a custom <code>EXCEPTION_HANDLER</code> can turn every exception into that shape, so the Vue client needs only one error parser.</li><li>Never put stack traces or SQL in error bodies.</li></ul>
+</div></section>
+
+<section data-lv="2" class="slide " data-title="Which status code?" aria-label="Which status code?" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Which status code?</h2><div data-demo="status-codes"></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Request and response bodies" aria-label="Request and response bodies" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 7 of 16</p><h2>Request and response bodies</h2><div class="codeout"><div><div class="co-h">Request</div><pre class="code http">POST /api/v1/appointments HTTP/1.1
+Host: campuscare-api.onrender.com
+Authorization: Token nafisa-7f3a
+Content-Type: application/json
+
+{&quot;slot_id&quot;: 12, &quot;reason&quot;: &quot;Fever since yesterday&quot;}</pre></div><div><div class="co-h">Response</div><pre class="code http">HTTP/1.1 201 Created
+Location: /api/v1/appointments/102
+Content-Type: application/json
+
+{
+  &quot;id&quot;: 102,
+  &quot;slot&quot;: {&quot;id&quot;: 12, &quot;start&quot;: &quot;2026-11-30T09:20:00+06:00&quot;,
+           &quot;doctor&quot;: {&quot;id&quot;: 1, &quot;name&quot;: &quot;Dr. Rahman&quot;}},
+  &quot;reason&quot;: &quot;Fever since yesterday&quot;,
+  &quot;status&quot;: &quot;booked&quot;
+}</pre><p class="small">Errors use one shape everywhere: <code>{"detail": "…"}</code> or <code>{"field": ["message"]}</code>. Times in ISO 8601 with a time zone.</p></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Lists: pagination, filtering, sorting" aria-label="Lists: pagination, filtering, sorting" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 8 of 16</p><h2>Lists: pagination, filtering, sorting</h2><div class="codeout"><div><div class="co-h">A paginated response</div><pre class="code http">GET /api/v1/doctors/1/slots?free=true&amp;date=2026-11-30&amp;ordering=start&amp;page=2
+
+{
+  &quot;count&quot;: 46,
+  &quot;next&quot;: &quot;https://…/slots?free=true&amp;date=2026-11-30&amp;ordering=start&amp;page=3&quot;,
+  &quot;previous&quot;: &quot;https://…/slots?free=true&amp;date=2026-11-30&amp;ordering=start&amp;page=1&quot;,
+  &quot;results&quot;: [ {&quot;id&quot;: 31, &quot;start&quot;: &quot;…&quot;}, … ]
+}</pre></div><div><div class="co-h">Rules</div><ul><li>Never return a whole table: pages of 20–50 keep responses fast.</li><li>Filters and sorting are query parameters, not new URLs.</li><li>Return <code>count</code> and links so the client can show “Page 2 of 3”.</li><li>Document allowed values (e.g. <code>ordering=start|-start</code>).</li></ul></div></div>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="Offset or cursor pagination?" aria-label="Offset or cursor pagination?" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 8 of 16</p><h2>Offset or cursor pagination?</h2><div class="scrollx"><table class="doc"><thead><tr><th></th><th>Page number / offset</th><th>Cursor</th></tr></thead><tbody><tr><td>Request</td><td><code>?page=3</code> or <code>?offset=40&amp;limit=20</code></td><td><code>?cursor=cD0yMDI2LTExLTMw</code> (opaque)</td></tr><tr><td>Jump to page 7</td><td>yes</td><td>no — only next and previous</td></tr><tr><td>Speed deep in a big table</td><td>slows down: the database still walks past all skipped rows</td><td>constant: “rows after this value”, using an index</td></tr><tr><td>New rows inserted meanwhile</td><td>items shift: duplicates or gaps between pages</td><td>stable</td></tr><tr><td>DRF class</td><td><code>PageNumberPagination</code>, <code>LimitOffsetPagination</code></td><td><code>CursorPagination</code> (needs a unique, ordered field, e.g. <code>-created</code>)</td></tr></tbody></table></div><p>Admin tables with page numbers: offset. Infinite-scroll feeds and large or fast-changing lists: cursor.</p>
+</div></section>
+<section data-lv="2" class="slide " data-title="Django REST Framework: how a request flows" aria-label="Django REST Framework: how a request flows" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 9 of 16</p><h2>Django REST Framework: how a request flows</h2><figure class="fig" data-fig="drf-flow"><figcaption>URL router → ViewSet (authentication, permissions) → serializer (validation) → model → database, and back as JSON.</figcaption></figure><p class="small">DRF adds serializers, generic views, routers, authentication, permissions, pagination and a browsable API on top of Django.</p>
+</div></section>
+<section data-lv="1" class="slide " data-title="Serializers: model ↔ JSON" aria-label="Serializers: model ↔ JSON" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 10 of 16</p><h2>Serializers: model ↔ JSON</h2><div class="co-h">serializers.py</div><pre class="code py"># booking/serializers.py
+from rest_framework import serializers
+from .models import Appointment, Slot
+
+class SlotSerializer(serializers.ModelSerializer):
+    doctor = serializers.StringRelatedField()
+    class Meta:
+        model = Slot
+        fields = [&#x27;id&#x27;, &#x27;start&#x27;, &#x27;end&#x27;, &#x27;doctor&#x27;]
+
+class AppointmentSerializer(serializers.ModelSerializer):
+    slot = SlotSerializer(read_only=True)
+    slot_id = serializers.PrimaryKeyRelatedField(
+        queryset=Slot.objects.filter(booked=False), source=&#x27;slot&#x27;, write_only=True)</pre>
+</div></section>
+<section data-lv="1" class="slide " data-title="Serializers: model ↔ JSON (cont.)" aria-label="Serializers: model ↔ JSON (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 10 of 16</p><h2>Serializers: model ↔ JSON (cont.)</h2><pre data-start="16" class="code py">    class Meta:
+        model = Appointment
+        fields = [&#x27;id&#x27;, &#x27;slot&#x27;, &#x27;slot_id&#x27;, &#x27;reason&#x27;, &#x27;status&#x27;, &#x27;created&#x27;]
+        read_only_fields = [&#x27;status&#x27;, &#x27;created&#x27;]
+
+    def validate_reason(self, value):
+        if len(value.strip()) &lt; 5:
+            raise serializers.ValidationError(&#x27;Please describe the problem (5+ characters).&#x27;)
+        return value.strip()</pre><div class="co-h">Notes</div><ul><li>A serializer turns model objects into JSON (output) and validates incoming JSON (input).</li><li>Only listed <code>fields</code> are exposed — never <code>'__all__'</code> on a user model (password hashes!).</li><li>Clients send <code>slot_id</code>; they receive the nested <code>slot</code>.</li><li>Invalid input → DRF returns 400 with messages per field automatically.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="ViewSets, routers and permissions" aria-label="ViewSets, routers and permissions" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 11 of 16</p><h2>ViewSets, routers and permissions</h2><div class="co-h">views.py and urls.py</div><pre class="code py"># booking/views.py
+from rest_framework import viewsets, permissions, status
+from rest_framework.response import Response
+
+class IsOwnerOrDoctor(permissions.BasePermission):
+    def has_object_permission(self, request, view, obj):
+        return obj.patient == request.user or obj.slot.doctor.user == request.user
+
+class AppointmentViewSet(viewsets.ModelViewSet):
+    serializer_class = AppointmentSerializer
+    permission_classes = [permissions.IsAuthenticated, IsOwnerOrDoctor]
+    http_method_names = [&#x27;get&#x27;, &#x27;post&#x27;, &#x27;patch&#x27;, &#x27;delete&#x27;]
+
+    def get_queryset(self):            # users only ever see their own rows
+        return (Appointment.objects.filter(patient=self.request.user)
+                .select_related(&#x27;slot__doctor__user&#x27;))</pre>
+</div></section>
+<section data-lv="1" class="slide " data-title="ViewSets, routers and permissions (cont.)" aria-label="ViewSets, routers and permissions (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 11 of 16</p><h2>ViewSets, routers and permissions (cont.)</h2><pre data-start="18" class="code py">    def perform_create(self, serializer):
+        serializer.save(patient=self.request.user)
+
+# urls.py
+router = DefaultRouter()
+router.register(&#x27;appointments&#x27;, AppointmentViewSet, basename=&#x27;appointment&#x27;)
+urlpatterns = [path(&#x27;api/v1/&#x27;, include(router.urls))]</pre><div class="co-h">Notes</div><ul><li>A <code>ModelViewSet</code> gives list, retrieve, create, update and destroy; the router makes the URLs.</li><li><code>get_queryset</code> filters by the user: the most important security line in the file.</li><li>Set the patient from the token, never from the request body.</li><li><code>select_related</code> avoids N + 1 in the serializer.</li><li data-lv="2">For booking, call the transaction-safe service from topic 6 and turn <code>SlotTaken</code> into <code>409</code>.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Authentication" aria-label="Authentication" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 12 of 16</p><h2>Authentication</h2><div class="scrollx"><table class="doc"><thead><tr><th>Option</th><th>How</th><th>Good for</th></tr></thead><tbody><tr><td>Session cookie</td><td>Django login sets a cookie; needs CSRF protection</td><td>same-domain sites, the admin</td></tr><tr><td>Token (DRF TokenAuthentication)</td><td><code>Authorization: Token abc…</code>; one token per user</td><td>simple SPAs and mobile apps; our labs</td></tr><tr><td>JWT (djangorestframework-simplejwt)</td><td>short-lived signed access token + refresh token</td><td>larger apps, several services</td></tr><tr><td>Supabase / OAuth</td><td>provider issues the token; the API verifies it</td><td>social login, Supabase projects</td></tr></tbody></table></div><div class="callout"><b>Authentication</b> = who are you? (401 if unknown). <b>Authorisation</b> = may you do this? (403). Always HTTPS: a token sent over plain HTTP can be read by anyone on the Wi-Fi.</div>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="Rate limiting and versioning" aria-label="Rate limiting and versioning" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 12 of 16</p><h2>Rate limiting and versioning</h2><ul><li><b>Throttling</b> limits how often a client may call: DRF’s <code>AnonRateThrottle</code> and <code>UserRateThrottle</code> with rates such as <code>'anon': '30/min'</code>; a <code>ScopedRateThrottle</code> gives the login endpoint a much stricter limit against password guessing.</li><li>Over the limit the API answers <b>429 Too Many Requests</b> with a <code>Retry-After</code> header; well-behaved clients wait and retry with back-off.</li><li>DRF stores throttle counts in the cache — with several server processes, use a shared cache (Redis), or each process counts separately.</li><li><b>Versioning</b>: once a mobile app or another team uses the API, a breaking change needs a new version (<code>/api/v2/</code>, or a header). Adding fields is not breaking; removing or renaming them is.</li><li>Announce deprecations early, e.g. with a <code>Deprecation</code>/<code>Sunset</code> header, and remove the old version only when its traffic has gone.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Documenting the API: OpenAPI" aria-label="Documenting the API: OpenAPI" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 13 of 16</p><h2>Documenting the API: OpenAPI</h2><div class="cols "><div><ul><li>An <b>OpenAPI</b> (Swagger) document describes every endpoint, parameter, body and response in YAML/JSON.</li><li><b>drf-spectacular</b> generates it from your serializers and views, and serves Swagger UI at <code>/api/docs/</code>.</li><li>The frontend team reads it instead of asking; Postman can import it to create a collection.</li><li>Design-first teams write the OpenAPI file before coding and agree on it in a PR.</li></ul></div><div><pre class="code py"># settings.py
+INSTALLED_APPS += [&#x27;drf_spectacular&#x27;]
+REST_FRAMEWORK = {
+  &#x27;DEFAULT_SCHEMA_CLASS&#x27;: &#x27;drf_spectacular.openapi.AutoSchema&#x27;,
+  &#x27;DEFAULT_PAGINATION_CLASS&#x27;: &#x27;rest_framework.pagination.PageNumberPagination&#x27;,
+  &#x27;PAGE_SIZE&#x27;: 20,
+}
+# urls.py
+path(&#x27;api/schema/&#x27;, SpectacularAPIView.as_view()),
+path(&#x27;api/docs/&#x27;, SpectacularSwaggerView.as_view(url_name=&#x27;schema&#x27;)),</pre></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Testing the API with Postman" aria-label="Testing the API with Postman" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 14 of 16</p><h2>Testing the API with Postman</h2><div class="cols "><div><ul><li><b>Postman</b> sends HTTP requests and shows the response: status, headers, body, time.</li><li>A <b>collection</b> groups requests (Doctors, Slots, Appointments); share it in the repo as <code>campuscare.postman_collection.json</code>.</li><li><b>Environments</b> hold variables: <code>{{baseUrl}}</code> = localhost or staging, <code>{{token}}</code>.</li><li>Test scripts (<code>pm.test</code>) check responses automatically; Design Project III runs them in CI with Newman.</li></ul></div><div><pre class="code js">// Tests tab of &quot;Book appointment&quot;
+pm.test(&quot;201 Created&quot;, () =&gt; pm.response.to.have.status(201));
+pm.test(&quot;status is booked&quot;, () =&gt; {
+  pm.expect(pm.response.json().status).to.eql(&quot;booked&quot;);
+});
+pm.environment.set(&quot;apptId&quot;, pm.response.json().id);</pre></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Try it: the CampusCare API console" aria-label="Try it: the CampusCare API console" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Try it: the CampusCare API console</h2><div data-demo="rest-console"></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Common mistakes" aria-label="Common mistakes" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 16 of 16</p><h2>Common mistakes</h2><ul><li>Verbs in URLs (<code>/getDoctors</code>), or one endpoint that does everything via a <code>?action=</code> parameter.</li><li>Returning 200 with <code>{"error": …}</code> in the body — use the right status code.</li><li><code>fields = '__all__'</code> exposing private columns.</li><li>Filtering by user only in the frontend: <code>GET /appointments</code> returns everyone’s data to anyone who calls it directly.</li><li data-lv="2">Taking <code>patient_id</code> from the request body.</li><li data-lv="2">No pagination; N + 1 queries in serializers.</li><li data-lv="2">CORS left wide open (<code>CORS_ALLOW_ALL_ORIGINS = True</code>) in staging.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 1 of 2</p><h2>Worked example 1</h2><div class="ex"><div class="qq">Design the endpoint for cancelling an appointment. Give the method, URL, body, success code and the error codes.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><ul class="lv-pts"><li><code>PATCH /api/v1/appointments/101</code> with <code>{"status": "cancelled"}</code> → <b>200</b> with the updated appointment.</li><li>Errors: <b>401</b> no/invalid token; <b>403</b> not the patient (or doctor); <b>404</b> no appointment 101; <b>400</b> invalid status value; <b>409</b> if it is already done.</li><li>(Some teams prefer <code>POST /appointments/101/cancel</code> as an explicit action; either is acceptable if documented.)</li></ul></div></details></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 2 of 2</p><h2>Worked example 2</h2><div class="ex"><div class="qq">Tania calls <code>GET /api/v1/appointments/101</code> with Nafisa’s appointment id. What should happen, and which line of code ensures it?</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><ul class="lv-pts"><li>She must not see it. With <code>get_queryset()</code> returning only <code>Appointment.objects.filter(patient=request.user)</code>, appointment 101 is not in her queryset, so DRF returns <b>404</b> (it does not even reveal that it exists).</li><li><code>IsOwnerOrDoctor</code> is a second check that would return 403.</li></ul></div></details></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one first, then check your answer.</p><div class="ex"><div class="qq">1. Why is POST /appointments better than GET /bookAppointment?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">The method expresses the action and the URL names the resource; GET must be safe and never change data.</div></details></div><div class="ex"><div class="qq">2. Which methods are idempotent?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">GET, PUT, DELETE (and usually PATCH); POST is not.</div></details></div><div class="ex"><div class="qq">3. 401 vs 403?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">401: not authenticated (no or bad token). 403: authenticated but not allowed.</div></details></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one first, then check your answer.</p><div class="ex"><div class="qq">4. What does a DRF serializer do?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Converts model objects to JSON and validates incoming data into model objects.</div></details></div><div class="ex"><div class="qq">5. Why set the patient in perform_create rather than accept it in the body?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">A client could send someone else’s id; the server must take identity from the authenticated token.</div></details></div><div class="ex"><div class="qq">6. What is a Postman environment for?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Holding variables such as baseUrl and token, so one collection runs against local, staging or production.</div></details></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="7"></div><script type="application/json" class="quiz-json">[{"q": "In REST, the URL should name…", "o": ["an action", "a resource", "a function", "a file"], "a": 1, "w": "Nouns; methods are the verbs."}, {"q": "Booking an appointment successfully returns…", "o": ["200", "201", "204", "302"], "a": 1, "w": "201 Created + Location."}, {"q": "A slot that was just taken by someone else returns…", "o": ["400", "404", "409", "500"], "a": 2, "w": "Conflict."}, {"q": "REST APIs are stateless, so each request…", "o": ["is cached", "carries everything needed, including credentials", "uses cookies only", "is anonymous"], "a": 1, "w": "No server session needed."}, {"q": "Which line protects other users’ data in a ViewSet?", "o": ["serializer_class", "get_queryset filtering by request.user", "http_method_names", "router.register"], "a": 1, "w": "Filter on the server."}, {"q": "fields = \"__all__\" on a user serializer may…", "o": ["be faster", "leak private columns", "break pagination", "need migrations"], "a": 1, "w": "List fields explicitly."}, {"q": "Large lists should be…", "o": ["returned whole", "paginated", "sent as CSV", "cached in the browser"], "a": 1, "w": "count, next, previous, results."}, {"q": "pm.test in Postman…", "o": ["sends a request", "checks the response automatically", "creates an environment", "imports OpenAPI"], "a": 1, "w": "Assertions run after each request."}]</script></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Further learning" aria-label="Further learning" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Resources</p><h2>Further learning</h2><p class="muted">Hand-picked material to go deeper. Links open in a new tab.</p><div class="res-grid"><a class="res" href="https://www.django-rest-framework.org/tutorial/quickstart/" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Django REST Framework tutorial ↗</b><span>Serializers, views, routers, permissions.</span></a><a class="res" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>MDN: HTTP response status codes ↗</b><span>Every status code explained.</span></a><a class="res" href="https://github.com/microsoft/api-guidelines" target="_blank" rel="noopener noreferrer"><small>Guide</small><b>Microsoft REST API guidelines ↗</b><span>A widely used style guide for HTTP APIs.</span></a><a class="res" href="https://drf-spectacular.readthedocs.io/" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>drf-spectacular ↗</b><span>OpenAPI 3 schemas and Swagger UI for DRF.</span></a><a class="res" href="https://learning.postman.com/docs/introduction/overview/" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Postman learning center ↗</b><span>Collections, environments and tests.</span></a><a class="res" href="https://owasp.org/API-Security/" target="_blank" rel="noopener noreferrer"><small>Security</small><b>OWASP API Security Top 10 ↗</b><span>The most common API vulnerabilities, such as broken object-level authorisation.</span></a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>REST: resources at URLs, HTTP methods as verbs, JSON representations, stateless requests, meaningful status codes.</li><li>Use plural nouns, /api/v1 versioning, query parameters for filters, and pagination for lists.</li><li>Know 200/201/204, 400/401/403/404/409 and 500; never return 200 with an error.</li><li>DRF: serializers validate and shape JSON; ViewSets + routers give CRUD; get_queryset and permissions enforce access.</li><li>Authenticate with tokens over HTTPS; take identity from the token, never the body.</li><li>Document with OpenAPI; test with Postman collections, environments and pm.test scripts.</li></ul><div class="nextcard"><a class="btn pri" href="08-staging-deployment.html">Next: Staging Deployment: Vercel/Netlify and Render</a><a class="btn" href="00-worked-project-campuscare-build.html#n=23">See step 7 in the worked project</a><a class="btn" href="../practice.html#t7">More practice</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+</main>
+<footer class="deck-foot">
+  <button type="button" class="btn" id="prev">Previous</button>
+  <span class="counter" id="counter">1 / 26</span>
+  <button type="button" class="btn pri" id="next">Next</button>
+</footer>
+<aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
+<noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
+<script src="../js/core.js"></script>
+<script src="../js/art.js"></script>
+<script src="../js/diagram.js"></script>
+<script src="../js/hl.js"></script>
+<script src="../js/figs-dp.js"></script>
+<script src="../js/demos-dp.js"></script>
+<script src="../js/demos-dp3.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/page.js"></script>
+<script>window.DP_TOPIC = {"id": 7, "prev": "06-database-implementation.html", "next": "08-staging-deployment.html"}; window.ANNO_PREFIX = "dp2";</script>
+<script>mountPage();</script>
+<script src="../js/slides.js"></script>
+<script src="../js/annotate.js"></script>
+<script src="../js/lang.js"></script>
+<script src="../js/analytics.js"
+        data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
+        data-project="CSE-320 Design Project II"></script>
+<script src="../js/course-events.js"></script>
+<!-- help --><script src="../js/help-data.js"></script><script src="../js/help.js"></script><script src="../js/feedback.js"></script><script src="../js/progress.js"></script><!-- /help -->
+<!-- book --><script src="../js/gamekeys.js"></script><script src="../js/book-data.js"></script><script src="../js/book.js"></script><!-- /book -->
+</body>
+</html>

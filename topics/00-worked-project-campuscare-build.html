@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked Project: Building CampusCare – Worked Project | Design Project II (CSE 320)</title>
+<meta name="description" content="The CampusCare appointment system from Design Project I, built and deployed: architecture and ADRs, the GitHub workflow, a Tailwind design system, Vue pages, router and Pinia, Django models without double booking, the REST API with a Postman collection, and staging on Vercel and Render. A complete worked project for Design Project II (CSE 320).">
+<meta name="keywords" content="design project example, full stack project example, Vue Django project, Tailwind design system example, REST API example, Postman collection example, Render Vercel deployment example, appointment booking system, CSE 320 project example">
+<meta name="author" content="Design Project II Notes">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5B3CC4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0B19" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/00-worked-project-campuscare-build.html">
+<link rel="icon" type="image/svg+xml" href="../img/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Design Project II (CSE 320)">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Worked Project: Building CampusCare – Worked Project | Design Project II (CSE 320)">
+<meta property="og:description" content="The CampusCare appointment system from Design Project I, built and deployed: architecture and ADRs, the GitHub workflow, a Tailwind design system, Vue pages, router and Pinia, Django models without double booking, the REST API with a Postman collection, and staging on Vercel and Render. A complete worked project for Design Project II (CSE 320).">
+<meta property="og:url" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/00-worked-project-campuscare-build.html">
+<meta property="og:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/00-worked-project-campuscare-build.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Worked Project: Building CampusCare – Worked Project | Design Project II (CSE 320)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Worked Project: Building CampusCare – Worked Project | Design Project II (CSE 320)">
+<meta name="twitter:description" content="The CampusCare appointment system from Design Project I, built and deployed: architecture and ADRs, the GitHub workflow, a Tailwind design system, Vue pages, router and Pinia, Django models without double booking, the REST API with a Postman collection, and staging on Vercel and Render. A complete worked project for Design Project II (CSE 320).">
+<meta name="twitter:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/00-worked-project-campuscare-build.png?v=2">
+<meta name="twitter:image:alt" content="Worked Project: Building CampusCare – Worked Project | Design Project II (CSE 320)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Worked Project: Building CampusCare", "description": "The CampusCare appointment system from Design Project I, built and deployed: architecture and ADRs, the GitHub workflow, a Tailwind design system, Vue pages, router and Pinia, Django models without double booking, the REST API with a Postman collection, and staging on Vercel and Render.", "position": 0, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "inLanguage": "en", "isAccessibleForFree": true, "teaches": ["Architecture first: HLD with C4, LLD per Django app and Vue folder, each decision in an ADR.", "One repo, GitHub Flow, protected main, small PRs with reviews that catch real bugs.", "Figma styles become Tailwind tokens and a small component library.", "Vue views handle loading, error, empty and data; Router, Pinia and one API client tie them together.", "The database prevents double booking; the API filters by user and returns honest status codes, checked by a Postman collection.", "Staging on Vercel and Render, configured by environment variables, smoke-tested and released as v0.1.0."], "keywords": "design project example, full stack project example, Vue Django project, Tailwind design system example, REST API example, Postman collection example, Render Vercel deployment example, appointment booking system, CSE 320 project example", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/00-worked-project-campuscare-build.html", "image": "https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/00-worked-project-campuscare-build.png", "isPartOf": {"@type": "Course", "name": "Design Project II", "courseCode": "CSE 320", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
+</head>
+<body class="deck-page">
+<div class="sr-only" id="live" aria-live="polite"></div>
+<header class="deck-bar">
+  <a class="home-link" href="../index.html" aria-label="Home: all topics"><img src="../img/logo-mark.svg" alt="" width="26" height="26"><span>Home</span></a>
+  <div class="deck-title"><span class="badge">★</span><span>Worked Project: Building CampusCare</span></div>
+  <div class="deck-actions">
+    <button type="button" class="btn sm" id="btn-menu" aria-expanded="false" aria-controls="slide-menu" aria-label="Slides"><svg class="btn-ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="3" rx="1"></rect><rect x="3" y="10.5" width="18" height="3" rx="1"></rect><rect x="3" y="16.5" width="18" height="3" rx="1"></rect></svg><span>Slides</span></button>
+    <button type="button" class="btn sm" id="btn-theme" aria-pressed="false" aria-label="Toggle dark mode"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg><span>Dark mode</span></button>
+    <button type="button" class="btn sm" id="btn-fs" aria-pressed="false" aria-label="Full screen"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg><span>Full screen</span></button>
+  </div>
+</header>
+<div class="deck-progress"><i id="progress-fill"></i></div>
+<main class="deck" id="deck">
+<section data-lv="1" class="slide title-slide" data-title="Worked Project: Building CampusCare" aria-label="Worked Project: Building CampusCare" tabindex="-1"><div class="slide-inner">
+<span class="topic-art" data-art="0" aria-hidden="true"></span>
+<span class="badge big">★</span>
+<p class="kicker">Worked project · all eight steps</p>
+<h1>Worked Project: Building CampusCare</h1>
+<p class="lead">The CampusCare appointment system from Design Project I, built and deployed: architecture and ADRs, the GitHub workflow, a Tailwind design system, Vue pages, router and Pinia, Django models without double booking, the REST API with a Postman collection, and staging on Vercel and Render.</p>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">Last semester Team Pulse ended with a thick report and a clickable Figma prototype. The first comment from the medical-centre doctor was: “Lovely. When can I use it?”</p><p>This deck follows the same team as they turn the design into running software: one architecture, one repository, one design system, a Vue frontend, a Django API on PostgreSQL, and a staging site real testers can open.</p><p>Open it at the start for the big picture, and again at each lab to see that step done in full.</p></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · All labs</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">The project</a></li><li><a href="#n=6">Step 1 · Architecture</a></li><li><a href="#n=9">Step 2 · Git and GitHub</a></li><li><a href="#n=11">Step 3 · Design system</a></li><li><a href="#n=13">Step 4 · Vue pages</a></li><li><a href="#n=15">Step 5 · Router and state</a></li><li><a href="#n=18">Step 6 · Database</a></li><li><a href="#n=23">Step 7 · REST API</a></li><li><a href="#n=26">Step 8 · Staging</a></li></ol>
+</div></section>
+<section data-lv="1" class="slide " data-title="CampusCare, part two: building it" aria-label="CampusCare, part two: building it" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked project</p><h2>CampusCare, part two: building it</h2><p>In Design Project I, Team <b>Pulse</b> designed <b>CampusCare</b>, the medical-centre appointment system: SRS, DFDs, use cases, UML and Figma wireframes. This semester they build the first working version and put it online for testing.</p><div class="scrollx"><table class="doc"><thead><tr><th>Member</th><th>Role this semester</th></tr></thead><tbody><tr><td>Nafisa</td><td>Team lead, backend (Django, API)</td></tr><tr><td>Arif</td><td>Database and DevOps (models, Render)</td></tr><tr><td>Tania</td><td>Design system and frontend (Tailwind, Vue)</td></tr><tr><td>Rakib</td><td>Frontend and testing (Vue Router, Postman)</td></tr></tbody></table></div><h3>The eight steps you will see</h3><ol><li>Architecture (HLD and LLD)</li></ol>
+</div></section>
+<section data-lv="1" class="slide " data-title="CampusCare, part two: building it (cont.)" aria-label="CampusCare, part two: building it (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked project</p><h2>CampusCare, part two: building it (cont.)</h2><ol start="2"><li>Git workflow on GitHub</li><li>Tailwind design system</li><li>Vue pages and components</li><li>Router, Pinia and the API client</li><li>Database models</li><li>REST API and Postman</li><li>Staging deployment</li></ol><p data-lv="2" class="small"><b>Scope of release 0.1</b> (from the SRS): FR-01 log in with university ID, FR-03 see free slots, FR-04 book, FR-05 cancel, FR-08 doctor’s daily queue. Reminders and visit notes wait for release 0.2.</p><div class="callout warn">A realistic example written for these notes, so you can see every lab connect. Use it to learn the method; your project must be your team’s own work.</div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Step 1 · High-level architecture" aria-label="Step 1 · High-level architecture" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 1 · Architecture</p><h2>Step 1 · High-level architecture</h2><figure class="fig" data-fig="arch-hl"><figcaption>Vue SPA → Django REST API → PostgreSQL; SMS gateway for reminders (release 0.2).</figcaption></figure>
+</div></section>
+<section data-lv="1" class="slide " data-title="Step 1 · High-level architecture (cont.)" aria-label="Step 1 · High-level architecture (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 1 · Architecture</p><h2>Step 1 · High-level architecture (cont.)</h2><h4>Decisions recorded as ADRs</h4><div class="scrollx"><table class="doc"><thead><tr><th>ADR</th><th>Decision</th><th>Main reason</th></tr></thead><tbody><tr><td>001</td><td>Modular monolith, not microservices</td><td>four people, one semester</td></tr><tr><td>002</td><td>Vue 3 + Vite + Tailwind for the SPA</td><td>Tania knows Vue; Figma tokens map to Tailwind</td></tr><tr><td>003</td><td>Django + DRF + PostgreSQL</td><td>admin for the receptionist, ORM migrations, Python in the team</td></tr><tr><td>004</td><td>Token authentication over HTTPS</td><td>simple for an SPA; JWT not needed yet</td></tr><tr><td>005</td><td>Vercel (web) + Render (API, database)</td><td>free tiers, auto-deploy, PR previews</td></tr></tbody></table></div><p data-lv="2" class="small">Quality attributes driving them: 500 students booking at 9:00 on exam days (scalability, no double booking), patient privacy (security), phones first (performance, usability).</p>
+</div></section>
+<section data-lv="2" class="slide " data-title="Step 1 · Low-level design" aria-label="Step 1 · Low-level design" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 1 · Architecture</p><h2>Step 1 · Low-level design</h2><div class="cols "><div><h4>Backend apps (components)</h4><div class="scrollx"><table class="doc"><thead><tr><th>Django app</th><th>Owns</th><th>Key endpoints</th></tr></thead><tbody><tr><td>accounts</td><td>User (custom), login, roles</td><td>/auth/login, /me</td></tr><tr><td>scheduling</td><td>Doctor, Specialty, Slot</td><td>/doctors, /doctors/{id}/slots</td></tr><tr><td>booking</td><td>Appointment, booking service</td><td>/appointments</td></tr><tr><td>notifications</td><td>reminder jobs (0.2)</td><td>—</td></tr></tbody></table></div><pre class="code plain nonum">booking/services.py
+  book(user, slot_id, reason) -&gt; Appointment
+    transaction.atomic + select_for_update
+    raises SlotTaken  -&gt; API 409
+  cancel(user, appt_id) -&gt; Appointment
+    only owner, only before slot.start</pre></div><div><h4>Frontend structure</h4><pre class="code plain nonum">src/views/     LoginView  DoctorsView  DoctorView
+               MineView   QueueView (doctor)
+src/components BaseButton  FormInput  SlotCard
+               StatusBadge AppShell   EmptyState
+src/stores     auth.js
+src/lib        api.js
+src/router     index.js  (requiresAuth, role)</pre><p class="small">Each SRS requirement is mapped to a view, an endpoint and a model in a traceability table in <code>docs/architecture.md</code>.</p></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Step 2 · Repository and workflow" aria-label="Step 2 · Repository and workflow" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 2 · Git and GitHub</p><h2>Step 2 · Repository and workflow</h2><div class="cols "><div><div class="console"><div class="console-h">Terminal</div><pre class="console-body">$ git clone git@github.com:team-pulse/campuscare.git
+$ git switch -c feature/FR-04-book-appointment
+$ git add booking/ &amp;&amp; git commit -m &quot;feat(booking): book a free slot (FR-04)&quot;
+$ git push -u origin feature/FR-04-book-appointment
+# GitHub: open PR &quot;FR-04 Book an appointment&quot; → review by Arif → squash merge</pre></div></div><div><ul><li>One repo, two folders: <code>api/</code> (Django) and <code>web/</code> (Vue). A monorepo keeps API and UI changes in one PR.</li><li><b>GitHub Flow</b>: <code>main</code> is always deployable; every change is a short branch + pull request.</li><li>Branch protection on <code>main</code>: 1 approving review, CI must pass (Design Project III), no direct pushes.</li><li>Issues for every requirement and bug; a GitHub Project board with To do / In progress / Review / Done.</li><li><code>CODEOWNERS</code>: Tania reviews <code>web/src/components/</code>; Arif reviews migrations.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Step 2 · A review that caught a bug" aria-label="Step 2 · A review that caught a bug" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 2 · Git and GitHub</p><h2>Step 2 · A review that caught a bug</h2><div class="cols "><div><pre class="code py">  def perform_create(self, serializer):
+-     serializer.save(patient_id=self.request.data[&#x27;patient&#x27;])
++     serializer.save(patient=self.request.user)</pre></div><div><div class="panel"><h4>Arif’s review comment</h4><p class="small">“<b>Request changes.</b> The patient comes from the request body, so anyone can book in someone else’s name. Please take it from <code>request.user</code>, and add a test where Tania books with <code>patient: nafisa</code>.”</p></div><p class="small">Nafisa fixed it in a new commit on the same branch; the PR updated automatically and was approved. Reviews are for finding problems like this — not for blame.</p><p class="small">The PR template asks: what changed, which requirement, how to test, screenshots.</p></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Step 3 · Tokens from Figma" aria-label="Step 3 · Tokens from Figma" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 3 · Design system</p><h2>Step 3 · Tokens from Figma</h2><div class="cols "><div><pre class="code css">/* web/src/assets/main.css */
+@import &quot;tailwindcss&quot;;
+
+@theme {
+  --color-primary-50:  #eef2ff;
+  --color-primary-600: #4f46e5;   /* Figma &quot;Brand/Primary&quot; */
+  --color-primary-700: #4338ca;
+  --color-success-600: #059669;   /* booked */
+  --color-warning-600: #d97706;   /* waiting */
+  --color-danger-600:  #dc2626;   /* cancelled, errors */
+  --font-sans: &quot;Inter&quot;, system-ui, sans-serif;
+  --radius-card: 0.75rem;
+}</pre></div><div><ul><li>Tania exported the colour, type and radius styles from the Design Project I Figma file and gave them role names.</li><li>Contrast checked: white on primary-600 is 6.3 : 1 (passes AA); body text slate-700 on white is 10 : 1.</li><li>Spacing uses Tailwind’s default 4 px scale; the Figma frames were already on an 8 px grid.</li><li>Everything is built for 375 px first; <code>md:</code> adds the two-column doctor page.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Step 3 · The component library" aria-label="Step 3 · The component library" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Step 3 · Design system</p><h2>Step 3 · The component library</h2><div class="cols "><div><pre class="code vue">&lt;!-- web/src/components/StatusBadge.vue --&gt;
+&lt;script setup&gt;
+const props = defineProps({ status: { type: String, required: true } })
+const styles = {
+  booked:    &#x27;bg-emerald-100 text-emerald-800&#x27;,
+  waiting:   &#x27;bg-amber-100 text-amber-800&#x27;,
+  cancelled: &#x27;bg-red-100 text-red-700&#x27;,
+  done:      &#x27;bg-slate-100 text-slate-700&#x27;,
+}
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;span :class=&quot;[&#x27;px-2 py-1 rounded-full text-xs font-semibold&#x27;, styles[props.status]]&quot;&gt;
+    {{ props.status.charAt(0).toUpperCase() + props.status.slice(1) }}
+  &lt;/span&gt;
+&lt;/template&gt;</pre></div><div><ul><li>Seven components: BaseButton, FormInput, SlotCard, StatusBadge, AppShell, EmptyState, Toast.</li><li>A hidden <code>/dev/components</code> page shows every variant; reviewers check it against Figma.</li><li>Full class names in a map (never <code>`bg-${color}-100`</code>), so Tailwind generates them.</li><li>The badge shows the word, not only the colour (accessibility).</li></ul></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Step 4 · The doctor page in Vue" aria-label="Step 4 · The doctor page in Vue" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 4 · Vue pages</p><h2>Step 4 · The doctor page in Vue</h2><pre class="code vue">&lt;!-- web/src/views/DoctorView.vue --&gt;
+&lt;script setup&gt;
+import { ref, computed, onMounted } from &#x27;vue&#x27;
+import { api } from &#x27;@/lib/api&#x27;
+const props = defineProps({ id: String })
+const slots = ref([]), loading = ref(true), error = ref(&#x27;&#x27;)
+const free = computed(() =&gt; slots.value.filter(s =&gt; !s.booked))
+
+onMounted(async () =&gt; {
+  try { slots.value = (await api.get(`/doctors/${props.id}/slots?free=true`)).results }
+  catch { error.value = &#x27;Could not load slots. Try again.&#x27; }
+  finally { loading.value = false }
+})
+&lt;/script&gt;
+
+&lt;template&gt;</pre>
+</div></section>
+<section data-lv="1" class="slide " data-title="Step 4 · The doctor page in Vue (cont.)" aria-label="Step 4 · The doctor page in Vue (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 4 · Vue pages</p><h2>Step 4 · The doctor page in Vue (cont.)</h2><pre data-start="17" class="code vue">  &lt;AppShell title=&quot;Choose a time&quot;&gt;
+    &lt;p v-if=&quot;loading&quot;&gt;Loading…&lt;/p&gt;
+    &lt;p v-else-if=&quot;error&quot; class=&quot;text-danger-600&quot;&gt;{{ error }}&lt;/p&gt;
+    &lt;EmptyState v-else-if=&quot;!free.length&quot; message=&quot;No free slots today.&quot; /&gt;
+    &lt;div v-else class=&quot;grid gap-3 sm:grid-cols-2&quot;&gt;
+      &lt;SlotCard v-for=&quot;s in free&quot; :key=&quot;s.id&quot; :time=&quot;s.start&quot; @book=&quot;$router.push(`/book/${s.id}`)&quot; /&gt;
+    &lt;/div&gt;
+  &lt;/AppShell&gt;
+&lt;/template&gt;</pre><ul><li>Loading, error, empty and data states — the four cases from the wireframe annotations.</li><li><code>free</code> is computed, so it can never disagree with the list.</li><li>SlotCard only emits <code>book</code>; the view decides what booking means.</li><li>Rakib checked the page in Vue DevTools and on his phone over the campus Wi-Fi.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Step 5 · Routes, guard and store" aria-label="Step 5 · Routes, guard and store" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 5 · Router and state</p><h2>Step 5 · Routes, guard and store</h2><pre class="code js">// web/src/router/index.js (excerpt)
+{ path: &#x27;/doctors/:id&#x27;, component: () =&gt; import(&#x27;@/views/DoctorView.vue&#x27;), props: true },
+{ path: &#x27;/book/:slotId&#x27;, component: () =&gt; import(&#x27;@/views/BookView.vue&#x27;), props: true,
+  meta: { requiresAuth: true } },
+{ path: &#x27;/me/appointments&#x27;, name: &#x27;mine&#x27;, component: () =&gt; import(&#x27;@/views/MineView.vue&#x27;),
+  meta: { requiresAuth: true } },
+{ path: &#x27;/queue&#x27;, component: () =&gt; import(&#x27;@/views/QueueView.vue&#x27;),
+  meta: { requiresAuth: true, role: &#x27;doctor&#x27; } },
+
+router.beforeEach((to) =&gt; {
+  const auth = useAuthStore()</pre>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="Where the login token lives" aria-label="Where the login token lives" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 5 · Router and state</p><h2>Where the login token lives</h2><div class="scrollx"><table class="doc"><thead><tr><th>Where</th><th>Risk</th><th>Defence</th></tr></thead><tbody><tr><td><code>localStorage</code> (our labs)</td><td>any injected script (XSS) can read and steal it</td><td>no <code>v-html</code> with user data; a Content Security Policy; short-lived tokens</td></tr><tr><td>Memory only (a Pinia store)</td><td>lost on reload, so the user logs in again</td><td>pair with a refresh token in a cookie</td></tr><tr><td><code>HttpOnly</code> cookie</td><td>JavaScript cannot read it, but the browser sends it automatically (CSRF)</td><td><code>SameSite=Lax</code> or <code>Strict</code>, Django’s CSRF token, same-site API domain</td></tr></tbody></table></div><p>The route guard only decides which page Vue shows; it is not security. Anyone can call the API with curl, so every view must check the token and the role itself — which is why the second-student test in Step 8 returns 404 from the server, not from Vue.</p>
+</div></section>
+<section data-lv="2" class="slide " data-title="Step 5 · Routes, guard and store (cont.)" aria-label="Step 5 · Routes, guard and store (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 5 · Router and state</p><h2>Step 5 · Routes, guard and store (cont.)</h2><pre data-start="12" class="code js">  if (to.meta.requiresAuth &amp;&amp; !auth.isLoggedIn) return { path: &#x27;/login&#x27;, query: { next: to.fullPath } }
+  if (to.meta.role &amp;&amp; auth.user?.role !== to.meta.role) return { path: &#x27;/&#x27; }
+})</pre><ul><li><code>auth</code> Pinia store: user, token (persisted in localStorage), login, logout.</li><li><code>lib/api.js</code>: base URL from <code>VITE_API_URL</code>, the <code>Authorization: Token …</code> header, JSON, a 401 → logout rule and errors with <code>status</code>.</li><li>BookView catches <code>err.status === 409</code> and shows “That slot was just booked — pick another”, then reloads the slots.</li><li>The guard improves the experience; the API still checks every request.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Step 6 · Models and migrations" aria-label="Step 6 · Models and migrations" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Step 6 · Database</p><h2>Step 6 · Models and migrations</h2><figure class="fig" data-fig="erd"><figcaption>The CampusCare schema implemented in release 0.1.</figcaption></figure>
+</div></section>
+<section data-lv="1" class="slide " data-title="Step 6 · Models and migrations (cont.)" aria-label="Step 6 · Models and migrations (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 6 · Database</p><h2>Step 6 · Models and migrations (cont.)</h2><pre class="code py small-code">class Appointment(models.Model):
+    slot = models.OneToOneField(Slot, on_delete=models.PROTECT,
+                                related_name=&#x27;appointment&#x27;)
+    patient = models.ForeignKey(settings.AUTH_USER_MODEL,
+                                on_delete=models.CASCADE)
+    reason = models.CharField(max_length=300)
+    status = models.CharField(max_length=10,
+                              choices=Status.choices, default=&#x27;booked&#x27;)</pre><ul><li>Arif created a custom user model in the first migration.</li><li><code>OneToOneField</code> on slot = a UNIQUE constraint: no double booking, even under load.</li><li>A <code>seed</code> management command creates 3 doctors, 2 weeks of 20-minute slots and test students — never real patients.</li><li>Postgres runs locally too (later in Docker), so development matches staging.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Step 6 · Booking without races" aria-label="Step 6 · Booking without races" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 6 · Database</p><h2>Step 6 · Booking without races</h2><div class="cols "><div><pre class="code py"># api/booking/services.py
+@transaction.atomic
+def book(user, slot_id, reason):
+    slot = Slot.objects.select_for_update().get(pk=slot_id)
+    if slot.booked or slot.start &lt;= timezone.now():
+        raise SlotTaken()
+    slot.booked = True
+    slot.save(update_fields=[&#x27;booked&#x27;])
+    return Appointment.objects.create(slot=slot, patient=user, reason=reason)</pre></div><div><div class="panel"><h4>The test that proved it</h4><p class="small">Nafisa ran two terminals sending <code>POST /appointments {"slot_id": 12}</code> at the same moment, 50 times. Before the fix: 9 double bookings. After: 0 — one 201 and one 409 every time.</p></div><p class="small">The queue page uses <code>select_related('slot__doctor__user', 'patient')</code>: 1 query instead of 61 for a 30-patient day.</p></div></div>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Step 6 · Booking without races — in depth" aria-label="Step 6 · Booking without races — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 6 · Database</p><h2>Step 6 · Booking without races — in depth</h2><ul><li><code>select_for_update()</code> only works inside a transaction and only on databases that support <code>SELECT … FOR UPDATE</code>: on PostgreSQL it locks the slot row, but on SQLite (the usual local database) Django silently ignores it, so a race test passed on a laptop proves nothing. Run the 50-request test against PostgreSQL.</li><li>Variants: <code>select_for_update(nowait=True)</code> fails at once instead of waiting (answer 409 quickly), and <code>skip_locked=True</code> lets a “give me any free slot” query skip rows other requests are holding.</li></ul>
+</div></section>
+
+<section class="slide lv-x" data-lv="3" data-title="Proving the fix with an automated test" aria-label="Proving the fix with an automated test" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 6 · Database</p><h2>Proving the fix with an automated test</h2><div class="cols "><div><pre class="code small-code">import threading
+from django.db import connection
+
+@pytest.mark.django_db(transaction=True)
+def test_two_students_one_slot(slot, alice, bilal):
+    results = []
+    def attempt(user):
+        try:
+            book(user, slot.id, "check-up"); results.append("ok")
+        except SlotTaken:
+            results.append("taken")
+        finally:
+            connection.close()   # each thread has its own connection
+    ts = [threading.Thread(target=attempt, args=(u,)) for u in (alice, bilal)]
+    for t in ts: t.start()
+    for t in ts: t.join()
+    assert sorted(results) == ["ok", "taken"]</pre></div><div><ul><li>Ordinary Django tests run inside one transaction that is rolled back, so other threads cannot see the test data. <code>transaction=True</code> (or <code>TransactionTestCase</code>) commits for real.</li><li>Each thread opens its own database connection; close it at the end of the thread.</li><li>Run it against PostgreSQL (as in CI): on SQLite the lock is ignored and the result depends on luck.</li></ul></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Step 7 · The API contract" aria-label="Step 7 · The API contract" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 7 · REST API</p><h2>Step 7 · The API contract</h2><div class="cols "><div><div class="scrollx"><table class="doc"><thead><tr><th>Endpoint</th><th>Who</th><th>Codes</th></tr></thead><tbody><tr><td>POST /api/v1/auth/login</td><td>anyone</td><td>200, 400</td></tr><tr><td>GET /api/v1/doctors</td><td>anyone</td><td>200</td></tr><tr><td>GET /api/v1/doctors/{id}/slots?free=true&date;=</td><td>anyone</td><td>200, 404</td></tr><tr><td>POST /api/v1/appointments</td><td>student, staff</td><td>201, 400, 401, 409</td></tr><tr><td>GET /api/v1/appointments</td><td>owner</td><td>200, 401</td></tr><tr><td>PATCH /api/v1/appointments/{id}</td><td>owner (cancel), doctor (done)</td><td>200, 400, 401, 403, 404</td></tr><tr><td>GET /api/v1/queue?date=</td><td>doctor</td><td>200, 401, 403</td></tr><tr><td>GET /api/v1/health</td><td>anyone</td><td>200, 503</td></tr></tbody></table></div></div><div><ul><li>Written first as an OpenAPI file in a PR; Rakib and Tania built the Vue side against it while Nafisa built the API.</li><li>drf-spectacular now generates it; Swagger UI at <code>/api/docs/</code>.</li><li><code>get_queryset</code> returns only the caller’s rows; the doctor’s queue filters by <code>slot__doctor__user=request.user</code>.</li><li>Every list is paginated (20 per page).</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Step 7 · The Postman collection" aria-label="Step 7 · The Postman collection" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 7 · REST API</p><h2>Step 7 · The Postman collection</h2><pre class="code js">// &quot;Book a free slot&quot; → Tests
+pm.test(&quot;201 Created&quot;, () =&gt; pm.response.to.have.status(201));
+pm.test(&quot;status is booked&quot;, () =&gt;
+  pm.expect(pm.response.json().status).to.eql(&quot;booked&quot;));
+pm.environment.set(&quot;apptId&quot;, pm.response.json().id);
+
+// &quot;Book the same slot again&quot; → Tests
+pm.test(&quot;409 Conflict&quot;, () =&gt; pm.response.to.have.status(409));
+
+// &quot;Tania reads Nafisa&#x27;s appointment&quot; → Tests
+pm.test(&quot;hidden from other users&quot;, () =&gt;
+  pm.expect(pm.response.code).to.be.oneOf([403, 404]));</pre><ul><li>24 requests in 5 folders, committed as <code>api/postman/campuscare.postman_collection.json</code>.</li><li>Two environments: <code>local</code> (<code>baseUrl=http://localhost:8000/api/v1</code>) and <code>staging</code>.</li><li>Rakib runs the whole collection with Collection Runner before every merge.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Step 7 · The Postman collection (cont.)" aria-label="Step 7 · The Postman collection (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 7 · REST API</p><h2>Step 7 · The Postman collection (cont.)</h2><ul><li>The security tests (other users’ data) found one missing filter on the PATCH endpoint before release.</li></ul><div data-demo="rest-console"></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Step 8 · Staging on Render and Vercel" aria-label="Step 8 · Staging on Render and Vercel" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 8 · Staging</p><h2>Step 8 · Staging on Render and Vercel</h2><figure class="fig" data-fig="deploy-dp2"><figcaption>campuscare-web.vercel.app → campuscare-api.onrender.com → Render PostgreSQL.</figcaption></figure>
+</div></section>
+<section data-lv="1" class="slide " data-title="Step 8 · Staging on Render and Vercel (cont.)" aria-label="Step 8 · Staging on Render and Vercel (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 8 · Staging</p><h2>Step 8 · Staging on Render and Vercel (cont.)</h2><div class="scrollx"><table class="doc"><thead><tr><th>Variable</th><th>Where</th><th>Value (staging)</th></tr></thead><tbody><tr><td>SECRET_KEY</td><td>Render</td><td>generated</td></tr><tr><td>DEBUG</td><td>Render</td><td>False</td></tr><tr><td>ALLOWED_HOSTS</td><td>Render</td><td>campuscare-api.onrender.com</td></tr><tr><td>DATABASE_URL</td><td>Render</td><td>from campuscare-db</td></tr><tr><td>CORS_ALLOWED_ORIGINS</td><td>Render</td><td>https://campuscare-web.vercel.app</td></tr><tr><td>VITE_API_URL</td><td>Vercel</td><td>https://campuscare-api.onrender.com/api/v1</td></tr></tbody></table></div><p data-lv="2" class="small">Render’s build runs <code>migrate</code> and <code>collectstatic</code>; Vercel has a rewrite to <code>index.html</code>; every PR gets a preview URL.</p>
+</div></section>
+<section data-lv="1" class="slide " data-title="Step 8 · Smoke test and release 0.1" aria-label="Step 8 · Smoke test and release 0.1" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 8 · Staging</p><h2>Step 8 · Smoke test and release 0.1</h2><div class="cols "><div><div class="scrollx"><table class="doc"><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>/api/v1/health</td><td>✔ 200, database ok</td></tr><tr><td>Doctor list on a phone (4G)</td><td>✔ 1.9 s first load (Render was awake)</td></tr><tr><td>Login → book → My appointments</td><td>✔</td></tr><tr><td>Reload /me/appointments</td><td>✔ after adding the rewrite (it was 404 at first)</td></tr><tr><td>Second student opens first one’s appointment</td><td>✔ 404</td></tr><tr><td>Error page</td><td>✔ no stack trace</td></tr><tr><td>First request after 20 min idle</td><td>✖ 41 s (free tier sleeps) — noted as a known issue</td></tr></tbody></table></div></div><div><ul><li>Tagged <code>v0.1.0</code>, with release notes listing FR-01, 03, 04, 05, 08.</li><li>Link and three test accounts sent to the supervisor and five student testers.</li><li>Testers filed 11 issues on GitHub in the first week; 4 were bugs, 7 were suggestions for 0.2.</li><li><b>Next semester (Design Project III)</b>: containers with Docker, automated tests with pytest and Newman, Lighthouse performance work and a CI/CD pipeline.</li></ul></div></div>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Step 8 · Smoke test and release 0.1 — in depth" aria-label="Step 8 · Smoke test and release 0.1 — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step 8 · Staging</p><h2>Step 8 · Smoke test and release 0.1 — in depth</h2><ul><li>Under Semantic Versioning, a <b>0.y.z</b> version means “initial development: anything may change”; 1.0.0 is the promise of a stable public API.</li><li>The 41-second cold start is the free tier putting the service to sleep; the honest options are a paid instance, a scheduled ping to keep it awake (check the host’s terms), or showing a “waking the server…” state in the UI. Record the choice in an ADR rather than hiding it.</li></ul>
+</div></section>
+
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="0"></div><script type="application/json" class="quiz-json">[{"q": "Why did Team Pulse choose a modular monolith?", "o": ["It scales best", "A four-person team in one semester; it can be split later along app boundaries", "Render requires it", "Vue requires it"], "a": 1, "w": "ADR-001."}, {"q": "What guarantees that one slot never gets two appointments?", "o": ["the Vue guard", "a UNIQUE constraint (OneToOneField) plus a locked transaction", "Postman tests", "Tailwind"], "a": 1, "w": "The database enforces it; the transaction avoids the error path."}, {"q": "Arif’s review rejected patient_id from the request body because…", "o": ["it was slow", "anyone could book in someone else’s name", "it broke Tailwind", "it failed linting"], "a": 1, "w": "Identity comes from the token."}, {"q": "Reloading /me/appointments gave a 404 on Vercel at first. The fix was…", "o": ["a CORS setting", "a rewrite of all paths to index.html", "a new migration", "DEBUG = True"], "a": 1, "w": "SPA fallback."}]</script></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Further learning" aria-label="Further learning" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Resources</p><h2>Further learning</h2><p class="muted">Hand-picked material to go deeper. Links open in a new tab.</p><div class="res-grid"><a class="res" href="01-system-architecture.html"><small>Topic</small><b>Topic 1: System architecture</b><span>HLD, LLD, C4 and ADRs behind step 1.</span></a><a class="res" href="04-vue-fundamentals.html"><small>Topic</small><b>Topic 4: Vue fundamentals</b><span>Components and reactivity used in step 4.</span></a><a class="res" href="06-database-implementation.html"><small>Topic</small><b>Topic 6: Database implementation</b><span>Models, migrations and transactions in step 6.</span></a><a class="res" href="08-staging-deployment.html"><small>Topic</small><b>Topic 8: Staging deployment</b><span>The settings used in step 8.</span></a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>Architecture first: HLD with C4, LLD per Django app and Vue folder, each decision in an ADR.</li><li>One repo, GitHub Flow, protected main, small PRs with reviews that catch real bugs.</li><li>Figma styles become Tailwind tokens and a small component library.</li><li>Vue views handle loading, error, empty and data; Router, Pinia and one API client tie them together.</li><li>The database prevents double booking; the API filters by user and returns honest status codes, checked by a Postman collection.</li><li>Staging on Vercel and Render, configured by environment variables, smoke-tested and released as v0.1.0.</li></ul><div class="nextcard"><a class="btn pri" href="../projects.html">Lab reports and project</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+</main>
+<footer class="deck-foot">
+  <button type="button" class="btn" id="prev">Previous</button>
+  <span class="counter" id="counter">1 / 21</span>
+  <button type="button" class="btn pri" id="next">Next</button>
+</footer>
+<aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
+<noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
+<script src="../js/core.js"></script>
+<script src="../js/art.js"></script>
+<script src="../js/diagram.js"></script>
+<script src="../js/hl.js"></script>
+<script src="../js/figs-dp.js"></script>
+<script src="../js/demos-dp.js"></script>
+<script src="../js/demos-dp3.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/page.js"></script>
+<script>window.DP_TOPIC = {"id": 0, "prev": null, "next": null}; window.ANNO_PREFIX = "dp2";</script>
+<script>mountPage();</script>
+<script src="../js/slides.js"></script>
+<script src="../js/annotate.js"></script>
+<script src="../js/lang.js"></script>
+<script src="../js/analytics.js"
+        data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
+        data-project="CSE-320 Design Project II"></script>
+<script src="../js/course-events.js"></script>
+<!-- help --><script src="../js/help-data.js"></script><script src="../js/help.js"></script><script src="../js/feedback.js"></script><script src="../js/progress.js"></script><!-- /help -->
+<!-- book --><script src="../js/gamekeys.js"></script><script src="../js/book-data.js"></script><script src="../js/book.js"></script><!-- /book -->
+</body>
+</html>

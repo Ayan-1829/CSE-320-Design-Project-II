@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Design System with Tailwind CSS – Topic 3 | Design Project II (CSE 320)</title>
+<meta name="description" content="Turn the Figma design into a design system: design tokens, utility-first CSS with Tailwind, setup with Vite, theme tokens, spacing and type scales, responsive mobile-first layouts, states and dark mode, accessibility, and reusable Vue components such as BaseButton. Interactive slides, code, tools and a quiz for topic 3 of Design Project II (CSE 320).">
+<meta name="keywords" content="design system, design tokens, Tailwind CSS, utility-first CSS, tailwind config, theme, responsive design, mobile first, breakpoints, dark mode, accessibility, contrast, WCAG, @apply, Vue components, BaseButton, Figma to code, Design Project II">
+<meta name="author" content="Design Project II Notes">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5B3CC4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0B19" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/03-tailwind-design-system.html">
+<link rel="icon" type="image/svg+xml" href="../img/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Design Project II (CSE 320)">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="A Design System with Tailwind CSS – Topic 3 | Design Project II (CSE 320)">
+<meta property="og:description" content="Turn the Figma design into a design system: design tokens, utility-first CSS with Tailwind, setup with Vite, theme tokens, spacing and type scales, responsive mobile-first layouts, states and dark mode, accessibility, and reusable Vue components such as BaseButton. Interactive slides, code, tools and a quiz for topic 3 of Design Project II (CSE 320).">
+<meta property="og:url" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/03-tailwind-design-system.html">
+<meta property="og:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/03-tailwind-design-system.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Design System with Tailwind CSS – Topic 3 | Design Project II (CSE 320)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Design System with Tailwind CSS – Topic 3 | Design Project II (CSE 320)">
+<meta name="twitter:description" content="Turn the Figma design into a design system: design tokens, utility-first CSS with Tailwind, setup with Vite, theme tokens, spacing and type scales, responsive mobile-first layouts, states and dark mode, accessibility, and reusable Vue components such as BaseButton. Interactive slides, code, tools and a quiz for topic 3 of Design Project II (CSE 320).">
+<meta name="twitter:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/03-tailwind-design-system.png?v=2">
+<meta name="twitter:image:alt" content="A Design System with Tailwind CSS – Topic 3 | Design Project II (CSE 320)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "A Design System with Tailwind CSS", "description": "Turn the Figma design into a design system: design tokens, utility-first CSS with Tailwind, setup with Vite, theme tokens, spacing and type scales, responsive mobile-first layouts, states and dark mode, accessibility, and reusable Vue components such as BaseButton.", "position": 3, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "inLanguage": "en", "isAccessibleForFree": true, "teaches": ["A design system = tokens + components + guidelines: the single source of truth for the UI.", "Tailwind is utility-first: small single-purpose classes from one theme, compiled to only the CSS you use.", "Put tokens in the theme with role names (primary, danger) and keep the palette and scales small.", "Design mobile first; sm:, md:, lg: add rules for wider screens; hover:, focus-visible:, disabled:, dark: handle states.", "Accessibility is part of the system: contrast of 4.5 : 1, visible focus, text with colour.", "Package repeated styles as Vue components (BaseButton, StatusBadge); use @apply sparingly; never build class names from strings."], "keywords": "design system, design tokens, Tailwind CSS, utility-first CSS, tailwind config, theme, responsive design, mobile first, breakpoints, dark mode, accessibility, contrast, WCAG, @apply, Vue components, BaseButton, Figma to code, Design Project II", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/03-tailwind-design-system.html", "image": "https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/03-tailwind-design-system.png", "isPartOf": {"@type": "Course", "name": "Design Project II", "courseCode": "CSE 320", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
+</head>
+<body class="deck-page">
+<div class="sr-only" id="live" aria-live="polite"></div>
+<header class="deck-bar">
+  <a class="home-link" href="../index.html" aria-label="Home: all topics"><img src="../img/logo-mark.svg" alt="" width="26" height="26"><span>Home</span></a>
+  <div class="deck-title"><span class="badge">3</span><span>A Design System with Tailwind CSS</span></div>
+  <div class="deck-actions">
+    <button type="button" class="btn sm" id="btn-menu" aria-expanded="false" aria-controls="slide-menu" aria-label="Slides"><svg class="btn-ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="3" rx="1"></rect><rect x="3" y="10.5" width="18" height="3" rx="1"></rect><rect x="3" y="16.5" width="18" height="3" rx="1"></rect></svg><span>Slides</span></button>
+    <button type="button" class="btn sm" id="btn-theme" aria-pressed="false" aria-label="Toggle dark mode"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg><span>Dark mode</span></button>
+    <button type="button" class="btn sm" id="btn-fs" aria-pressed="false" aria-label="Full screen"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg><span>Full screen</span></button>
+  </div>
+</header>
+<div class="deck-progress"><i id="progress-fill"></i></div>
+<main class="deck" id="deck">
+<section data-lv="1" class="slide title-slide" data-title="A Design System with Tailwind CSS" aria-label="A Design System with Tailwind CSS" tabindex="-1"><div class="slide-inner">
+<span class="topic-art" data-art="3" aria-hidden="true"></span>
+<span class="badge big">3</span>
+<p class="kicker">Topic 3 of 8 · Lab 4</p>
+<h1>A Design System with Tailwind CSS</h1>
+<p class="lead">Turn the Figma design into a design system: design tokens, utility-first CSS with Tailwind, setup with Vite, theme tokens, spacing and type scales, responsive mobile-first layouts, states and dark mode, accessibility, and reusable Vue components such as BaseButton.</p>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">A reviewer opened four pages of a student project and counted seven different shades of blue, five button styles and three fonts. Nobody had chosen them; each member had simply picked what looked fine that evening.</p><p>A <b>design system</b> fixes those choices once — tokens for colours, spacing and type, and a set of components — so every page looks like the same product. <b>Tailwind CSS</b> turns the tokens into small utility classes you compose in the HTML.</p><p>This topic covers tokens, Tailwind’s utility classes and responsive variants, accessibility, and building the CampusCare component library in Vue.</p></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · Lab 4</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Design systems</a></li><li><a href="#n=7">Tailwind CSS</a></li><li><a href="#n=16">Components</a></li></ol>
+</div></section>
+<section data-lv="1" class="slide " data-title="What is a design system?" aria-label="What is a design system?" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 1 of 14</p><h2>What is a design system?</h2><ul><li>A <b>design system</b> is the single source of truth for how the product looks and behaves: colours, type, spacing, components and the rules for using them.</li><li>Three layers:<ul><li><b>Design tokens</b>: named values (primary colour, spacing step 4, radius-lg)</li><li><b>Components</b>: buttons, inputs, cards, badges built from the tokens</li><li><b>Guidelines</b>: when to use which, accessibility, tone of voice</li></ul></li><li>Your Figma wireframes from Design Project I become real, reusable code here.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="What is a design system? (cont.)" aria-label="What is a design system? (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 1 of 14</p><h2>What is a design system? (cont.)</h2><figure class="fig" data-fig="design-tokens"><figcaption>Tokens feed utility classes, which build components.</figcaption></figure>
+</div></section>
+<section data-lv="2" class="slide " data-title="Why bother?" aria-label="Why bother?" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 2 of 14</p><h2>Why bother?</h2><div class="vs"><div><h4>Without a design system</h4><ul><li>six slightly different blues</li><li>every page invents its own button</li><li>changing the brand colour means editing 80 files</li><li>inconsistent spacing makes the app feel “off”</li></ul></div><div><h4>With one</h4><ul><li>one token per colour, used everywhere</li><li>one <code>&lt;BaseButton&gt;</code> component</li><li>change the token once</li><li>faster building, consistent look, accessible by default</li></ul></div></div><p class="small">Public examples: Google’s Material Design, IBM Carbon, GitHub Primer, GOV.UK Design System.</p>
+</div></section>
+<section data-lv="1" class="slide " data-title="Utility-first CSS" aria-label="Utility-first CSS" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 3 of 14</p><h2>Utility-first CSS</h2><div class="codeout"><div><div class="co-h">Tailwind: classes in the HTML</div><pre class="code html">&lt;button class=&quot;px-4 py-2 rounded-lg bg-indigo-600 text-white
+               font-semibold shadow hover:bg-indigo-700&quot;&gt;
+  Book appointment
+&lt;/button&gt;</pre></div><div><div class="co-h">What each class does</div><ul><li>Each class does one small thing: <code>px-4</code> = horizontal padding 1rem, <code>rounded-lg</code> = radius .5rem.</li><li>No separate CSS file to name and maintain; no “which class is unused?”.</li><li>All values come from one scale (the theme), so spacing and colours stay consistent.</li><li>At build time Tailwind scans your files and outputs CSS only for the classes you used.</li></ul></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Try it: the Tailwind playground" aria-label="Try it: the Tailwind playground" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Interactive</p><h2>Try it: the Tailwind playground</h2><div data-demo="tw-play"></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Setting up Tailwind with Vite" aria-label="Setting up Tailwind with Vite" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 14</p><h2>Setting up Tailwind with Vite</h2><div class="codeout"><div><div class="co-h">Terminal</div><pre class="code bash">npm create vue@latest campuscare-web
+cd campuscare-web
+npm install -D tailwindcss @tailwindcss/vite</pre></div><div><div class="co-h">Configuration</div><pre class="code js small-code">// vite.config.js
+import { defineConfig } from &#x27;vite&#x27;
+import vue from &#x27;@vitejs/plugin-vue&#x27;
+import tailwindcss from &#x27;@tailwindcss/vite&#x27;
+
+export default defineConfig({ plugins: [vue(), tailwindcss()] })</pre><pre class="code css small-code">/* src/assets/main.css */
+@import &quot;tailwindcss&quot;;</pre><p data-lv="2" class="small">Tailwind 4 configures through CSS; Tailwind 3 uses <code>tailwind.config.js</code> and <code>@tailwind base; @tailwind components; @tailwind utilities;</code>. Follow the version your project installs.</p></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Design tokens in the theme" aria-label="Design tokens in the theme" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 6 of 14</p><h2>Design tokens in the theme</h2><div class="codeout"><div><div class="co-h">Tokens</div><pre class="code css">/* src/assets/main.css (Tailwind 4) */
+@import &quot;tailwindcss&quot;;
+
+@theme {
+  --color-primary-50:  #f5f3ff;
+  --color-primary-600: #5b3cc4;
+  --color-primary-700: #43299e;
+  --color-danger-600:  #dc2626;
+  --color-success-600: #059669;
+  --font-sans: &quot;Inter&quot;, system-ui, sans-serif;
+  --radius-card: 0.75rem;
+}</pre></div><div><div class="co-h">Why</div><ul><li>Now <code>bg-primary-600</code>, <code>text-danger-600</code>, <code>rounded-card</code> exist as classes.</li><li>Name tokens by <b>role</b> (primary, danger, success), not by look (purple, red): rebranding stays a one-line change.</li><li>Tailwind 3 puts the same values under <code>theme.extend.colors</code> in <code>tailwind.config.js</code>.</li><li>Keep the palette small: 1 primary, 1 accent, greys, and 3 status colours.</li></ul></div></div>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Design tokens in the theme — in depth" aria-label="Design tokens in the theme — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 6 of 14</p><h2>Design tokens in the theme — in depth</h2><ul><li>Larger design systems use token <b>tiers</b>: <i>primitive</i> tokens hold raw values (<code>violet-600 = #5b3cc4</code>), <i>semantic</i> tokens give them a role (<code>color-primary → violet-600</code>, <code>color-surface</code>, <code>color-text-muted</code>), and <i>component</i> tokens apply roles to one part (<code>button-bg → color-primary</code>). Dark mode or a rebrand then changes only the semantic layer.</li><li>The W3C Design Tokens Community Group defines a JSON format, and tools such as Style Dictionary turn one token file into CSS variables, Tailwind theme values and Android/iOS resources.</li></ul>
+</div></section>
+
+<section data-lv="2" class="slide " data-title="Spacing, type and layout scales" aria-label="Spacing, type and layout scales" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 7 of 14</p><h2>Spacing, type and layout scales</h2><div class="scrollx"><table class="doc"><thead><tr><th>Class</th><th>Value</th><th>Use</th></tr></thead><tbody><tr><td>p-1 · p-2 · p-4 · p-6 · p-8</td><td>0.25 · 0.5 · 1 · 1.5 · 2 rem</td><td>one 4 px-based spacing scale for padding, margin and gap</td></tr><tr><td>text-sm · text-base · text-lg · text-2xl</td><td>14 · 16 · 18 · 24 px</td><td>a type scale: few sizes, used consistently</td></tr><tr><td>flex · items-center · justify-between · gap-4</td><td>flexbox</td><td>rows of items</td></tr><tr><td>grid · grid-cols-1 · md:grid-cols-3</td><td>CSS grid</td><td>card layouts that change with screen width</td></tr><tr><td>max-w-md · mx-auto</td><td>28rem, centred</td><td>readable forms</td></tr></tbody></table></div><p class="small">Consistent spacing is the single biggest reason a UI looks “designed”. Pick from the scale; never type 13px.</p>
+</div></section>
+<section data-lv="1" class="slide " data-title="Responsive design: mobile first" aria-label="Responsive design: mobile first" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 8 of 14</p><h2>Responsive design: mobile first</h2><div class="codeout"><div><div class="co-h">One column on phones, three on large screens</div><pre class="code html">&lt;div class=&quot;grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3&quot;&gt;
+  &lt;SlotCard v-for=&quot;s in slots&quot; :key=&quot;s.id&quot; :slot=&quot;s&quot; /&gt;
+&lt;/div&gt;</pre></div><div><div class="co-h">Breakpoints</div><div class="scrollx"><table class="doc"><thead><tr><th>Prefix</th><th>Min width</th><th>Typical device</th></tr></thead><tbody><tr><td>(none)</td><td>0</td><td>phones — design this first</td></tr><tr><td>sm:</td><td>640 px</td><td>large phones</td></tr><tr><td>md:</td><td>768 px</td><td>tablets</td></tr><tr><td>lg:</td><td>1024 px</td><td>laptops</td></tr><tr><td>xl:</td><td>1280 px</td><td>desktops</td></tr></tbody></table></div><p data-lv="2" class="small">A prefix means “from this width upward”. Most students use CampusCare on phones, so start there.</p></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="States, dark mode and accessibility" aria-label="States, dark mode and accessibility" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 9 of 14</p><h2>States, dark mode and accessibility</h2><ul><li>State variants: <code>hover:</code>, <code>focus:</code>, <code>focus-visible:</code>, <code>active:</code>, <code>disabled:</code> — e.g. <code>disabled:opacity-50 disabled:cursor-not-allowed</code>.</li><li>Keyboard users need a visible focus ring: <code>focus-visible:ring-2 focus-visible:ring-primary-600</code>; never remove outlines without a replacement.</li><li>Dark mode: <code>dark:bg-slate-900 dark:text-slate-100</code>, switched by the system setting or a <code>.dark</code> class.</li><li><b>Contrast</b>: body text needs at least 4.5 : 1 against its background (WCAG AA). White on <code>indigo-600</code> passes; grey-400 on white does not.</li><li>Colour is never the only signal: a “Cancelled” badge also says “Cancelled”.</li></ul>
+</div></section><section class="slide lv-x" data-lv="3" data-title="States, dark mode and accessibility — in depth" aria-label="States, dark mode and accessibility — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 9 of 14</p><h2>States, dark mode and accessibility — in depth</h2><ul><li>WCAG 2.2 AA asks for a contrast of at least <b>4.5:1</b> for normal text and <b>3:1</b> for large text and for UI parts such as input borders and focus rings (success criterion 1.4.11).</li><li>Use <code>focus-visible:</code> rather than <code>focus:</code> so keyboard users get a ring but mouse clicks do not; never remove outlines without a replacement.</li><li>The <code>motion-safe:</code> and <code>motion-reduce:</code> variants respect the operating system’s “reduce motion” setting.</li></ul>
+</div></section>
+
+<section data-lv="1" class="slide " data-title="Components: where the design system lives" aria-label="Components: where the design system lives" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 10 of 14</p><h2>Components: where the design system lives</h2><div class="co-h">BaseButton.vue</div><pre class="code vue">&lt;!-- src/components/BaseButton.vue --&gt;
+&lt;script setup&gt;
+const props = defineProps({
+  variant: { type: String, default: &#x27;primary&#x27; },   // primary | secondary | danger
+  loading: Boolean,
+})
+const styles = {
+  primary:   &#x27;bg-primary-600 text-white hover:bg-primary-700&#x27;,
+  secondary: &#x27;bg-white text-slate-800 border border-slate-300 hover:bg-slate-50&#x27;,
+  danger:    &#x27;bg-danger-600 text-white hover:bg-red-700&#x27;,
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button :class=&quot;[&#x27;inline-flex items-center gap-2 px-4 py-2 rounded-lg font-semibold&#x27;,</pre>
+</div></section>
+<section data-lv="1" class="slide " data-title="Components: where the design system lives (cont.)" aria-label="Components: where the design system lives (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 10 of 14</p><h2>Components: where the design system lives (cont.)</h2><pre data-start="16" class="code vue">                   &#x27;focus-visible:ring-2 focus-visible:ring-primary-600 disabled:opacity-50&#x27;,
+                   styles[props.variant]]&quot;
+          :disabled=&quot;props.loading&quot;&gt;
+    &lt;span v-if=&quot;props.loading&quot; class=&quot;animate-spin&quot;&gt;⟳&lt;/span&gt;
+    &lt;slot /&gt;
+  &lt;/button&gt;
+&lt;/template&gt;</pre><div class="co-h">Design notes</div><ul><li>The long class lists live in <b>one</b> component; pages just write <code>&lt;BaseButton variant="danger"&gt;Cancel&lt;/BaseButton&gt;</code>.</li><li>Variants are a small, fixed set — a design decision written in code.</li><li>Accessibility (focus ring, disabled state) is built in once.</li><li>Prefer components over <code>@apply</code> for anything with structure or behaviour.</li></ul>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="Variants without class soup" aria-label="Variants without class soup" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 10 of 14</p><h2>Variants without class soup</h2><div class="cols "><div><pre class="code small-code">// Button.vue (script setup)
+const props = defineProps({
+  variant: { type: String, default: 'primary' },
+  size:    { type: String, default: 'md' },
+})
+const variants = {
+  primary: 'bg-primary-600 text-white hover:bg-primary-700',
+  ghost:   'bg-transparent text-primary-700 hover:bg-primary-50',
+  danger:  'bg-danger-600 text-white',
+}
+const sizes = { sm: 'px-2 py-1 text-sm', md: 'px-4 py-2' }</pre></div><div><ul><li>Give each component a small set of named <b>variants</b> and <b>sizes</b> instead of letting every page pass its own classes.</li><li>The variant names are the design system’s vocabulary: designers and developers both say “ghost button, small”.</li><li>Libraries such as <code>class-variance-authority</code> formalise this, and <code>tailwind-merge</code> resolves conflicts when a caller adds <code>px-6</code> to a button that already has <code>px-4</code>.</li><li>Document every variant in one place (a style-guide page or Storybook), so new pages reuse instead of inventing.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="@apply: when to use it" aria-label="@apply: when to use it" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 11 of 14</p><h2>@apply: when to use it</h2><div class="codeout"><div><div class="co-h">A reusable class with @apply</div><pre class="code css">/* main.css */
+@layer components {
+  .form-input {
+    @apply w-full rounded-md border border-slate-300 px-3 py-2
+           focus:border-primary-600 focus:outline-none;
+  }
+}</pre></div><div><div class="co-h">Use with care</div><ul><li><code>@apply</code> copies utility values into your own class.</li><li>Useful for plain elements you cannot wrap in a component (inputs rendered by a library, Markdown content).</li><li>Overusing it brings back the problems of hand-written CSS: names to invent and keep in sync.</li><li>Rule of thumb: a Vue component first; <code>@apply</code> only for small, single-element patterns.</li></ul></div></div>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="How Tailwind keeps the CSS small" aria-label="How Tailwind keeps the CSS small" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 11 of 14</p><h2>How Tailwind keeps the CSS small</h2><div class="cols "><div><pre class="code small-code">&lt;!-- broken: the class never appears whole --&gt;
+&lt;span :class="`bg-${color}-600`"&gt;
+
+&lt;!-- works: full class names in the source --&gt;
+const tone = {
+  success: 'bg-success-600 text-white',
+  danger:  'bg-danger-600 text-white',
+}
+&lt;span :class="tone[status]"&gt;</pre></div><div><ul><li>Tailwind does not ship every utility. It <b>scans your source files</b> for class names and generates CSS only for the ones it finds.</li><li>So class names built from pieces at runtime are invisible to the scanner and come out unstyled in production.</li><li>Write full class names, for example in a lookup object; for truly dynamic values use a CSS variable or an inline <code>style</code>.</li><li>A typical production build is only a few kilobytes of CSS (compressed), however large the framework is.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="The CampusCare component inventory" aria-label="The CampusCare component inventory" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 12 of 14</p><h2>The CampusCare component inventory</h2><div class="scrollx"><table class="doc"><thead><tr><th>Component</th><th>Variants / props</th><th>Used on</th></tr></thead><tbody><tr><td>BaseButton</td><td>primary, secondary, danger; loading</td><td>every page</td></tr><tr><td>FormInput</td><td>label, error, hint</td><td>login, booking reason, schedules</td></tr><tr><td>SlotCard</td><td>time, doctor, taken</td><td>booking page</td></tr><tr><td>StatusBadge</td><td>booked, waiting, cancelled, done</td><td>appointments</td></tr><tr><td>AppShell</td><td>title, nav links</td><td>layout of every page</td></tr><tr><td>EmptyState</td><td>icon, message, action</td><td>empty lists</td></tr><tr><td>Toast</td><td>success, error</td><td>after booking or cancelling</td></tr></tbody></table></div><p class="small">Build each one once, document its variants (a simple <code>/components</code> demo page, or Storybook), and use them everywhere.</p>
+</div></section>
+<section data-lv="2" class="slide " data-title="From Figma to code" aria-label="From Figma to code" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 13 of 14</p><h2>From Figma to code</h2><ol><li>Read the tokens from your Figma file: colours, type sizes, spacing, radii (Figma “variables” or a styles page).</li><li>Put them into the Tailwind theme with role names.</li><li>Build the components in isolation, with every variant and state.</li><li>Assemble pages from components only; if a page needs a new look, add a variant to the component.</li><li>Review screenshots against the Figma frames in the pull request.</li></ol><div class="callout">Design and code drift apart unless someone owns the design system. Make one team member its keeper (CODEOWNERS for <code>src/components/</code>).</div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Common mistakes" aria-label="Common mistakes" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 14 of 14</p><h2>Common mistakes</h2><ul><li>Arbitrary values everywhere: <code>mt-[13px]</code>, <code>text-[#6a5acd]</code> — they bypass the tokens. Allowed only for true one-offs.</li><li>Building strings like <code>`bg-${color}-600`</code>: Tailwind cannot see the full class name at build time, so the CSS is never generated. Map to full class names instead (as in BaseButton).</li><li>Copy-pasting 20 classes on every page instead of making a component.</li><li>Testing only on a laptop: open the dev tools device toolbar and test at 375 px wide.</li><li>Low contrast greys for body text.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 1 of 2</p><h2>Worked example 1</h2><div class="ex"><div class="qq">Style a “slot” card for CampusCare: white card, rounded, a small grey label with the specialty, the doctor’s name in bold, and a full-width green button. Use only Tailwind classes.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><p><code>&lt;div class="max-w-sm p-5 rounded-xl bg-white shadow-md border border-slate-200"&gt;</code>, label <code>text-xs uppercase tracking-wide text-slate-500</code>, name <code>mt-1 text-lg font-bold text-slate-900</code>, button <code>mt-4 w-full py-2 rounded-lg bg-emerald-600 text-white font-medium hover:bg-emerald-700</code>. Load the “card” preset in the playground to see it.</p></div></details></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 2 of 2</p><h2>Worked example 2</h2><div class="ex"><div class="qq">A teammate writes <code>:class="`bg-${status}-100`"</code> for the status badge, and the colours never appear in production. Why, and how do you fix it?</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><p>Tailwind builds CSS by scanning files for complete class names; <code>bg-${status}-100</code> is assembled at runtime, so classes like <code>bg-emerald-100</code> are never generated. Fix: a map of full names, e.g. <code>{ booked: 'bg-emerald-100 text-emerald-800', cancelled: 'bg-red-100 text-red-700' }</code>, and bind <code>:class="styles[status]"</code>.</p></div></details></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one first, then check your answer.</p><div class="ex"><div class="qq">1. What are the three layers of a design system?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Design tokens (named values), components built from them, and guidelines for their use.</div></details></div><div class="ex"><div class="qq">2. What does “utility-first” mean?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Styling with many small single-purpose classes in the markup (padding, colour, radius) instead of writing custom CSS classes for each component.</div></details></div><div class="ex"><div class="qq">3. Why name colour tokens primary/danger rather than purple/red?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Names by role survive a rebrand: changing what “primary” is updates the whole app without renaming classes.</div></details></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one first, then check your answer.</p><div class="ex"><div class="qq">4. What does md:grid-cols-3 mean?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">From the md breakpoint (768 px) upward, use a three-column grid; below that, the base class (e.g. grid-cols-1) applies.</div></details></div><div class="ex"><div class="qq">5. When should you use @apply instead of a component?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">For small, single-element patterns you cannot wrap in a component (e.g. inputs from a library); anything with structure or behaviour should be a Vue component.</div></details></div><div class="ex"><div class="qq">6. What minimum contrast ratio does WCAG AA require for body text?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">4.5 : 1 (3 : 1 for large text).</div></details></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="3"></div><script type="application/json" class="quiz-json">[{"q": "A design token is…", "o": ["a login token", "a named design value such as a colour or spacing step", "a CSS file", "a Figma plugin"], "a": 1, "w": "The smallest unit of a design system."}, {"q": "px-4 in Tailwind means…", "o": ["4 px padding", "1rem padding left and right", "position x = 4", "4 rem margin"], "a": 1, "w": "One spacing step is 0.25rem."}, {"q": "Mobile-first means…", "o": ["only phones are supported", "base classes target small screens; prefixes add rules for larger ones", "phones load first", "no breakpoints"], "a": 1, "w": "sm:, md:, lg: apply from that width up."}, {"q": "Which keeps keyboard users oriented?", "o": ["outline: none", "a visible focus ring", "hover colours", "shadows"], "a": 1, "w": "focus-visible:ring-2 …"}, {"q": "Why does `bg-${color}-600` fail?", "o": ["syntax error", "Tailwind cannot find full class names built at runtime", "colours are not allowed", "Vue forbids it"], "a": 1, "w": "Use a map of full class names."}, {"q": "Where should a button’s long class list live?", "o": ["copied on every page", "in one BaseButton component", "in a database", "in index.html"], "a": 1, "w": "One place to change."}, {"q": "Body text contrast must be at least…", "o": ["2 : 1", "3 : 1", "4.5 : 1", "10 : 1"], "a": 2, "w": "WCAG AA."}, {"q": "Arbitrary values like mt-[13px] should be…", "o": ["used everywhere", "rare one-offs", "required", "forbidden by Tailwind"], "a": 1, "w": "They bypass the token scale."}]</script></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Further learning" aria-label="Further learning" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Resources</p><h2>Further learning</h2><p class="muted">Hand-picked material to go deeper. Links open in a new tab.</p><div class="res-grid"><a class="res" href="https://tailwindcss.com/docs" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Tailwind CSS documentation ↗</b><span>Utilities, configuration, responsive design and dark mode.</span></a><a class="res" href="https://tailwindcss.com/docs/installation/using-vite" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Tailwind with Vite ↗</b><span>The official setup guide.</span></a><a class="res" href="https://atomicdesign.bradfrost.com/" target="_blank" rel="noopener noreferrer"><small>Guide</small><b>Design Systems — Brad Frost: Atomic Design ↗</b><span>Atoms, molecules and organisms: building UIs from components.</span></a><a class="res" href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener noreferrer"><small>Tool</small><b>WebAIM contrast checker ↗</b><span>Check every text and background pair.</span></a><a class="res" href="https://design-system.service.gov.uk/" target="_blank" rel="noopener noreferrer"><small>Examples</small><b>GOV.UK Design System ↗</b><span>A clear, accessible public design system to learn from.</span></a><a class="res" href="https://play.tailwindcss.com/" target="_blank" rel="noopener noreferrer"><small>Tool</small><b>Tailwind Play ↗</b><span>The full Tailwind playground in the browser.</span></a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>A design system = tokens + components + guidelines: the single source of truth for the UI.</li><li>Tailwind is utility-first: small single-purpose classes from one theme, compiled to only the CSS you use.</li><li>Put tokens in the theme with role names (primary, danger) and keep the palette and scales small.</li><li>Design mobile first; sm:, md:, lg: add rules for wider screens; hover:, focus-visible:, disabled:, dark: handle states.</li><li>Accessibility is part of the system: contrast of 4.5 : 1, visible focus, text with colour.</li><li>Package repeated styles as Vue components (BaseButton, StatusBadge); use @apply sparingly; never build class names from strings.</li></ul><div class="nextcard"><a class="btn pri" href="04-vue-fundamentals.html">Next: Vue.js Fundamentals</a><a class="btn" href="00-worked-project-campuscare-build.html#n=11">See step 3 in the worked project</a><a class="btn" href="../practice.html#t3">More practice</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+</main>
+<footer class="deck-foot">
+  <button type="button" class="btn" id="prev">Previous</button>
+  <span class="counter" id="counter">1 / 24</span>
+  <button type="button" class="btn pri" id="next">Next</button>
+</footer>
+<aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
+<noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
+<script src="../js/core.js"></script>
+<script src="../js/art.js"></script>
+<script src="../js/diagram.js"></script>
+<script src="../js/hl.js"></script>
+<script src="../js/figs-dp.js"></script>
+<script src="../js/demos-dp.js"></script>
+<script src="../js/demos-dp3.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/page.js"></script>
+<script>window.DP_TOPIC = {"id": 3, "prev": "02-git-and-github.html", "next": "04-vue-fundamentals.html"}; window.ANNO_PREFIX = "dp2";</script>
+<script>mountPage();</script>
+<script src="../js/slides.js"></script>
+<script src="../js/annotate.js"></script>
+<script src="../js/lang.js"></script>
+<script src="../js/analytics.js"
+        data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
+        data-project="CSE-320 Design Project II"></script>
+<script src="../js/course-events.js"></script>
+<!-- help --><script src="../js/help-data.js"></script><script src="../js/help.js"></script><script src="../js/feedback.js"></script><script src="../js/progress.js"></script><!-- /help -->
+<!-- book --><script src="../js/gamekeys.js"></script><script src="../js/book-data.js"></script><script src="../js/book.js"></script><!-- /book -->
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue.js Fundamentals – Topic 4 | Design Project II (CSE 320)</title>
+<meta name="description" content="Build the CampusCare frontend with Vue 3: creating a Vite project, single-file components, template syntax, reactivity with ref, reactive and computed, lists and conditions, props and events, slots, forms with v-model, the lifecycle and calling the API. Interactive slides, code, tools and a quiz for topic 4 of Design Project II (CSE 320).">
+<meta name="keywords" content="Vue.js, Vue 3, Composition API, script setup, single-file component, Vite, template syntax, v-if, v-for, v-model, v-bind, v-on, ref, reactive, computed, props, emit, slots, lifecycle, onMounted, fetch, Design Project II">
+<meta name="author" content="Design Project II Notes">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5B3CC4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0B19" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/04-vue-fundamentals.html">
+<link rel="icon" type="image/svg+xml" href="../img/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Design Project II (CSE 320)">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Vue.js Fundamentals – Topic 4 | Design Project II (CSE 320)">
+<meta property="og:description" content="Build the CampusCare frontend with Vue 3: creating a Vite project, single-file components, template syntax, reactivity with ref, reactive and computed, lists and conditions, props and events, slots, forms with v-model, the lifecycle and calling the API. Interactive slides, code, tools and a quiz for topic 4 of Design Project II (CSE 320).">
+<meta property="og:url" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/04-vue-fundamentals.html">
+<meta property="og:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/04-vue-fundamentals.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vue.js Fundamentals – Topic 4 | Design Project II (CSE 320)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vue.js Fundamentals – Topic 4 | Design Project II (CSE 320)">
+<meta name="twitter:description" content="Build the CampusCare frontend with Vue 3: creating a Vite project, single-file components, template syntax, reactivity with ref, reactive and computed, lists and conditions, props and events, slots, forms with v-model, the lifecycle and calling the API. Interactive slides, code, tools and a quiz for topic 4 of Design Project II (CSE 320).">
+<meta name="twitter:image" content="https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/04-vue-fundamentals.png?v=2">
+<meta name="twitter:image:alt" content="Vue.js Fundamentals – Topic 4 | Design Project II (CSE 320)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Vue.js Fundamentals", "description": "Build the CampusCare frontend with Vue 3: creating a Vite project, single-file components, template syntax, reactivity with ref, reactive and computed, lists and conditions, props and events, slots, forms with v-model, the lifecycle and calling the API.", "position": 4, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "inLanguage": "en", "isAccessibleForFree": true, "teaches": ["Vue is declarative: describe the UI for the current data and let reactivity update the page.", "A .vue file holds script setup, template and scoped style for one component; Vite runs and builds the project.", "Template syntax: {{ }}, :attr, @event, v-model, v-if, v-for with a stable :key.", "ref/reactive hold state; computed derives cached values; never store what you can compute.", "Props flow down, events flow up; slots pass markup into layout components.", "Load data in onMounted with loading, empty and error states; clean up in onUnmounted."], "keywords": "Vue.js, Vue 3, Composition API, script setup, single-file component, Vite, template syntax, v-if, v-for, v-model, v-bind, v-on, ref, reactive, computed, props, emit, slots, lifecycle, onMounted, fetch, Design Project II", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/topics/04-vue-fundamentals.html", "image": "https://ayan-1829.github.io/CSE-320-Design-Project-II/img/og/04-vue-fundamentals.png", "isPartOf": {"@type": "Course", "name": "Design Project II", "courseCode": "CSE 320", "url": "https://ayan-1829.github.io/CSE-320-Design-Project-II/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
+</head>
+<body class="deck-page">
+<div class="sr-only" id="live" aria-live="polite"></div>
+<header class="deck-bar">
+  <a class="home-link" href="../index.html" aria-label="Home: all topics"><img src="../img/logo-mark.svg" alt="" width="26" height="26"><span>Home</span></a>
+  <div class="deck-title"><span class="badge">4</span><span>Vue.js Fundamentals</span></div>
+  <div class="deck-actions">
+    <button type="button" class="btn sm" id="btn-menu" aria-expanded="false" aria-controls="slide-menu" aria-label="Slides"><svg class="btn-ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="3" rx="1"></rect><rect x="3" y="10.5" width="18" height="3" rx="1"></rect><rect x="3" y="16.5" width="18" height="3" rx="1"></rect></svg><span>Slides</span></button>
+    <button type="button" class="btn sm" id="btn-theme" aria-pressed="false" aria-label="Toggle dark mode"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg><span>Dark mode</span></button>
+    <button type="button" class="btn sm" id="btn-fs" aria-pressed="false" aria-label="Full screen"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg><span>Full screen</span></button>
+  </div>
+</header>
+<div class="deck-progress"><i id="progress-fill"></i></div>
+<main class="deck" id="deck">
+<section data-lv="1" class="slide title-slide" data-title="Vue.js Fundamentals" aria-label="Vue.js Fundamentals" tabindex="-1"><div class="slide-inner">
+<span class="topic-art" data-art="4" aria-hidden="true"></span>
+<span class="badge big">4</span>
+<p class="kicker">Topic 4 of 8 · Lab 5</p>
+<h1>Vue.js Fundamentals</h1>
+<p class="lead">Build the CampusCare frontend with Vue 3: creating a Vite project, single-file components, template syntax, reactivity with ref, reactive and computed, lists and conditions, props and events, slots, forms with v-model, the lifecycle and calling the API.</p>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">A student’s booking page showed “3 free slots” at the top, while the list underneath showed two. The code updated the list after each booking but forgot the counter. Each new feature added another place to forget.</p><p>Vue lets you describe the page <b>as a function of the data</b>. Change the data once and every place that shows it updates — that is <b>reactivity</b>. Pages are built from small <b>components</b> that each do one job.</p><p>This topic covers single-file components, the template syntax, ref and computed, props and events, forms, the lifecycle and loading data from the API.</p></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · Lab 5</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Vue basics</a></li><li><a href="#n=9">Reactivity</a></li><li><a href="#n=17">Components</a></li></ol>
+</div></section>
+<section data-lv="1" class="slide " data-title="Why a frontend framework?" aria-label="Why a frontend framework?" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 1 of 18</p><h2>Why a frontend framework?</h2><div class="vs"><div><h4>Plain JavaScript (imperative)</h4><ul><li>find the element, change its text, add a class, remove a row…</li><li>you must remember every place that shows the same data</li><li>the page and the data drift apart: “the badge says 3 but the list shows 2”</li></ul></div><div><h4>Vue (declarative)</h4><ul><li>you describe what the page looks like <b>for the current data</b></li><li>change the data; Vue updates the page for you (<b>reactivity</b>)</li><li>the UI is built from small, reusable <b>components</b></li></ul></div></div><p data-lv="2" class="small">Vue 3 is a progressive framework: you can drop it into one page or build a full single-page application (SPA) with routing and state management (next topic).</p>
+</div></section>
+<section data-lv="1" class="slide " data-title="Creating a Vue project" aria-label="Creating a Vue project" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 2 of 18</p><h2>Creating a Vue project</h2><div class="codeout"><div><div class="co-h">Terminal</div><pre class="code bash">npm create vue@latest campuscare-web
+#  ✔ Add Vue Router?  … Yes
+#  ✔ Add Pinia?       … Yes
+#  ✔ Add ESLint?      … Yes
+cd campuscare-web
+npm install
+npm run dev</pre></div><div><div class="co-h">Project layout</div><div class="scrollx"><table class="doc"><thead><tr><th>Path</th><th>What it is</th></tr></thead><tbody><tr><td>index.html</td><td>the one HTML page; Vue mounts into <code>#app</code></td></tr><tr><td>src/main.js</td><td>creates the app, adds the router and Pinia, mounts it</td></tr><tr><td>src/App.vue</td><td>the root component</td></tr><tr><td>src/components/</td><td>reusable pieces (BaseButton, SlotCard)</td></tr><tr><td>src/views/</td><td>one component per page (route)</td></tr><tr><td>vite.config.js</td><td>build tool settings</td></tr></tbody></table></div><p data-lv="2" class="small"><b>Vite</b> serves the app with instant hot reload while you code and builds optimised static files for production.</p></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="A single-file component (.vue)" aria-label="A single-file component (.vue)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 3 of 18</p><h2>A single-file component (.vue)</h2><pre class="code vue">&lt;script setup&gt;
+import { ref } from &#x27;vue&#x27;
+const count = ref(0)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click=&quot;count++&quot;&gt;
+    Clicked {{ count }} times
+  &lt;/button&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+button { padding: .5rem 1rem; }
+&lt;/style&gt;</pre>
+</div></section>
+<section data-lv="1" class="slide " data-title="A single-file component (.vue) (cont.)" aria-label="A single-file component (.vue) (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 3 of 18</p><h2>A single-file component (.vue) (cont.)</h2><figure class="fig" data-fig="vue-sfc"><figcaption>Logic, markup and styles of one component live in one file.</figcaption></figure>
+</div></section>
+<section data-lv="1" class="slide " data-title="Template syntax" aria-label="Template syntax" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 4 of 18</p><h2>Template syntax</h2><div class="scrollx"><table class="doc"><thead><tr><th>Syntax</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><code>{{ expr }}</code></td><td>show a value as text (escaped, safe)</td><td><code>{{ doctor.name }}</code></td></tr><tr><td><code>:attr="expr"</code></td><td>bind an attribute to data (<code>v-bind</code>)</td><td><code>:disabled="slot.taken"</code></td></tr><tr><td><code>@event="handler"</code></td><td>listen to an event (<code>v-on</code>)</td><td><code>@click="book(slot)"</code></td></tr><tr><td><code>v-model="x"</code></td><td>two-way binding for form inputs</td><td><code>v-model="reason"</code></td></tr><tr><td><code>v-if / v-else-if / v-else</code></td><td>render only when true</td><td><code>v-if="!slots.length"</code></td></tr><tr><td><code>v-show</code></td><td>hide with CSS (element stays)</td><td>toggles shown often</td></tr><tr><td><code>v-for="x in list" :key="x.id"</code></td><td>repeat for each item; key must be unique and stable</td><td>slot lists</td></tr></tbody></table></div><p data-lv="2" class="small">Modifiers: <code>@submit.prevent</code> (no page reload), <code>@keyup.enter</code>, <code>v-model.trim</code>, <code>v-model.number</code>.</p>
+</div></section>
+<section data-lv="1" class="slide " data-title="Reactivity: ref and reactive" aria-label="Reactivity: ref and reactive" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 18</p><h2>Reactivity: ref and reactive</h2><div class="codeout"><div><div class="co-h">script setup</div><pre class="code js">import { ref, reactive } from &#x27;vue&#x27;
+
+const count = ref(0)              // any value; read/write .value in script
+count.value++                     // template updates automatically
+
+const form = reactive({           // objects only; no .value
+  slotId: null,
+  reason: &#x27;&#x27;,
+})
+form.reason = &#x27;Fever&#x27;
+
+// In the template: {{ count }}  (no .value there)</pre></div><div><div class="co-h">Rules</div><ul><li>Vue tracks which data each part of the template reads, and re-renders just that part when the data changes.</li><li><code>ref()</code> works for numbers, strings, arrays and objects; it is the common default.</li><li><code>reactive()</code> makes an object reactive; do not replace it with a new object (it loses reactivity).</li><li>Forgetting <code>.value</code> in script is the #1 beginner bug.</li></ul></div></div>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Reactivity: ref and reactive — in depth" aria-label="Reactivity: ref and reactive — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 18</p><h2>Reactivity: ref and reactive — in depth</h2><ul><li>Vue 3 tracks changes with JavaScript <b>Proxies</b>: reading a reactive property inside a render or <code>computed</code> records a dependency, and writing it schedules every dependent to re-run. A <code>ref</code> is an object whose <code>.value</code> getter and setter do this tracking, which is why it works for numbers and strings.</li><li>Destructuring a <code>reactive</code> object copies plain values and loses reactivity — use <code>toRefs()</code>.</li><li>DOM updates are batched and applied asynchronously, so after changing state use <code>await nextTick()</code> before measuring the DOM; <code>shallowRef</code> avoids deep tracking of large data such as a 10 000-row table.</li></ul>
+</div></section>
+
+<section data-lv="1" class="slide " data-title="Try it: Vue playground" aria-label="Try it: Vue playground" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Try it: Vue playground</h2><div data-demo="vue-play" data-preset="counter"></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Lists, keys and conditions" aria-label="Lists, keys and conditions" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 7 of 18</p><h2>Lists, keys and conditions</h2><div class="codeout"><div><div class="co-h">DoctorList.vue</div><pre class="code vue">&lt;template&gt;
+  &lt;p v-if=&quot;loading&quot;&gt;Loading…&lt;/p&gt;
+  &lt;p v-else-if=&quot;!doctors.length&quot;&gt;No doctors yet.&lt;/p&gt;
+  &lt;ul v-else&gt;
+    &lt;li v-for=&quot;d in doctors&quot; :key=&quot;d.id&quot;&gt;
+      {{ d.name }} — {{ d.specialty }}
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;</pre></div><div><div class="co-h">Notes</div><ul><li><code>:key</code> lets Vue match each row to its data when the list changes; use the database id, <b>not</b> the array index.</li><li>Always show three states: loading, empty and data (and an error state, next topic).</li><li>Do not put <code>v-if</code> and <code>v-for</code> on the same element; filter with a computed property instead.</li></ul></div></div>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Lists, keys and conditions — in depth" aria-label="Lists, keys and conditions — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 7 of 18</p><h2>Lists, keys and conditions — in depth</h2><ul><li>Vue compares the old and new list by <code>:key</code>. With the array <b>index</b> as key, deleting item 2 makes Vue reuse item 2’s DOM (and any input text or component state inside it) for what used to be item 3 — a classic “the wrong row kept my typing” bug. Use a stable id.</li><li><code>v-if</code> creates and destroys elements (cheap when rarely shown); <code>v-show</code> only toggles <code>display</code> (cheap when toggled often).</li><li>In Vue 3 <code>v-if</code> is evaluated before <code>v-for</code> on the same element, so filter with a <code>computed</code> list instead of combining them.</li></ul>
+</div></section>
+
+<section data-lv="2" class="slide " data-title="Try it: a list with v-for and v-model" aria-label="Try it: a list with v-for and v-model" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Try it: a list with v-for and v-model</h2><div data-demo="vue-play" data-preset="list"></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Computed properties" aria-label="Computed properties" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 9 of 18</p><h2>Computed properties</h2><div class="codeout"><div><div class="co-h">Derived data</div><pre class="code js">const q = ref(&#x27;&#x27;)
+const doctors = ref([...])
+
+const shown = computed(() =&gt;
+  doctors.value.filter(d =&gt;
+    d.specialty.toLowerCase()
+      .includes(q.value.toLowerCase())))
+
+const freeCount = computed(() =&gt;
+  slots.value.filter(s =&gt; !s.taken).length)</pre></div><div><div class="co-h">Why</div><ul><li>A <code>computed</code> value is derived from other reactive data and is <b>cached</b> until that data changes.</li><li>Use it for filtering, sorting, totals and formatted text.</li><li>Never store something you can compute: keeping <code>freeCount</code> as a separate ref means updating it by hand everywhere.</li><li>Computed functions should have no side effects (no API calls): use <code>watch</code> for those.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Try it: computed search" aria-label="Try it: computed search" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Try it: computed search</h2><div data-demo="vue-play" data-preset="computed"></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Components: props down, events up" aria-label="Components: props down, events up" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Concept 11 of 18</p><h2>Components: props down, events up</h2><ul><li>A page is a <b>tree of components</b>.</li><li><b>Props</b> pass data from parent to child. A child must not change its props.</li><li><b>Events</b> (<code>emit</code>) tell the parent something happened; the parent changes the data.</li><li>This one-way data flow makes it easy to find who changed what.</li></ul><figure class="fig" data-fig="component-tree"><figcaption>BookingPage passes slots down to SlotCard; SlotCard emits “book” up.</figcaption></figure>
+</div></section>
+<section data-lv="2" class="slide " data-title="Writing a child component" aria-label="Writing a child component" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Concept 12 of 18</p><h2>Writing a child component</h2><div class="codeout"><div><div class="co-h">Child</div><pre class="code vue">&lt;!-- SlotCard.vue --&gt;
+&lt;script setup&gt;
+const props = defineProps({
+  time:  { type: String, required: true },
+  taken: { type: Boolean, default: false },
+})
+const emit = defineEmits([&#x27;book&#x27;])
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class=&quot;p-3 rounded-lg border flex justify-between&quot;&gt;
+    &lt;span&gt;{{ props.time }}&lt;/span&gt;
+    &lt;BaseButton :disabled=&quot;props.taken&quot; @click=&quot;emit(&#x27;book&#x27;)&quot;&gt;
+      {{ props.taken ? &#x27;Taken&#x27; : &#x27;Book&#x27; }}
+    &lt;/BaseButton&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</pre></div><div><div class="co-h">Parent</div><pre class="code vue">&lt;!-- BookingPage.vue --&gt;
+&lt;SlotCard
+  v-for=&quot;s in slots&quot; :key=&quot;s.id&quot;
+  :time=&quot;s.time&quot; :taken=&quot;s.taken&quot;
+  @book=&quot;book(s)&quot; /&gt;</pre><p class="small">Props are declared with types, so Vue warns in the console when a parent passes the wrong thing. The parent owns <code>slots</code> and decides what “book” does.</p></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Try it: props and emit" aria-label="Try it: props and emit" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Try it: props and emit</h2><div data-demo="vue-play" data-preset="props"></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Slots: passing markup into a component" aria-label="Slots: passing markup into a component" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 14 of 18</p><h2>Slots: passing markup into a component</h2><div class="codeout"><div><div class="co-h">Slots</div><pre class="code vue">&lt;!-- BaseCard.vue --&gt;
+&lt;template&gt;
+  &lt;section class=&quot;p-5 rounded-xl border bg-white&quot;&gt;
+    &lt;header class=&quot;font-bold mb-2&quot;&gt;&lt;slot name=&quot;title&quot; /&gt;&lt;/header&gt;
+    &lt;slot /&gt;                       &lt;!-- the default slot --&gt;
+  &lt;/section&gt;
+&lt;/template&gt;
+
+&lt;!-- using it --&gt;
+&lt;BaseCard&gt;
+  &lt;template #title&gt;Today’s appointments&lt;/template&gt;
+  &lt;AppointmentList :items=&quot;today&quot; /&gt;
+&lt;/BaseCard&gt;</pre></div><div><div class="co-h">When</div><ul><li>Props pass <b>data</b>; slots pass <b>markup</b>.</li><li>Layout components (cards, modals, page shells) use slots so the content can be anything.</li><li>Named slots (<code>#title</code>) let a component have several holes to fill.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Forms with v-model" aria-label="Forms with v-model" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 15 of 18</p><h2>Forms with v-model</h2><div class="co-h">BookingForm.vue</div><pre class="code vue">&lt;script setup&gt;
+import { reactive, computed } from &#x27;vue&#x27;
+const form = reactive({ reason: &#x27;&#x27;, phone: &#x27;&#x27; })
+const errors = computed(() =&gt; ({
+  reason: form.reason.trim().length &lt; 5 ? &#x27;Tell us a little more (5+ characters).&#x27; : &#x27;&#x27;,
+  phone: /^01\d{9}$/.test(form.phone) ? &#x27;&#x27; : &#x27;Use an 11-digit number starting 01.&#x27;,
+}))
+const valid = computed(() =&gt; !errors.value.reason &amp;&amp; !errors.value.phone)
+function submit() { if (valid.value) emit(&#x27;submit&#x27;, { ...form }) }
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;form @submit.prevent=&quot;submit&quot;&gt;</pre>
+</div></section>
+<section data-lv="2" class="slide " data-title="Forms with v-model (cont.)" aria-label="Forms with v-model (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 15 of 18</p><h2>Forms with v-model (cont.)</h2><pre data-start="14" class="code vue">    &lt;label&gt;Reason &lt;textarea v-model.trim=&quot;form.reason&quot; /&gt;&lt;/label&gt;
+    &lt;p class=&quot;text-red-600 text-sm&quot;&gt;{{ errors.reason }}&lt;/p&gt;
+    &lt;label&gt;Phone &lt;input v-model=&quot;form.phone&quot; inputmode=&quot;tel&quot; /&gt;&lt;/label&gt;
+    &lt;p class=&quot;text-red-600 text-sm&quot;&gt;{{ errors.phone }}&lt;/p&gt;
+    &lt;BaseButton :disabled=&quot;!valid&quot;&gt;Book&lt;/BaseButton&gt;
+  &lt;/form&gt;
+&lt;/template&gt;</pre><div class="co-h">Notes</div><ul><li><code>v-model</code> keeps the input and the data in sync both ways.</li><li><code>.prevent</code> stops the browser from reloading the page on submit.</li><li>Validate in the browser for a quick message, <b>and</b> again on the server: browser checks can be bypassed.</li><li>Every input needs a <code>&lt;label&gt;</code> for screen readers.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="The component lifecycle" aria-label="The component lifecycle" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 16 of 18</p><h2>The component lifecycle</h2><ul><li><code>onMounted</code>: the component is on the page — load data, focus an input, start a timer.</li><li><code>onUpdated</code>: after a re-render (rarely needed).</li><li><code>onUnmounted</code>: clean up — stop timers, remove listeners, cancel requests.</li><li>With <code>&lt;script setup&gt;</code>, the setup code itself runs before mounting (the old <code>created</code>).</li></ul><pre class="code js small-code">import { onMounted, onUnmounted } from &#x27;vue&#x27;
+let timer
+onMounted(async () =&gt; {
+  slots.value = await api.freeSlots(doctorId)
+  timer = setInterval(refresh, 30_000)</pre>
+</div></section>
+<section data-lv="2" class="slide " data-title="The component lifecycle (cont.)" aria-label="The component lifecycle (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 16 of 18</p><h2>The component lifecycle (cont.)</h2><pre data-start="6" class="code js small-code">})
+onUnmounted(() =&gt; clearInterval(timer))</pre><figure class="fig" data-fig="vue-lifecycle"><figcaption>Setup, mount, update and unmount.</figcaption></figure>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="How Vue renders" aria-label="How Vue renders" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 16 of 18</p><h2>How Vue renders</h2><ol><li>The Vite plugin <b>compiles</b> each template into a JavaScript <i>render function</i> at build time — the browser never parses template text.</li><li>Running the render function produces a tree of <b>virtual nodes</b> (plain objects describing elements); reading reactive data during this run records which data the component depends on.</li><li>When that data changes, the component re-renders and Vue <b>patches</b> the real DOM with only the differences.</li><li>The compiler marks static parts (hoisted, never compared again) and gives dynamic nodes <b>patch flags</b> (“only the class can change”), so Vue 3 compares far less than a plain virtual-DOM diff.</li></ol><p>Consequences: keep templates free of expensive calls (they run on every re-render — use <code>computed</code>, which caches), and split large pages into components so one change re-renders a small subtree.</p>
+</div></section>
+<section data-lv="1" class="slide " data-title="Calling the API from a component" aria-label="Calling the API from a component" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 17 of 18</p><h2>Calling the API from a component</h2><div class="co-h">DoctorsView.vue</div><pre class="code vue">&lt;script setup&gt;
+import { ref, onMounted } from &#x27;vue&#x27;
+const doctors = ref([]), loading = ref(true), error = ref(&#x27;&#x27;)
+
+onMounted(async () =&gt; {
+  try {
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/doctors`)
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    doctors.value = (await res.json()).results
+  } catch (e) {
+    error.value = &#x27;Could not load doctors. Try again.&#x27;
+  } finally {</pre>
+</div></section>
+<section data-lv="1" class="slide " data-title="Calling the API from a component (cont.)" aria-label="Calling the API from a component (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 17 of 18</p><h2>Calling the API from a component (cont.)</h2><pre data-start="13" class="code vue">    loading.value = false
+  }
+})
+&lt;/script&gt;</pre><div class="co-h">Pattern</div><ul><li><code>fetch</code> returns a promise; <code>await</code> waits for it.</li><li><code>res.ok</code> is false for 4xx/5xx — fetch does not throw on those, so check it.</li><li>Keep three refs: <code>loading</code>, <code>error</code>, the data.</li><li>The API address comes from an environment variable (topic 8), never hard-coded.</li><li data-lv="2">In the next topic this moves into a composable or a Pinia store so pages stay short.</li></ul>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="Testing components" aria-label="Testing components" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 17 of 18</p><h2>Testing components</h2><div class="cols "><div><pre class="code small-code">// SlotButton.spec.js
+import { mount } from '@vue/test-utils'
+import { describe, it, expect } from 'vitest'
+import SlotButton from './SlotButton.vue'
+
+const slot = { id: 12, start: '09:20', booked: false }
+
+describe('SlotButton', () =&gt; {
+  it('emits book with the slot id', async () =&gt; {
+    const w = mount(SlotButton, { props: { slot } })
+    await w.find('button').trigger('click')
+    expect(w.emitted('book')[0]).toEqual([12])
+  })
+})</pre></div><div><ul><li><b>Vitest</b> runs tests with the same Vite set-up as the app; <b>Vue Test Utils</b> mounts a component in a simulated DOM.</li><li>Test what a user or parent sees: rendered text, disabled buttons, emitted events — not internal variables, so refactoring does not break tests.</li><li>Replace the API module with a fake (<code>vi.mock('../api')</code>) so tests never call the real server.</li></ul></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Common mistakes" aria-label="Common mistakes" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 18 of 18</p><h2>Common mistakes</h2><ul><li>Forgetting <code>.value</code> on a ref in script (but adding it in the template).</li><li>Changing a prop inside the child: emit an event instead.</li><li>Using the array index as <code>:key</code> in lists that change.</li><li>Storing derived data in a ref instead of a <code>computed</code>.</li><li data-lv="2">Missing loading/empty/error states, so the page shows nothing when the API is slow.</li><li data-lv="2">One 600-line component: split it when it has more than one job.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 1 of 2</p><h2>Worked example 1</h2><div class="ex"><div class="qq">The free-slot counter must always match the list. Write the reactive code.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><p><code>const slots = ref([])</code> and <code>const freeCount = computed(() =&gt; slots.value.filter(s =&gt; !s.taken).length)</code>. When a slot is booked (<code>s.taken = true</code>), both the list and the counter update; there is nothing to keep in sync by hand.</p></div></details></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 2 of 2</p><h2>Worked example 2</h2><div class="ex"><div class="qq">SlotCard currently does <code>props.taken = true</code> when its button is clicked, and Vue warns “Attempted to assign to readonly property”. Fix the design.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><p>Props are read-only in the child. Declare <code>const emit = defineEmits(['book'])</code>, call <code>emit('book')</code> on click, and let the parent (which owns the list) set <code>s.taken = true</code> after the API confirms the booking: <code>&lt;SlotCard … @book="book(s)" /&gt;</code>.</p></div></details></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one first, then check your answer.</p><div class="ex"><div class="qq">1. What is the difference between {{ x }} and :value="x"?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">{{ }} prints a value as text inside an element; :value (v-bind) sets an attribute or prop to a value.</div></details></div><div class="ex"><div class="qq">2. When do you need .value on a ref?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">In script code. Templates unwrap refs automatically, so no .value there.</div></details></div><div class="ex"><div class="qq">3. Why should v-for items have a :key, and what should it be?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">So Vue can match DOM rows to data items when the list changes; use a stable unique id (e.g. the database id), not the index.</div></details></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one first, then check your answer.</p><div class="ex"><div class="qq">4. Computed property or method: which for a filtered list shown in the template?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Computed — it is cached and recalculated only when its inputs change.</div></details></div><div class="ex"><div class="qq">5. How does a child tell its parent that the user clicked “Book”?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">It emits an event (emit('book')); the parent listens with @book and updates its own data.</div></details></div><div class="ex"><div class="qq">6. Which lifecycle hook loads data when a page opens, and which cleans up timers?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">onMounted to load; onUnmounted to clear intervals and listeners.</div></details></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="4"></div><script type="application/json" class="quiz-json">[{"q": "Vue’s reactivity means…", "o": ["pages reload often", "the UI updates automatically when the data it uses changes", "the server pushes HTML", "CSS animates"], "a": 1, "w": "Change data, not the DOM."}, {"q": "Which directive gives two-way binding on an input?", "o": ["v-bind", "v-if", "v-model", "v-for"], "a": 2, "w": "v-model."}, {"q": "@submit.prevent…", "o": ["prevents typing", "stops the default page reload", "validates the form", "disables the button"], "a": 1, "w": "Calls preventDefault()."}, {"q": "A child must not…", "o": ["emit events", "read props", "change its props", "use computed"], "a": 2, "w": "Props are read-only; data flows down."}, {"q": "Slots pass … into a component.", "o": ["data only", "markup", "CSS", "routes"], "a": 1, "w": "Props pass data; slots pass markup."}, {"q": "fetch() for a 404 response…", "o": ["throws", "resolves with res.ok === false", "returns null", "retries"], "a": 1, "w": "Check res.ok yourself."}, {"q": "A list’s :key should be…", "o": ["the array index", "Math.random()", "a stable unique id", "not needed"], "a": 2, "w": "Stable identity."}, {"q": "Where do you start loading a page’s data?", "o": ["onUnmounted", "onMounted", "in the template", "in CSS"], "a": 1, "w": "After the component is on the page."}]</script></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Further learning" aria-label="Further learning" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Resources</p><h2>Further learning</h2><p class="muted">Hand-picked material to go deeper. Links open in a new tab.</p><div class="res-grid"><a class="res" href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Vue.js guide ↗</b><span>The official guide; choose the Composition API.</span></a><a class="res" href="https://vuejs.org/tutorial/" target="_blank" rel="noopener noreferrer"><small>Tutorial</small><b>Vue interactive tutorial ↗</b><span>Fifteen short steps in the browser.</span></a><a class="res" href="https://play.vuejs.org/" target="_blank" rel="noopener noreferrer"><small>Tool</small><b>Vue SFC Playground ↗</b><span>Try single-file components without installing anything.</span></a><a class="res" href="https://devtools.vuejs.org/" target="_blank" rel="noopener noreferrer"><small>Tool</small><b>Vue DevTools ↗</b><span>Inspect components, props and state in the browser.</span></a><a class="res" href="https://vite.dev/guide/" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>Vite guide ↗</b><span>The build tool behind npm create vue.</span></a><a class="res" href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener noreferrer"><small>Docs</small><b>MDN: Using the Fetch API ↗</b><span>Requests, responses, errors.</span></a></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>Vue is declarative: describe the UI for the current data and let reactivity update the page.</li><li>A .vue file holds script setup, template and scoped style for one component; Vite runs and builds the project.</li><li>Template syntax: {{ }}, :attr, @event, v-model, v-if, v-for with a stable :key.</li><li>ref/reactive hold state; computed derives cached values; never store what you can compute.</li><li>Props flow down, events flow up; slots pass markup into layout components.</li><li>Load data in onMounted with loading, empty and error states; clean up in onUnmounted.</li></ul><div class="nextcard"><a class="btn pri" href="05-vue-advanced.html">Next: Vue.js Advanced: Router, Pinia and Composables</a><a class="btn" href="00-worked-project-campuscare-build.html#n=13">See step 4 in the worked project</a><a class="btn" href="../practice.html#t4">More practice</a><a class="btn" href="../index.html">All topics</a></div>
+</div></section>
+</main>
+<footer class="deck-foot">
+  <button type="button" class="btn" id="prev">Previous</button>
+  <span class="counter" id="counter">1 / 28</span>
+  <button type="button" class="btn pri" id="next">Next</button>
+</footer>
+<aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
+<noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
+<script src="../js/core.js"></script>
+<script src="../js/art.js"></script>
+<script src="../js/diagram.js"></script>
+<script src="../js/hl.js"></script>
+<script src="../js/figs-dp.js"></script>
+<script src="../js/demos-dp.js"></script>
+<script src="../js/demos-dp3.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/page.js"></script>
+<script>window.DP_TOPIC = {"id": 4, "prev": "03-tailwind-design-system.html", "next": "05-vue-advanced.html"}; window.ANNO_PREFIX = "dp2";</script>
+<script>mountPage();</script>
+<script src="../js/slides.js"></script>
+<script src="../js/annotate.js"></script>
+<script src="../js/lang.js"></script>
+<script src="../js/analytics.js"
+        data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
+        data-project="CSE-320 Design Project II"></script>
+<script src="../js/course-events.js"></script>
+<!-- help --><script src="../js/help-data.js"></script><script src="../js/help.js"></script><script src="../js/feedback.js"></script><script src="../js/progress.js"></script><!-- /help -->
+<!-- book --><script src="../js/gamekeys.js"></script><script src="../js/book-data.js"></script><script src="../js/book.js"></script><!-- /book -->
+</body>
+</html>
